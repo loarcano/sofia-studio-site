@@ -2,4 +2,4 @@ FROM nginx:alpine
 COPY index.html /usr/share/nginx/html/index.html
 COPY sofia-hero.jpg /usr/share/nginx/html/sofia-hero.jpg
 COPY demos/ /usr/share/nginx/html/demos/
-RUN mkdir -p /etc/nginx/templates && printf 'server {\n  listen ${PORT};\n  server_name _;\n  root /usr/share/nginx/html;\n  index index.html;\n  location / { try_files $uri $uri/ /index.html; }\n}\n' > /etc/nginx/templates/default.conf.template
+RUN mkdir -p /etc/nginx/templates && printf 'server {\n  listen ${PORT};\n  server_name _;\n  root /usr/share/nginx/html;\n  index index.html;\n  location = /index.html { add_header Cache-Control "no-cache, must-revalidate"; }\n  location = / { add_header Cache-Control "no-cache, must-revalidate"; try_files /index.html =404; }\n  location / { try_files $uri $uri/ /index.html; }\n}\n' > /etc/nginx/templates/default.conf.template
