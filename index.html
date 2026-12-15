@@ -627,13 +627,19 @@ footer{background:#0d0c0a;color:#b8b0a0;border-top:1px solid #2e2a20}
     <h2 style="margin-top:56px">Reels de ejemplo</h2>
     <p class="lead">Videos cortos como los que hacemos para tu negocio: dinámicos, elegantes y listos para publicar. Toca reproducir.</p>
     <style>
-      .reel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px;margin-top:28px}
-      .reel{background:#14110c;border:1px solid #2e2a20;border-radius:18px;overflow:hidden}
-      .reel video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+      .reel-wheel{position:relative;height:560px;margin-top:20px;overflow:hidden}
+      .reel{position:absolute;left:50%;top:0;width:min(300px,68vw);background:#14110c;border:1px solid #2e2a20;border-radius:18px;overflow:hidden;transition:transform .6s ease,opacity .6s ease;cursor:pointer}
+      .reel video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000;pointer-events:none}
+      .reel.active video{pointer-events:auto}
       .reel figcaption{padding:14px 16px;color:#f2ede1;font-weight:700}
       .reel figcaption small{display:block;color:#b8b0a0;font-weight:400;margin-top:4px}
+      .wheel-btn{position:absolute;top:42%;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid #c9a227;background:#14110cee;color:#e6c65c;font-size:28px;cursor:pointer}
+      .wheel-prev{left:6px}.wheel-next{right:6px}
+      @media(max-width:600px){.reel-wheel{height:500px}}
     </style>
-    <div class="reel-grid">
+    <div class="reel-wheel" id="reelWheel">
+      <button class="wheel-btn wheel-prev" aria-label="Anterior">‹</button>
+      <button class="wheel-btn wheel-next" aria-label="Siguiente">›</button>
       <figure class="reel"><video controls preload="metadata" playsinline src="demos/demo-restaurante.mp4"></video><figcaption>Restaurante<small>Menú, pedidos y reservas</small></figcaption></figure>
       <figure class="reel"><video controls preload="metadata" playsinline src="demos/demo-dental.mp4"></video><figcaption>Clínica dental<small>Citas y confianza</small></figcaption></figure>
       <figure class="reel"><video controls preload="metadata" playsinline src="demos/demo-fotografo.mp4"></video><figcaption>Fotógrafo<small>Portafolio que reserva</small></figcaption></figure>
@@ -642,6 +648,23 @@ footer{background:#0d0c0a;color:#b8b0a0;border-top:1px solid #2e2a20}
       <figure class="reel"><video controls preload="metadata" playsinline src="demos/demo-forja.mp4"></video><figcaption>FORJA BULAT<small>Herrería a medida</small></figcaption></figure>
       <figure class="reel"><video controls preload="metadata" playsinline src="demos/demo-belleza.mp4"></video><figcaption>Salón de belleza<small>Citas en línea</small></figcaption></figure>
     </div>
+    <script>
+    (function(){var w=document.getElementById('reelWheel');if(!w)return;var items=[].slice.call(w.querySelectorAll('.reel'));var cur=0;
+    function render(){items.forEach(function(el,i){var d=i-cur;var n=items.length;if(d>n/2)d-=n;if(d<-n/2)d+=n;var a=Math.abs(d);
+    el.classList.toggle('active',d===0);
+    el.style.zIndex=10-a;
+    el.style.opacity=a>2?0:(d===0?1:.75);
+    el.style.pointerEvents=a>2?'none':'auto';
+    el.style.transform='translateX(calc(-50% + '+(d*62)+'%)) translateY('+(a*36)+'px) scale('+(d===0?1:(a===1?.78:.58))+') rotate('+(d*4)+'deg)';
+    var v=el.querySelector('video');if(d!==0&&v&&!v.paused)v.pause();});}
+    function go(d){cur=(cur+d+items.length)%items.length;render();}
+    w.querySelector('.wheel-prev').onclick=function(){go(-1)};
+    w.querySelector('.wheel-next').onclick=function(){go(1)};
+    items.forEach(function(el,i){el.onclick=function(){if(i!==cur){cur=i;render();}};});
+    var sx=null;w.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    w.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null;},{passive:true});
+    render();})();
+    </script>
     <div class="home-cta">
       <h2>¿Te gustó alguno?</h2>
       <p class="lead">Pide el tuyo igual, con tu marca, tus precios y tu WhatsApp.</p>
