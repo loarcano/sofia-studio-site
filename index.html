@@ -6,11 +6,25 @@
 <meta name="color-scheme" content="dark">
 <meta name="build" content="2026-12-14-4-screens-v7">
 <meta name="description" content="SOFIA STUDIO — Agencia digital. Páginas web, tienda en línea, Reels y manejo de redes para negocios de todo México. Pide tu servicio, mira ejemplos y escríbenos por WhatsApp.">
+<link rel="canonical" href="https://sofia-studio-site-production.up.railway.app/">
+<link rel="alternate" hreflang="es" href="https://sofia-studio-site-production.up.railway.app/">
+<link rel="alternate" hreflang="en" href="https://sofia-studio-site-production.up.railway.app/en/">
+<link rel="alternate" hreflang="ru" href="https://sofia-studio-site-production.up.railway.app/ru/">
+<link rel="alternate" hreflang="zh" href="https://sofia-studio-site-production.up.railway.app/zh/">
+<link rel="alternate" hreflang="pt" href="https://sofia-studio-site-production.up.railway.app/pt/">
+<link rel="alternate" hreflang="fr" href="https://sofia-studio-site-production.up.railway.app/fr/">
+<link rel="alternate" hreflang="de" href="https://sofia-studio-site-production.up.railway.app/de/">
+<link rel="alternate" hreflang="ar" href="https://sofia-studio-site-production.up.railway.app/ar/">
+<link rel="alternate" hreflang="id" href="https://sofia-studio-site-production.up.railway.app/id/">
+<link rel="alternate" hreflang="th" href="https://sofia-studio-site-production.up.railway.app/th/">
+<link rel="alternate" hreflang="x-default" href="https://sofia-studio-site-production.up.railway.app/">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://sofia-studio-site-production.up.railway.app/">
 <link rel="icon" href="data:,">
 <title>SOFIA STUDIO — Agencia Digital</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#1c121e; --plum:#2a1220; --burg:#7a1f3d; --burg2:#a52a52;
@@ -22,7 +36,7 @@
 *{box-sizing:border-box}
 html{scroll-padding-top:86px}
 [hidden]{display:none!important}
-body{margin:0;font-family:"Manrope",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+body{margin:0;font-family:"Manrope","Noto Sans Arabic","Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
 h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.14;margin:0}
 p{margin:0}
 a{color:inherit}
@@ -448,6 +462,15 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .burger{border-radius:0}
 @media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
 </style>
+<style>
+.lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
+  font:inherit;font-weight:700;font-size:.85rem;min-height:44px;padding:8px 6px;cursor:pointer;max-width:118px}
+.lang-switch:focus{outline:2px solid #c6a15b;outline-offset:2px}
+[dir="rtl"] .reel-wheel{direction:ltr}
+[dir="rtl"] .eyebrow::before{margin-right:0;margin-left:11px}
+@media (max-width:560px){.lang-switch{width:66px;max-width:66px;font-size:.8rem;padding:8px 2px}.nav{gap:10px}}
+.logo b,.logo small{white-space:nowrap}
+</style>
 </head>
 <body>
 
@@ -464,6 +487,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
       <button type="button" data-go="contacto">Contacto</button>
     </nav>
     <a class="btn btn-gold" href="https://wa.me/527701050555?text=Hola%2C%20SOFIA%20STUDIO.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp</a>
+    <select class="lang-switch" aria-label="Idioma" onchange="if(this.value)location.href=this.value"><option value="/" selected>ES · Español</option><option value="/en/">EN · English</option><option value="/ru/">RU · Русский</option><option value="/zh/">ZH · 中文</option><option value="/pt/">PT · Português</option><option value="/fr/">FR · Français</option><option value="/de/">DE · Deutsch</option><option value="/ar/">AR · العربية</option><option value="/id/">ID · Indonesia</option><option value="/th/">TH · ไทย</option></select>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>
@@ -504,7 +528,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 
   <div class="wrap sofia-hero">
     <p class="hola">Hola, soy Sofía</p>
-    <figure><img src="sofia-hero.jpg" alt="Sofía creando una página web en su computadora" width="1600" height="900" loading="lazy"></figure>
+    <figure><img src="/sofia-hero.jpg" alt="Sofía creando una página web en su computadora" width="1600" height="900" loading="lazy"></figure>
   </div>
 
   <div class="wrap home-sec">
@@ -726,15 +750,15 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div class="reel-wheel" id="reelWheel">
       <button class="wheel-btn wheel-prev" aria-label="Anterior">‹</button>
       <button class="wheel-btn wheel-next" aria-label="Siguiente">›</button>
-      <figure class="reel"><span class="num">№1</span><video controls preload="metadata" playsinline src="demos/demo-restaurante.mp4"></video><figcaption>№1 · Restaurante<small>Menú, pedidos y reservas</small></figcaption></figure>
-      <figure class="reel"><span class="num">№2</span><video controls preload="metadata" playsinline src="demos/demo-dental.mp4"></video><figcaption>№2 · Clínica dental<small>Citas y confianza</small></figcaption></figure>
-      <figure class="reel"><span class="num">№3</span><video controls preload="metadata" playsinline src="demos/demo-fotografo.mp4"></video><figcaption>№3 · Fotógrafo<small>Portafolio que reserva</small></figcaption></figure>
-      <figure class="reel"><span class="num">№4</span><video controls preload="metadata" playsinline src="demos/demo-tienda.mp4"></video><figcaption>№4 · Tienda en línea<small>Abierta 24/7</small></figcaption></figure>
-      <figure class="reel"><span class="num">№5</span><video controls preload="metadata" playsinline src="demos/demo-viajes.mp4"></video><figcaption>№5 · Viajes · Misterio<small>Lugares que casi nadie muestra</small></figcaption></figure>
-      <figure class="reel"><span class="num">№6</span><video controls preload="metadata" playsinline src="demos/demo-forja.mp4"></video><figcaption>№6 · FORJA BULAT<small>Herrería a medida</small></figcaption></figure>
-      <figure class="reel"><span class="num">№7</span><video controls preload="metadata" playsinline src="demos/demo-belleza.mp4"></video><figcaption>№7 · Salón de belleza<small>Citas en línea</small></figcaption></figure>
-      <figure class="reel"><span class="num">№8</span><video controls preload="metadata" playsinline src="demos/demo-iren.mp4"></video><figcaption>№8 · Psicología y retiros<small>Dinámico, con humor</small></figcaption></figure>
-      <figure class="reel"><span class="num">№9</span><video controls preload="metadata" playsinline src="demos/demo-idiomas.mp4"></video><figcaption>№9 · Escuela de idiomas<small>Shorts y Reels para tu negocio</small></figcaption></figure>
+      <figure class="reel"><span class="num">№1</span><video controls preload="metadata" playsinline src="/demos/demo-restaurante.mp4"></video><figcaption>№1 · Restaurante<small>Menú, pedidos y reservas</small></figcaption></figure>
+      <figure class="reel"><span class="num">№2</span><video controls preload="metadata" playsinline src="/demos/demo-dental.mp4"></video><figcaption>№2 · Clínica dental<small>Citas y confianza</small></figcaption></figure>
+      <figure class="reel"><span class="num">№3</span><video controls preload="metadata" playsinline src="/demos/demo-fotografo.mp4"></video><figcaption>№3 · Fotógrafo<small>Portafolio que reserva</small></figcaption></figure>
+      <figure class="reel"><span class="num">№4</span><video controls preload="metadata" playsinline src="/demos/demo-tienda.mp4"></video><figcaption>№4 · Tienda en línea<small>Abierta 24/7</small></figcaption></figure>
+      <figure class="reel"><span class="num">№5</span><video controls preload="metadata" playsinline src="/demos/demo-viajes.mp4"></video><figcaption>№5 · Viajes · Misterio<small>Lugares que casi nadie muestra</small></figcaption></figure>
+      <figure class="reel"><span class="num">№6</span><video controls preload="metadata" playsinline src="/demos/demo-forja.mp4"></video><figcaption>№6 · FORJA BULAT<small>Herrería a medida</small></figcaption></figure>
+      <figure class="reel"><span class="num">№7</span><video controls preload="metadata" playsinline src="/demos/demo-belleza.mp4"></video><figcaption>№7 · Salón de belleza<small>Citas en línea</small></figcaption></figure>
+      <figure class="reel"><span class="num">№8</span><video controls preload="metadata" playsinline src="/demos/demo-iren.mp4"></video><figcaption>№8 · Psicología y retiros<small>Dinámico, con humor</small></figcaption></figure>
+      <figure class="reel"><span class="num">№9</span><video controls preload="metadata" playsinline src="/demos/demo-idiomas.mp4"></video><figcaption>№9 · Escuela de idiomas<small>Shorts y Reels para tu negocio</small></figcaption></figure>
     </div>
     <script>
     (function(){var w=document.getElementById('reelWheel');if(!w)return;var items=[].slice.call(w.querySelectorAll('.reel'));var cur=0;
