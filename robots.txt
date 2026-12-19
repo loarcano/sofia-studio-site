@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sofia-studio-site-production.up.railway.app/sitemap.xml
