@@ -1,0 +1,1200 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="build" content="2026-12-14-4-screens-v7">
+<meta name="description" content="SOFIA STUDIO — وكالة رقمية. صفحات ويب ومتجر إلكتروني وReels وإدارة شبكات التواصل للأعمال في جميع أنحاء المكسيك. اطلب خدمتك، وشاهد الأمثلة، وراسلنا عبر WhatsApp.">
+<link rel="canonical" href="https://sofia-studio-site-production.up.railway.app/ar/">
+<link rel="alternate" hreflang="es" href="https://sofia-studio-site-production.up.railway.app/">
+<link rel="alternate" hreflang="en" href="https://sofia-studio-site-production.up.railway.app/en/">
+<link rel="alternate" hreflang="ru" href="https://sofia-studio-site-production.up.railway.app/ru/">
+<link rel="alternate" hreflang="zh" href="https://sofia-studio-site-production.up.railway.app/zh/">
+<link rel="alternate" hreflang="pt" href="https://sofia-studio-site-production.up.railway.app/pt/">
+<link rel="alternate" hreflang="fr" href="https://sofia-studio-site-production.up.railway.app/fr/">
+<link rel="alternate" hreflang="de" href="https://sofia-studio-site-production.up.railway.app/de/">
+<link rel="alternate" hreflang="ar" href="https://sofia-studio-site-production.up.railway.app/ar/">
+<link rel="alternate" hreflang="id" href="https://sofia-studio-site-production.up.railway.app/id/">
+<link rel="alternate" hreflang="th" href="https://sofia-studio-site-production.up.railway.app/th/">
+<link rel="alternate" hreflang="x-default" href="https://sofia-studio-site-production.up.railway.app/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://sofia-studio-site-production.up.railway.app/ar/">
+<link rel="icon" href="data:,">
+<title>SOFIA STUDIO — وكالة رقمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;700&family=Noto+Sans+Thai:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c121e; --plum:#2a1220; --burg:#7a1f3d; --burg2:#a52a52;
+  --gold:#c9a24b; --gold2:#e8cf8f; --paper:#f7f5f8; --white:#fff;
+  --mut:#655c68; --line:#e4dfe6; --wa:#1faa55; --wa-d:#128c4a;
+  --r:18px; --shadow:0 18px 44px rgba(28,18,30,.14);
+  --safe-b:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:86px}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Manrope","Noto Sans Arabic","Noto Sans Thai","Noto Sans SC",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.14;margin:0}
+p{margin:0}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:13px 24px;border-radius:999px;
+  font:inherit;font-weight:800;font-size:.97rem;text-decoration:none;border:1.5px solid transparent;cursor:pointer;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c05}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-outline{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn svg{width:20px;height:20px;flex:none}
+.eyebrow{font-size:.76rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--burg)}
+.eyebrow::before{content:"";display:inline-block;width:32px;height:1px;background:var(--gold);vertical-align:middle;margin-right:11px}
+.lead{color:var(--mut);font-size:1.06rem;max-width:640px}
+
+/* ===== Cabecera ===== */
+header{position:sticky;top:0;z-index:70;background:rgba(28,18,30,.96);color:#fff}
+.nav{display:flex;align-items:center;gap:22px;min-height:66px}
+.logo{text-decoration:none;display:flex;align-items:center;gap:11px;margin-right:auto;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:6px 0;text-align:left}
+.logo .mark{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;color:var(--gold2);font-size:1.15rem;flex:none}
+.logo b{letter-spacing:.26em;font-size:.9rem;display:block}
+.logo small{letter-spacing:.32em;font-size:.57rem;color:#cdbfd2;text-transform:uppercase}
+.nav nav{display:flex;gap:6px}
+.nav nav button{background:none;border:0;color:#e9e2ec;font:inherit;font-weight:700;font-size:.95rem;padding:11px 15px;border-radius:999px;cursor:pointer;min-height:46px}
+.nav nav button:hover{color:var(--gold2)}
+.nav nav button[aria-current="page"]{background:var(--burg);color:#fff}
+.nav .btn{min-height:44px;padding:9px 20px}
+.burger{display:none;width:48px;height:48px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:transparent;cursor:pointer;flex:none;place-items:center}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:2.5px auto;border-radius:2px;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none;border-top:1px solid rgba(255,255,255,.14);padding:8px 0 16px}
+.mobile-menu.open{display:block}
+.mobile-menu button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:12px 4px;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.08);color:#f2eaf4;font:inherit;font-weight:700;font-size:1.06rem;cursor:pointer;text-align:left}
+.mobile-menu button::after{content:"→";color:var(--gold2)}
+.mobile-menu button[aria-current="page"]{color:var(--gold2)}
+.mobile-menu button[aria-current="page"]::after{content:"●";font-size:.6rem}
+
+/* ===== الشاشات ===== */
+.screen{display:none}
+.screen.active{display:block}
+.screen-head{padding:52px 0 8px}
+.screen-head h2{font-size:clamp(2rem,4.8vw,3.1rem);margin:13px 0 12px}
+main{padding-bottom:26px}
+
+/* ===== الرئيسية ===== */
+.hero{background:linear-gradient(160deg,#1d0f1c,var(--plum) 58%,#170d18);color:#fff;padding:64px 0 58px}
+.hero .eyebrow{color:var(--gold2)}
+.hero h1{font-size:clamp(2.55rem,6vw,4.3rem);margin:17px 0 18px;max-width:780px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero .sub{color:#ddd2e0;font-size:1.13rem;max-width:600px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap;margin:32px 0 28px}
+.hero-points{display:flex;gap:9px;flex-wrap:wrap}
+.hero-points span{border:1px solid rgba(255,255,255,.26);border-radius:999px;padding:8px 15px;font-size:.86rem;font-weight:600;color:#efe8f2}
+.hero-points b{color:var(--gold2)}
+.home-sec{padding:56px 0 8px}
+.home-sec h2{font-size:clamp(1.9rem,4.4vw,2.8rem);margin:13px 0 12px}
+.home-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.home-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:11px}
+.home-card .num{font-family:"Playfair Display",Georgia,serif;color:var(--gold);letter-spacing:.2em}
+.home-card h3{font-size:1.62rem}
+.home-card p{color:var(--mut);flex:1}
+.home-card .foot{display:flex;align-items:center;justify-content:space-between;gap:13px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:17px}
+.price-from{font-size:.84rem;color:var(--mut)} .price-from b{display:block;font-size:1.28rem;color:var(--ink)}
+.home-card .btn{min-height:48px;padding:11px 21px}
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.path{background:var(--ink);color:#fff;border-radius:var(--r);padding:28px}
+.path .n{font-family:"Playfair Display",Georgia,serif;font-size:2.2rem;color:var(--gold2)}
+.path h3{font-size:1.32rem;margin:11px 0 8px}
+.path p{color:#c9bccf;font-size:.95rem}
+.home-cta{text-align:center;padding:64px 0 30px}
+.home-cta h2{font-size:clamp(2rem,5vw,3.2rem)}
+.home-cta .lead{margin:12px auto 30px}
+.home-cta .row{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
+
+/* ===== اطلب خدمة ===== */
+.catalog{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:36px}
+.scard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:11px;position:relative}
+.scard.hot{background:linear-gradient(165deg,var(--plum),var(--ink));color:#fff;border-color:transparent}
+.scard h3{font-size:1.55rem}
+.scard .amount{font-family:"Playfair Display",Georgia,serif;font-size:2.15rem;line-height:1}
+.scard .amount small{font-family:"Manrope",sans-serif;font-size:.82rem;color:var(--mut)}
+.scard.hot .amount small{color:#d8c9de}
+.scard>p{color:var(--mut);font-size:.96rem}
+.scard.hot>p{color:#d8c9de}
+.scard ul{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px;font-size:.93rem;font-weight:600;flex:1}
+.includes-title{font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--burg);margin-top:6px}
+.scard.hot .includes-title{color:var(--gold2)}
+.order,details.niche,details.q,.block,.scard,.home-card{scroll-margin-top:86px}
+.scard li{padding-left:24px;position:relative}
+.scard li::before{content:"✓";position:absolute;left:0;color:var(--burg);font-weight:800}
+.scard.hot li::before{color:var(--gold2)}
+.scard .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.scard .actions .btn{min-height:52px;padding:11px 12px;font-size:.93rem}
+.btn-buy{background:linear-gradient(135deg,var(--burg2),var(--burg));color:#fff;box-shadow:0 12px 28px rgba(122,31,61,.32)}
+.scard .actions .btn-buy{grid-column:1/-1;min-height:58px;font-size:1.02rem}
+.scard.hot .actions .btn-buy{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c05}
+.scard .pay-line{font-size:.83rem;color:var(--mut);text-align:center;margin-top:-2px}
+.scard.hot .pay-line{color:#d8c9de}
+.order-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.order-path{border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:18px 20px}
+.order-path .n{font-family:"Playfair Display",Georgia,serif;color:var(--gold2);font-size:1.35rem}
+.order-path h4{margin:6px 0 5px;font-size:1.02rem}
+.order-path p{color:#d8c9de;font-size:.9rem}
+.checkout{margin-top:22px;background:#fff;color:var(--ink);border-radius:18px;padding:22px}
+.checkout h4{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.35rem;margin:0 0 6px}
+.checkout p{color:var(--mut);font-size:.9rem;margin-bottom:15px}
+.checkout .btn{width:100%;min-height:60px;font-size:1.05rem}
+.checkout .btn-wa{margin-top:10px;min-height:54px;font-size:.98rem}
+.checkout .secure{text-align:center;font-size:.82rem;margin:12px 0 0}
+.badge{position:absolute;top:-13px;right:20px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c05;font-size:.68rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;border-radius:999px;padding:6px 13px}
+.block{margin-top:58px}
+.block>h3{font-size:1.75rem;margin-bottom:7px}
+.block>.note{color:var(--mut);margin-bottom:6px;max-width:640px}
+.niche-list{display:grid;gap:14px;margin-top:28px}
+details.niche{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:4px 26px 8px}
+details.niche summary{cursor:pointer;font-weight:800;font-size:1.08rem;padding:19px 0;min-height:52px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px}
+details.niche summary::-webkit-details-marker{display:none}
+details.niche summary:focus-visible{outline:2px solid var(--burg2);outline-offset:-2px;border-radius:12px}
+details.niche summary::after{content:"+";font-size:1.5rem;color:var(--burg);flex:none}
+details.niche[open] summary::after{content:"–"}
+details.niche .nbody{color:var(--mut);padding-bottom:22px;display:grid;gap:15px}
+details.niche .levels-mini{display:grid;gap:9px}
+details.niche .levels-mini div{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px;color:var(--ink);font-weight:600;font-size:.95rem}
+details.niche .levels-mini b{color:var(--burg);white-space:nowrap}
+details.niche .nact{display:flex;gap:10px;flex-wrap:wrap}
+details.niche .nact .btn{min-height:48px;padding:10px 20px}
+
+/* Formulario de pedido */
+.order{background:linear-gradient(160deg,#1d0f1c,var(--plum) 60%,#170d18);color:#fff;border-radius:26px;padding:42px;margin-top:58px}
+.order h3{font-size:clamp(1.8rem,4vw,2.5rem);margin:12px 0 10px}
+.order .eyebrow{color:var(--gold2)}
+.order .lead{color:#d8c9de}
+.quote-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;margin-top:34px;align-items:start}
+form.card{background:#fff;color:var(--ink);border-radius:22px;padding:32px;display:grid;gap:19px}
+.field label{display:block;font-weight:800;font-size:.9rem;margin-bottom:8px}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+.field textarea{min-height:86px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--burg2);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.extras{display:grid;gap:10px}
+.extras label{display:flex;align-items:center;gap:13px;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;font-weight:700;min-height:55px;margin:0}
+.extras input{width:22px;height:22px;accent-color:var(--burg);flex:none}
+.extras .p{margin-left:auto;color:var(--burg);font-weight:800;white-space:nowrap}
+.extras small{display:block;color:var(--mut);font-weight:500}
+.qty-row{display:flex;align-items:center;gap:15px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;cursor:pointer;font-weight:700;color:var(--ink)}
+.qty output{min-width:42px;text-align:center;font-weight:800;font-size:1.15rem}
+.qty-hint{color:var(--mut);font-size:.88rem}
+.error{display:none;background:#fdecec;color:#8c1d1d;border-radius:12px;padding:13px 17px;font-weight:700;font-size:.92rem}
+.error.show{display:block}
+form.card .btn-wa{width:100%;font-size:1.03rem;min-height:58px}
+.form-note{color:var(--mut);font-size:.85rem;text-align:center}
+.summary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:30px}
+.summary h4{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:1.45rem;margin:0 0 18px}
+.sum-lines{display:grid;gap:11px;font-size:.95rem}
+.sum-lines div{display:flex;justify-content:space-between;gap:15px;color:#e6dcea}
+.sum-lines b{color:#fff;white-space:nowrap}
+.sum-total{border-top:1px solid rgba(255,255,255,.22);margin-top:19px;padding-top:19px}
+.sum-total small{color:#c9bccf;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.71rem}
+.sum-total .total{font-family:"Playfair Display",Georgia,serif;font-size:2.7rem;color:var(--gold2);line-height:1.12}
+.sum-total p{color:#c9bccf;font-size:.88rem;margin-top:8px}
+.pay-note{margin-top:22px;border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:18px 20px;color:#e6dcea;font-size:.93rem}
+.pay-note b{color:var(--gold2)}
+
+/* ===== Demos ===== */
+.demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.demo{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;text-decoration:none}
+.demo-view{height:185px;padding:20px;color:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.demo-view::after{content:"";position:absolute;right:-46px;top:-46px;width:148px;height:148px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.demo-view::before{content:"";position:absolute;right:-15px;top:-15px;width:148px;height:148px;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+.demo-view small{font-size:.64rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;opacity:.88}
+.demo-view .t{font-family:"Playfair Display",Georgia,serif;font-size:1.6rem;line-height:1.16;margin-top:auto;max-width:88%}
+.demo-view .pill{margin-top:11px;align-self:flex-start;background:rgba(255,255,255,.94);color:var(--ink);font-size:.72rem;font-weight:800;border-radius:999px;padding:6px 13px}
+.d-foto{background:linear-gradient(150deg,#3a3f4a,#14161c)}
+.d-clinica{background:linear-gradient(150deg,#2e7f86,#123c44)}
+.d-tienda{background:linear-gradient(150deg,#a52a52,#57152c)}
+.d-forja{background:linear-gradient(150deg,#8a5a22,#2b1a08)}
+.d-comida{background:linear-gradient(150deg,#c2451e,#5c1d0c)}
+.d-idiomas{background:linear-gradient(150deg,#5b4bb5,#241a5e)}
+.demo-body{padding:23px;display:flex;flex-direction:column;gap:8px;flex:1}
+.demo-body h3{font-size:1.3rem}
+.demo-body p{color:var(--mut);font-size:.94rem;flex:1}
+.demo-go{font-weight:800;color:var(--burg);display:inline-flex;align-items:center;gap:8px;min-height:46px}
+.demo:active{transform:scale(.99)}
+
+/* ===== تواصل معنا ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;align-items:start}
+.contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:30px;display:grid;gap:15px}
+.contact-card h3{font-size:1.5rem}
+.contact-card p{color:var(--mut)}
+.contact-card .btn{width:100%;min-height:56px}
+.phone-big{font-family:"Playfair Display",Georgia,serif;font-size:1.7rem;color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.step{background:var(--ink);color:#fff;border-radius:var(--r);padding:28px}
+.step .n{font-family:"Playfair Display",Georgia,serif;font-size:2.3rem;color:var(--gold2)}
+.step h3{font-size:1.32rem;margin:12px 0 9px}
+.step p{color:#c9bccf;font-size:.95rem}
+.faq{max-width:840px;margin:30px auto 0;display:grid;gap:13px}
+details.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:4px 25px}
+details.q summary{cursor:pointer;font-weight:800;padding:18px 0;min-height:50px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:15px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";font-size:1.5rem;color:var(--burg);flex:none}
+details.q[open] summary::after{content:"–"}
+details.q p{color:var(--mut);padding-bottom:19px}
+
+footer{background:var(--ink);color:#c9bccf;padding:42px 0 calc(42px + var(--safe-b))}
+.foot{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.foot nav{display:flex;gap:4px 8px;flex-wrap:wrap}
+.foot nav button{background:none;border:0;color:#c9bccf;font:inherit;font-weight:700;padding:11px 13px;border-radius:999px;cursor:pointer;min-height:46px}
+.foot nav button:hover{color:var(--gold2)}
+.foot .fine{width:100%;border-top:1px solid rgba(255,255,255,.14);padding-top:20px;font-size:.86rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+
+/* WhatsApp flotante (solo escritorio; en móvil está la barra inferior) */
+.wa-float{position:fixed;right:20px;bottom:calc(20px + var(--safe-b));z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 14px 34px rgba(18,140,74,.45);text-decoration:none}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+
+/* Barra inferior móvil: las 4 pantallas, siempre visibles */
+.tabbar{display:none}
+@media (max-width:900px){
+  .nav nav,.nav .btn,.wa-float{display:none}
+  .burger{display:grid}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:80;
+    background:rgba(28,18,30,.97);border-top:1px solid rgba(255,255,255,.14);
+    padding:8px 8px calc(8px + var(--safe-b))}
+  .tabbar button{background:none;border:0;color:#cdbfd2;font:inherit;font-weight:700;font-size:.8rem;
+    min-height:56px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 2px}
+  .tabbar button svg{width:22px;height:22px}
+  .tabbar button[aria-current="page"],.tabbar button[aria-current="page"]:focus{background:var(--burg);color:#fff}
+  .tabbar button:focus{outline:none}
+  .tabbar button:focus-visible{outline:2px solid var(--gold2);outline-offset:-2px}
+  body{padding-bottom:calc(84px + var(--safe-b))}
+  footer{padding-bottom:26px}
+}
+@media (max-width:1020px){.demo-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .home-grid,.catalog,.paths,.steps,.contact-grid,.quote-grid,.order-paths{grid-template-columns:1fr}
+  .hero{padding:48px 0 46px}
+  .order{padding:30px 20px}
+  .summary{order:-1}
+  .screen-head{padding-top:38px}
+}
+@media (max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .demo-grid,.two{grid-template-columns:1fr}
+  .hero-cta .btn{flex:1;padding:12px 13px;font-size:.93rem}
+  .home-cta .row .btn{flex:1}
+  form.card{padding:25px 19px}
+  .scard,.home-card,.contact-card{padding:25px 21px}
+  .logo b{letter-spacing:.18em}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Estilo negro y dorado (de la página original SOFIA STUDIO) ===== */
+:root{
+  --ink:#f2ede1; --plum:#14120e; --burg:#c9a227; --burg2:#e6c65c;
+  --gold:#c9a227; --gold2:#e6c65c; --paper:#0d0c0a; --white:#1a1712;
+  --mut:#b8b0a0; --line:#2e2a20; --wa:#25d366; --wa-d:#128c4a;
+  --shadow:0 18px 44px rgba(0,0,0,.5);
+}
+body{background:#0d0c0a;color:#f2ede1}
+h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700}
+header{background:rgba(13,12,10,.97);border-bottom:1px solid #2e2a20}
+.logo small{color:#b8b0a0}
+.nav nav button{color:#f2ede1}
+.nav nav button[aria-current="page"]{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e}
+.mobile-menu button{color:#f2ede1}
+.eyebrow{color:#e6c65c}
+.lead{color:#b8b0a0}
+.hero{background:radial-gradient(ellipse 90% 55% at 50% -10%,rgba(201,162,39,.18),transparent 65%),#0d0c0a;color:#f2ede1;text-align:center;padding:56px 0 48px;border-bottom:1px solid #2e2a20}
+.hero .brand{font-family:"Playfair Display",Georgia,serif;font-size:clamp(2.6rem,9vw,4.4rem);font-weight:800;letter-spacing:.06em;margin:0;line-height:1.05}
+.hero .brand .gold{color:#e6c65c}
+.hero .rule{width:72px;height:2px;margin:20px auto;background:linear-gradient(90deg,transparent,#c9a227,transparent)}
+.hero .tagline{font-size:clamp(1.25rem,4.6vw,1.7rem);font-weight:700;margin:0 auto 14px;max-width:640px}
+.hero h1{margin-inline:auto}
+.hero .sub{color:#b8b0a0;margin-inline:auto}
+.hero-cta{justify-content:center}
+.hero-points{justify-content:center}
+.hero-points span{border-color:#2e2a20;color:#f2ede1;background:rgba(201,162,39,.08)}
+.btn-gold{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e;box-shadow:0 10px 28px rgba(201,162,39,.28)}
+.btn-wa{background:#25d366;color:#06281a;box-shadow:0 10px 28px rgba(37,211,102,.28)}
+.btn-dark{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e}
+.btn-outline{background:transparent;border-color:#2e2a20;color:#f2ede1}
+.btn-ghost{color:#f2ede1;border-color:rgba(230,198,92,.55)}
+.sofia-hero{padding:8px 0 4px;text-align:center}
+.sofia-hero .hola{font-family:"Playfair Display",Georgia,serif;font-size:clamp(1.55rem,5.4vw,2.05rem);font-weight:700;color:#e6c65c;margin:36px 0 16px;line-height:1.2}
+.sofia-hero figure{margin:0 auto;width:min(92vw,720px);border:2px solid #c9a227;border-radius:18px;overflow:hidden;box-shadow:0 0 0 5px rgba(201,162,39,.12),0 0 42px rgba(201,162,39,.35),0 18px 38px rgba(0,0,0,.45)}
+.sofia-hero img{display:block;width:100%;height:auto}
+.home-card,.scard,.demo,details.niche,details.q,.contact-card{background:#1a1712;border-color:#2e2a20;color:#f2ede1}
+.home-card p,.scard>p,.demo-body p,.contact-card p,details.q p,details.niche .nbody{color:#b8b0a0}
+.home-card .foot{border-top-color:#2e2a20}
+.price-from{color:#b8b0a0}.price-from b{color:#f2ede1}
+.path,.step{background:#14120e;border:1px solid #2e2a20;color:#f2ede1}
+.path p,.step p{color:#b8b0a0}
+.scard.hot{background:linear-gradient(165deg,#211d15,#14120e);border:1px solid #c9a227;color:#f2ede1}
+.scard.hot>p,.scard.hot .pay-line,.scard.hot .amount small{color:#b8b0a0}
+.includes-title{color:#e6c65c}
+.scard li::before{color:#e6c65c}
+.btn-buy{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e;box-shadow:0 12px 28px rgba(201,162,39,.32)}
+.scard .pay-line{color:#b8b0a0}
+details.niche summary::after,details.q summary::after{color:#e6c65c}
+details.niche .levels-mini div{border-top-color:#2e2a20;color:#f2ede1}
+details.niche .levels-mini b{color:#e6c65c}
+.order{background:radial-gradient(ellipse 90% 55% at 50% -10%,rgba(201,162,39,.16),transparent 65%),#14120e;border:1px solid #2e2a20;color:#f2ede1}
+.order .lead{color:#b8b0a0}
+form.card,.checkout{background:#1a1712;color:#f2ede1;border:1px solid #2e2a20}
+.checkout p{color:#b8b0a0}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{background:#14120e;border-color:#2e2a20;color:#f2ede1}
+.field input:focus,.field select:focus,.field textarea:focus{outline-color:#c9a227}
+.extras label{border-color:#2e2a20}
+.extras .p{color:#e6c65c}
+.extras small{color:#b8b0a0}
+.extras input{accent-color:#c9a227}
+.qty button{background:#14120e;border-color:#2e2a20;color:#f2ede1}
+.form-note{color:#b8b0a0}
+.summary{background:rgba(201,162,39,.07);border-color:#2e2a20}
+.sum-lines div{color:#f2ede1}
+.sum-total{border-top-color:#2e2a20}
+.sum-total small,.sum-total p{color:#b8b0a0}
+.pay-note{border-color:#2e2a20;color:#f2ede1}
+.order-path{border-color:#2e2a20;background:#14120e}
+.order-path p{color:#b8b0a0}
+.demo-go{color:#e6c65c}
+.phone-big{color:#e6c65c}
+footer{background:#0d0c0a;color:#b8b0a0;border-top:1px solid #2e2a20}
+.foot nav button{color:#b8b0a0}
+.foot .fine{border-top-color:#2e2a20}
+@media (max-width:900px){
+  .tabbar{background:rgba(13,12,10,.97);border-top:1px solid #2e2a20}
+  .tabbar button{color:#b8b0a0}
+  .tabbar button[aria-current="page"],.tabbar button[aria-current="page"]:focus{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e}
+}
+
+.hero-cta .btn{flex:0 1 auto;border-radius:999px}
+@media (max-width:560px){.hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{flex:none;width:100%}}
+
+/* ===== Premium: negro seda y champán (19 dic 2026) — solo estilo ===== */
+:root{--ink:#f4efe6;--plum:#101013;--burg:#c6a15b;--burg2:#c6a15b;--gold:#c6a15b;--gold2:#c6a15b;--paper:#0b0b0d;--white:#101013;--mut:#a49c8d;--line:#26241f;--r:2px;--shadow:none}
+body{background:#0b0b0d;color:#f4efe6;font-weight:400;letter-spacing:.01em}
+h1,h2,h3,.serif,.hero .brand,.scard .amount,.path .n,.step .n,.sofia-hero .hola{font-family:Georgia,'Times New Roman',serif;font-weight:400}
+header{background:rgba(11,11,13,.97);border-bottom:1px solid #26241f}
+.logo .mark{border-radius:0;border-color:#c6a15b;color:#c6a15b}
+.logo b{letter-spacing:.35em;font-weight:600}.logo small{color:#a49c8d}
+.nav nav button{color:#a49c8d;font-weight:500;border-radius:0}
+.nav nav button:hover{color:#f4efe6}
+.nav nav button[aria-current="page"]{background:none;color:#c6a15b;box-shadow:inset 0 -1px 0 #c6a15b}
+.mobile-menu button{color:#f4efe6;font-weight:500}
+.eyebrow{font-family:ui-monospace,monospace;font-weight:400;letter-spacing:.3em;color:#c6a15b}
+.eyebrow::before{background:#c6a15b}
+.lead{color:#a49c8d}
+.hero{background:#0b0b0d;color:#f4efe6;text-align:left;padding:90px 0 100px;border-bottom:1px solid #26241f}
+.hero .brand{letter-spacing:.14em}.hero .brand .gold{color:#c6a15b}
+.hero .rule{margin:26px 0;background:#c6a15b;width:56px;height:1px}
+.hero .tagline{font-family:Georgia,serif;font-weight:400;font-style:italic;color:#a49c8d;margin:0 0 18px}
+.hero h1{margin:20px 0 24px;max-width:14ch;line-height:1.08}
+.hero h1 em{color:#c6a15b}
+.hero .sub{color:#a49c8d;margin:0;font-size:1.13rem}
+.hero-cta{justify-content:flex-start;margin:44px 0 0}
+.hero-points{justify-content:flex-start;margin-top:54px;padding-top:26px;border-top:1px solid #26241f;gap:14px 44px}
+.hero-points span{border:0;border-radius:0;padding:0;color:#a49c8d;background:none;font-weight:400}
+.hero-points b{color:#f4efe6;font-weight:600}
+.btn{border-radius:0;font-weight:500;letter-spacing:.08em;padding:15px 32px}
+.btn-gold,.btn-dark,.btn-buy,.scard.hot .actions .btn-buy{background:transparent;border:1px solid #c6a15b;color:#c6a15b;box-shadow:none}
+.btn-gold:hover,.btn-dark:hover,.btn-buy:hover{background:#c6a15b;color:#0b0b0d}
+.btn-wa{background:transparent;border:1px solid #25d366;color:#25d366;box-shadow:none}
+.btn-wa:hover{background:#25d366;color:#06281a}
+.btn-outline{background:transparent;border-color:#26241f;color:#f4efe6}
+.btn-ghost{color:#f4efe6;border-color:#3a372e}
+.sofia-hero .hola{color:#c6a15b;font-style:italic}
+.sofia-hero figure{border:1px solid #26241f;border-radius:0;box-shadow:none}
+.home-sec{padding:100px 0 8px}
+.screen-head{padding:90px 0 8px}
+.home-card,.scard,.demo,details.niche,details.q,.contact-card{background:#0b0b0d;border:0;border-top:1px solid #26241f;border-radius:0;color:#f4efe6;padding:36px 4px}
+.home-card p,.scard>p,.demo-body p,.contact-card p,details.q p,details.niche .nbody{color:#a49c8d}
+.home-card .num{color:#c6a15b;font-family:ui-monospace,monospace}
+.home-card .foot{border-top-color:#26241f}
+.price-from{color:#a49c8d}.price-from b{color:#f4efe6;font-family:Georgia,serif;font-weight:400}
+.path,.step{background:#0b0b0d;border:0;border-top:1px solid #26241f;border-radius:0;color:#f4efe6;padding:32px 4px}
+.path .n,.step .n{color:#c6a15b}
+.path p,.step p{color:#a49c8d}
+.scard.hot{background:#101013;border:1px solid #c6a15b;color:#f4efe6;padding:36px 28px}
+.scard.hot>p,.scard.hot .pay-line,.scard.hot .amount small{color:#a49c8d}
+.includes-title{color:#c6a15b;font-weight:500;letter-spacing:.24em}
+.scard li::before{color:#c6a15b}
+.scard .pay-line{color:#a49c8d}
+.badge{background:#c6a15b;color:#0b0b0d;border-radius:0;font-weight:600}
+details.niche summary::after,details.q summary::after{color:#c6a15b}
+details.niche .levels-mini div{border-top-color:#26241f;color:#f4efe6}
+details.niche .levels-mini b{color:#c6a15b}
+.order{background:#101013;border:1px solid #26241f;border-radius:0;color:#f4efe6;padding:56px 48px}
+.order .lead{color:#a49c8d}
+form.card,.checkout{background:#0b0b0d;color:#f4efe6;border:1px solid #26241f;border-radius:0}
+.checkout p{color:#a49c8d}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{background:#101013;border:1px solid #26241f;border-radius:0;color:#f4efe6}
+.field input:focus,.field select:focus,.field textarea:focus{outline:1px solid #c6a15b}
+.extras label{border:1px solid #26241f;border-radius:0}
+.extras .p{color:#c6a15b}.extras small{color:#a49c8d}.extras input{accent-color:#c6a15b}
+.qty button{background:#101013;border:1px solid #26241f;border-radius:0;color:#f4efe6}
+.form-note{color:#a49c8d}
+.summary{background:transparent;border:1px solid #26241f;border-radius:0}
+.sum-lines div{color:#f4efe6}
+.sum-total{border-top-color:#26241f}
+.sum-total small,.sum-total p{color:#a49c8d}
+.sum-total .total{color:#c6a15b;font-family:Georgia,serif}
+.pay-note{border:1px solid #26241f;border-radius:0;color:#f4efe6}
+.pay-note b{color:#c6a15b}
+.order-path{border:0;border-top:1px solid #26241f;border-radius:0;background:#0b0b0d;padding:24px 4px}
+.order-path .n{color:#c6a15b}.order-path p{color:#a49c8d}
+.demo-go{color:#c6a15b;font-weight:500}
+.demo-view .pill{border-radius:0}
+.phone-big{color:#c6a15b;font-family:Georgia,serif}
+footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
+.foot nav button{color:#a49c8d;border-radius:0;font-weight:500}
+.foot .fine{border-top-color:#26241f}
+.wa-float{box-shadow:none}
+.home-cta{padding:100px 0 40px}
+@media (max-width:900px){.tabbar{background:rgba(11,11,13,.97);border-top:1px solid #26241f}.tabbar button{color:#a49c8d;border-radius:0}.tabbar button[aria-current="page"],.tabbar button[aria-current="page"]:focus{background:none;color:#c6a15b;box-shadow:inset 0 1px 0 #c6a15b}}
+.hero-cta .btn,.home-cta .btn,.scard .actions .btn{border-radius:0}
+.burger{border-radius:0}
+@media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
+</style>
+<style>
+.lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
+  font:inherit;font-weight:700;font-size:.85rem;min-height:44px;padding:8px 6px;cursor:pointer;max-width:118px}
+.lang-switch:focus{outline:2px solid #c6a15b;outline-offset:2px}
+[dir="rtl"] .reel-wheel{direction:ltr}
+[dir="rtl"] .eyebrow::before{margin-right:0;margin-left:11px}
+@media (max-width:560px){.lang-switch{width:66px;max-width:66px;font-size:.8rem;padding:8px 2px}.nav{gap:10px}}
+.logo b,.logo small{white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <button type="button" class="logo" data-go="inicio" aria-label="SOFIA STUDIO — الذهاب إلى الرئيسية">
+      <span class="mark">S</span>
+      <span><b>SOFIA STUDIO</b><small>وكالة رقمية</small></span>
+    </button>
+    <nav aria-label="القائمة الرئيسية">
+      <button type="button" data-go="inicio">الرئيسية</button>
+      <button type="button" data-go="pedir">اطلب خدمة</button>
+      <button type="button" data-go="demos">Demos</button>
+      <button type="button" data-go="contacto">تواصل معنا</button>
+    </nav>
+    <a class="btn btn-gold" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">WhatsApp</a>
+    <select class="lang-switch" aria-label="اللغة" onchange="if(this.value)location.href=this.value"><option value="/">ES · Español</option><option value="/en/">EN · English</option><option value="/ru/">RU · Русский</option><option value="/zh/">ZH · 中文</option><option value="/pt/">PT · Português</option><option value="/fr/">FR · Français</option><option value="/de/">DE · Deutsch</option><option value="/ar/" selected>AR · العربية</option><option value="/id/">ID · Indonesia</option><option value="/th/">TH · ไทย</option></select>
+    <button class="burger" id="burger" aria-label="افتح القائمة" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="wrap">
+      <button type="button" data-go="inicio">الرئيسية</button>
+      <button type="button" data-go="pedir">اطلب خدمة</button>
+      <button type="button" data-go="demos">Demos</button>
+      <button type="button" data-go="contacto">تواصل معنا</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= 1 · INICIO ================= -->
+<section class="screen" id="screen-inicio" aria-label="الرئيسية">
+  <div class="hero">
+    <div class="wrap">
+      <p class="brand">SOFIA <span class="gold">STUDIO</span></p>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="tagline">محتوى يبيع، دون إعلانات مدفوعة.</p>
+      <p class="eyebrow">وكالة رقمية · جميع أنحاء جمهورية المكسيك</p>
+      <h1>عملك، جاهز <em>للبيع</em> على الإنترنت.</h1>
+      <p class="sub">صفحات ويب، ومتجر إلكتروني مع سلة تسوق ودفع، وReels وإدارة شبكات التواصل. اختر خدمتك، وشاهدها في مثال حقيقي، واطلبها في دقيقة واحدة.</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-gold" data-go="pedir">اطلب خدمة</button>
+        <button type="button" class="btn btn-ghost" data-go="demos">شاهد الأمثلة</button>
+        <a class="btn btn-wa" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">راسلنا عبر WhatsApp</a>
+      </div>
+      <div class="hero-points">
+        <span><b>ابتداءً من $499</b> MXN</span>
+        <span><b>اشترِ عبر الإنترنت</b> مع Mercado Pago</span><span>خدمة العملاء عبر <b>WhatsApp</b></span>
+        <span>للأعمال في <b>جميع أنحاء المكسيك</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap sofia-hero">
+    <p class="hola">مرحبًا، أنا Sofía</p>
+    <figure><img src="/sofia-hero.jpg" alt="Sofía تصمم صفحة ويب على حاسوبها" width="1600" height="900" loading="lazy"></figure>
+  </div>
+
+  <div class="wrap home-sec">
+    <p class="eyebrow">الخدمات</p>
+    <h2>كل ما يحتاجه عملك، باختصار</h2>
+    <p class="lead">ابدأ بما تحتاجه اليوم وتوسّع عندما تكون جاهزًا. اضغط على خدمة لمشاهدة الأسعار الكاملة وطلبها.</p>
+    <div class="home-grid">
+      <article class="home-card">
+        <span class="num">01</span><h3>صفحات ويب</h3>
+        <p>واجهتك الاحترافية على Google: الخدمات والأسعار ومعرض الأعمال وزر مباشر إلى WhatsApp الخاص بك.</p>
+        <div class="foot"><span class="price-from">ابتداءً من<b>$2,990 MXN</b></span>
+        <button type="button" class="btn btn-dark" data-pick="pagina-express">اطلب صفحتي</button></div>
+      </article>
+      <article class="home-card">
+        <span class="num">02</span><h3>متجر إلكتروني</h3>
+        <p>بِع على مدار 24 ساعة: كتالوج وسلة تسوق ودفع عبر الإنترنت دون أن يغادر العميل صفحتك.</p>
+        <div class="foot"><span class="price-from">المنصات ابتداءً من<b>$80,000 MXN</b></span>
+        <button type="button" class="btn btn-dark" data-pick="plataforma">اطلب متجري</button></div>
+      </article>
+      <article class="home-card">
+        <span class="num">03</span><h3>Reels والمحتوى</h3>
+        <p>نحوّل صورك وفيديوهاتك إلى Reels جاهزة للنشر، بهويتك وأسلوبك.</p>
+        <div class="foot"><span class="price-from">Reel تجريبي<b>$499 MXN</b></span>
+        <button type="button" class="btn btn-dark" data-pick="reel-prueba">اطلب Reel</button></div>
+      </article>
+      <article class="home-card">
+        <span class="num">04</span><h3>الشبكات والتشخيص</h3>
+        <p>باقات شهرية لحضورك، أو تشخيص صادق لما يعيقك وما يجب فعله أولًا.</p>
+        <div class="foot"><span class="price-from">التشخيص<b>$499 MXN</b></span>
+        <button type="button" class="btn btn-dark" data-pick="diagnostico">اطلب التشخيص</button></div>
+      </article>
+    </div>
+  </div>
+
+  <div class="wrap home-sec">
+    <p class="eyebrow">كيفية الطلب</p>
+    <h2>ثلاث طرق، وأنت تختار</h2>
+    <div class="paths">
+      <div class="path"><span class="n">1</span><h3>اشترِ الآن عبر الإنترنت</h3><p>الخدمات ذات السعر الثابت والباقات الشهرية تُدفع مباشرة هنا عبر Mercado Pago، دون انتظار رد.</p></div>
+      <div class="path"><span class="n">2</span><h3>احجز عبر WhatsApp</h3><p>لكل خدمة زر WhatsApp الخاص بها مع رسالة مكتوبة مسبقًا. ما عليك إلا الضغط على إرسال.</p></div>
+      <div class="path"><span class="n">3</span><h3>اطلب عرض سعر مخصصًا</h3><p>للمتاجر والمنصات الكبيرة: أخبرنا عن مشروعك وسنعطيك السعر الدقيق قبل البدء.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap home-cta">
+    <h2>منافسوك موجودون على الإنترنت بالفعل.<br>وأنت؟</h2>
+    <p class="lead">راسلنا اليوم، وغدًا يمكن لعملك أن يستقبل العملاء عبر WhatsApp ويبيع عبر الإنترنت.</p>
+    <div class="row">
+      <button type="button" class="btn btn-gold" data-go="pedir">اطلب خدمة</button>
+      <a class="btn btn-wa" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">تحدث عبر WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 · PEDIR SERVICIO ================= -->
+<section class="screen" id="screen-pedir" aria-label="اطلب خدمة">
+  <div class="wrap screen-head">
+    <p class="eyebrow">اطلب خدمة</p>
+    <h2>اختر خدمتك واطلبها هنا</h2>
+    <p class="lead">أسعار واضحة بالبيزو المكسيكي. الخدمات ذات السعر الثابت والباقات تُشترى عبر الإنترنت مع <b>اشترِ الآن</b> (Mercado Pago); las páginas y plataformas a la medida se <b>تُسعَّر عبر النموذج أو عبر WhatsApp</b>. يبدأ العمل بعد التحقق من دفعتك.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="catalog" id="catalogFixed"></div>
+
+    <div class="block">
+      <h3>الباقات الشهرية</h3>
+      <p class="note">حضورك الرقمي مُعتنى به شهرًا بعد شهر، دون أن تضطر إلى المتابعة. تُدفع مقدمًا كل شهر.</p>
+      <div class="catalog" id="catalogMonthly"></div>
+    </div>
+
+    <div class="block">
+      <h3>صفحات ومنصات مخصصة</h3>
+      <p class="note">عندما يحتاج عملك إلى أكثر من صفحة بسيطة. تُسعَّر هذه المشاريع: أخبرنا عن مشروعك وسنؤكد لك السعر الدقيق قبل البدء.</p>
+      <div class="catalog" id="catalogCustom"></div>
+    </div>
+
+    <div class="block">
+      <h3>لعملك</h3>
+      <p class="note">اضغط على نوع عملك وشاهد ما تشمله صفحتك في كل مستوى، مع مثال حقيقي.</p>
+      <div class="niche-list" id="nicheList"></div>
+    </div>
+
+    <div class="order" id="orderBox">
+      <p class="eyebrow">طلبك</p>
+      <h3>احسب استثمارك وأرسله</h3>
+      <p class="lead">اختر خدمتك وشاهد التقدير فورًا. ثم اختر كيفية طلبها: الخيارات الثلاثة موجودة هنا، دون بحث.</p>
+      <div class="order-paths">
+        <div class="order-path"><span class="n">1</span><h4>اشترِ الآن</h4><p>Solo para servicios con precio fijo y paquetes mensuales: paga en línea مع Mercado Pago (tarjeta, transferencia u OXXO).</p></div>
+        <div class="order-path"><span class="n">2</span><h4>اطلب عبر WhatsApp</h4><p>هل تفضّل التحدث أولًا؟ سنفتح لك المحادثة مع خدمتك مكتوبة مسبقًا.</p></div>
+        <div class="order-path"><span class="n">3</span><h4>املأ النموذج</h4><p>Déjanos tu nombre, tu WhatsApp y tu proyecto; nos llega listo y te respondemos.</p></div>
+      </div>
+      <div class="quote-grid">
+        <form class="card" id="quoteForm" novalidate>
+          <div class="two">
+            <div class="field"><label for="nombre">اسمك *</label>
+              <input type="text" id="nombre" autocomplete="name" placeholder="مثال: María González"></div>
+            <div class="field"><label for="telefono">رقم WhatsApp الخاص بك *</label>
+              <input type="tel" id="telefono" autocomplete="tel" inputmode="tel" placeholder="Ej. 55 1234 5678"></div>
+          </div>
+          <div class="field"><label for="negocio">نوع العمل</label>
+            <select id="negocio">
+              <option>مصور / فيديو</option>
+              <option>عيادة أو مكتب استشارات أو صالون</option>
+              <option>مطعم أو طعام</option>
+              <option>متجر أو منتجات</option>
+              <option>ورشة أو أثاث أو حدادة</option>
+              <option>مدرسة أو دورات</option>
+              <option>خدمات مهنية</option>
+              <option>عمل آخر</option>
+            </select>
+          </div>
+          <div class="field"><label for="servicio">الخدمة</label>
+            <select id="servicio"></select>
+          </div>
+          <div class="field" id="qtyField" hidden>
+            <label id="qtyLabel">الكمية</label>
+            <div class="qty-row">
+              <div class="qty">
+                <button type="button" id="qtyMinus" aria-label="أقل">−</button>
+                <output id="qtyOut">1</output>
+                <button type="button" id="qtyPlus" aria-label="أكثر">+</button>
+              </div>
+              <span class="qty-hint" id="qtyHint"></span>
+            </div>
+          </div>
+          <div class="field"><label>أضف إذا احتجت</label>
+            <div class="extras">
+              <label><input type="checkbox" class="extra" value="diagnostico"><span>التشخيص الرقمي<small>نراجع أولًا ما هو الأنسب</small></span><span class="p">+$499</span></label>
+              <label><input type="checkbox" class="extra" value="reel-prueba"><span>Reel تجريبي<small>بصورك وفيديوهاتك</small></span><span class="p">+$499</span></label>
+              <label><input type="checkbox" class="extra" value="reel-suelto"><span>Reel إضافي منفصل<small>جاهز للنشر</small></span><span class="p">+$650</span></label>
+            </div>
+          </div>
+          <div class="field"><label for="mensaje">Cuéntanos de tu proyecto (opcional)</label>
+            <textarea id="mensaje" placeholder="مثال: لديّ ورشة أثاث في Guadalajara وأريد البيع عبر الإنترنت…"></textarea>
+          </div>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="btn btn-wa" type="submit">أرسل النموذج عبر WhatsApp</button>
+          <p class="form-note">سيُفتح WhatsApp مع طلبك جاهزًا للإرسال. دون أي التزام.</p>
+        </form>
+        <aside class="summary" aria-live="polite">
+          <h4>تقديرك</h4>
+          <div class="sum-lines" id="sumLines"></div>
+          <div class="sum-total">
+            <small>الاستثمار التقديري</small>
+            <div class="total" id="sumTotal">$2,990 MXN</div>
+            <p id="sumNote">السعر بالبيزو المكسيكي (MXN). إنه تقدير: يُؤكَّد السعر النهائي عبر WhatsApp حسب مشروعك.</p>
+          </div>
+          <div class="checkout">
+            <h4 id="checkoutTitle">اشترِ عبر الإنترنت</h4>
+            <p id="buyNowNote">دفع آمن عبر Mercado Pago.</p>
+            <a class="btn btn-buy" id="buyNowBtn" href="#" target="_blank" rel="noopener">اشترِ الآن</a>
+            <a class="btn btn-wa" id="waOrderBtn" href="#" target="_blank" rel="noopener">احجز عبر WhatsApp</a>
+            <p class="secure" id="secureLine">يبدأ العمل عندما نتحقق من دفعتك.</p>
+          </div>
+          <div class="pay-note">
+            <b>كيف يتم الدفع:</b> مباشرة هنا بزر «اشترِ الآن» من Mercado Pago، أو نرسل إليك الرابط عبر WhatsApp إذا فضّلت الطلب أولًا. يبدأ العمل عندما نتحقق من دفعتك. أما <b>صفحة Express</b> se paga 50% para empezar ($1,495) y 50% a la entrega; tu página se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 · DEMOS ================= -->
+<section class="screen" id="screen-demos" aria-label="Demos">
+  <div class="wrap screen-head">
+    <p class="eyebrow">Demos</p>
+    <h2>شاهد كيف سيبدو موقعك</h2>
+    <p class="lead">اضغط على أي مثال واستكشفه كما سيفعل عميلك: الخدمات والأسعار والحجوزات وسلة التسوق والدفع. يُفتح في علامة تبويب جديدة.</p>
+  </div>
+  <div class="wrap">
+    <div class="demo-grid">
+      <a class="demo" href="https://muse.ai/s/demo-fotografo-sofia-studio-lo77wbhsxgp1/R_0VOipZydEYUQgajWhDfCPn3mBnmpyjUJpiwx64P8E" target="_blank" rel="noopener">
+        <span class="demo-view d-foto"><small>التصوير الفوتوغرافي</small><span class="t">معرض أعمال يحجز المواعيد</span><span class="pill">الحجوزات عبر WhatsApp</span></span>
+        <span class="demo-body"><h3>مصور</h3><p>معرض أعمال وباقات بالأسعار وزر مباشر إلى WhatsApp لحجز موعد دون المرور بـInstagram.</p>
+        <span class="demo-go">افتح العرض التجريبي ←</span></span>
+      </a>
+      <a class="demo" href="https://muse.ai/s/demo-clinica-dental-sofia-studio-xkxb77wcxpkxs56/-e27pYkVuXmbntvl_PXt5qRrwMH6nZctxjNuCm5EJhU" target="_blank" rel="noopener">
+        <span class="demo-view d-clinica"><small>الصحة</small><span class="t">احجز المواعيد من صفحتك</span><span class="pill">الخدمات والأسعار</span></span>
+        <span class="demo-body"><h3>عيادة أسنان</h3><p>خدمات بالأسعار وفريق العمل والتقييمات ونموذج موعد يصل جاهزًا إلى WhatsApp الخاص بك.</p>
+        <span class="demo-go">افتح العرض التجريبي ←</span></span>
+      </a>
+      <a class="demo" href="https://muse.ai/s/demo-tienda-en-linea-sofia-studio-xtxb77wcxjfexyl/llgxcU5dvZvYMF5AyZgrz7K5KdRrY7ti-Vz4xuZAYNo" target="_blank" rel="noopener">
+        <span class="demo-view d-tienda"><small>التجارة</small><span class="t">متجر مع سلة تسوق ودفع</span><span class="pill">اشترِ عبر الإنترنت</span></span>
+        <span class="demo-body"><h3>متجر إلكتروني</h3><p>كتالوج وسلة تسوق ودفع مدمج عبر الإنترنت: يشتري عميلك دون مغادرة الصفحة.</p>
+        <span class="demo-go">افتح العرض التجريبي ←</span></span>
+      </a>
+      <a class="demo" href="https://muse.ai/s/demo-landing-de-comida-con-37963c7f-nn77wcxuxywxsx0/CI2AnNRW7rFsLsuSRrWdeDRIpgAVEyPKJ_ITSeFT0dY" target="_blank" rel="noopener">
+        <span class="demo-view d-comida"><small>المطاعم</small><span class="t">قائمة طعام وطلبات توصيل</span><span class="pill">طلب عبر الإنترنت</span></span>
+        <span class="demo-body"><h3>الطعام والمطاعم</h3><p>قائمة طعام بالأسعار وسلة تسوق وطلب عبر الإنترنت مع التوصيل إلى المنزل، مباشرة إلى مطبخك.</p>
+        <span class="demo-go">افتح العرض التجريبي ←</span></span>
+      </a>
+      <a class="demo" href="https://forjabulat.com" target="_blank" rel="noopener">
+        <span class="demo-view d-forja"><small>ورشة · حالة حقيقية</small><span class="t">FORJA BULAT، حدادة عبر الإنترنت</span><span class="pill">الكتالوج والطلبات</span></span>
+        <span class="demo-body"><h3>FORJA BULAT</h3><p>ورشة حقيقية تبيع عبر الإنترنت: كتالوج وسلة تسوق وطلبات مخصصة وتواصل عبر WhatsApp.</p>
+        <span class="demo-go">افتح العرض التجريبي ←</span></span>
+      </a>
+      <a class="demo" href="https://idiomasconsofia.com" target="_blank" rel="noopener">
+        <span class="demo-view d-idiomas"><small>التعليم · مباشر</small><span class="t">اللغةs con Sofía، مدرسة عبر الإنترنت</span><span class="pill">دورات ودفع حقيقي</span></span>
+        <span class="demo-body"><h3>اللغةs con Sofía</h3><p>مدرستنا الخاصة لتعليم اللغات للأطفال: دورات وامتحانات وشهادات ودفع عبر الإنترنت يعمل اليوم.</p>
+        <span class="demo-go">شاهد الموقع المباشر ←</span></span>
+      </a>
+    </div>
+    <h2 style="margin-top:56px">أمثلة Reels</h2>
+    <p class="lead">فيديوهات قصيرة مثل التي نصنعها لعملك: ديناميكية وأنيقة وجاهزة للنشر. اضغط للتشغيل. لكل مثال رقمه: اطلبه هكذا: «أريد مثل №3».</p>
+    <style>
+      .reel-wheel{position:relative;height:580px;margin-top:20px;overflow:hidden}
+      .reel{position:absolute;left:50%;top:0;width:min(260px,62vw);background:#14110c;border:1px solid #2e2a20;border-radius:18px;overflow:hidden;transition:transform .6s ease,opacity .6s ease;cursor:pointer}
+      .reel video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000;pointer-events:none}
+      .reel.active video{pointer-events:auto}
+      .reel .num{position:absolute;top:10px;left:10px;z-index:5;background:#c9a227;color:#14110c;font-weight:900;font-size:1.15rem;line-height:1;padding:8px 12px;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.55)}
+      .reel figcaption{padding:14px 16px;color:#f2ede1;font-weight:700;font-size:1.05rem}
+      .reel figcaption small{display:block;color:#b8b0a0;font-weight:400;margin-top:4px}
+      .wheel-btn{position:absolute;top:42%;z-index:20;width:48px;height:48px;border-radius:50%;border:1px solid #c9a227;background:#14110cee;color:#e6c65c;font-size:28px;cursor:pointer}
+      .wheel-prev{left:6px}.wheel-next{right:6px}
+      @media(max-width:600px){.reel-wheel{height:545px}}
+    </style>
+    <div class="reel-wheel" id="reelWheel">
+      <button class="wheel-btn wheel-prev" aria-label="السابق">‹</button>
+      <button class="wheel-btn wheel-next" aria-label="التالي">›</button>
+      <figure class="reel"><span class="num">№1</span><video controls preload="metadata" playsinline src="/demos/demo-restaurante.mp4"></video><figcaption>№1 · مطعم<small>القائمة والطلبات والحجوزات</small></figcaption></figure>
+      <figure class="reel"><span class="num">№2</span><video controls preload="metadata" playsinline src="/demos/demo-dental.mp4"></video><figcaption>№2 · عيادة أسنان<small>المواعيد والثقة</small></figcaption></figure>
+      <figure class="reel"><span class="num">№3</span><video controls preload="metadata" playsinline src="/demos/demo-fotografo.mp4"></video><figcaption>№3 · مصور<small>معرض أعمال يحجز</small></figcaption></figure>
+      <figure class="reel"><span class="num">№4</span><video controls preload="metadata" playsinline src="/demos/demo-tienda.mp4"></video><figcaption>№4 · متجر إلكتروني<small>مفتوح 24/7</small></figcaption></figure>
+      <figure class="reel"><span class="num">№5</span><video controls preload="metadata" playsinline src="/demos/demo-viajes.mp4"></video><figcaption>№5 · سفر · غموض<small>أماكن لا يعرضها أحد تقريبًا</small></figcaption></figure>
+      <figure class="reel"><span class="num">№6</span><video controls preload="metadata" playsinline src="/demos/demo-forja.mp4"></video><figcaption>№6 · FORJA BULAT<small>حدادة مخصصة</small></figcaption></figure>
+      <figure class="reel"><span class="num">№7</span><video controls preload="metadata" playsinline src="/demos/demo-belleza.mp4"></video><figcaption>№7 · صالون تجميل<small>مواعيد عبر الإنترنت</small></figcaption></figure>
+      <figure class="reel"><span class="num">№8</span><video controls preload="metadata" playsinline src="/demos/demo-iren.mp4"></video><figcaption>№8 · علم النفس والخلوات<small>ديناميكي، بروح مرحة</small></figcaption></figure>
+      <figure class="reel"><span class="num">№9</span><video controls preload="metadata" playsinline src="/demos/demo-idiomas.mp4"></video><figcaption>№9 · مدرسة لغات<small>Shorts وReels لعملك</small></figcaption></figure>
+    </div>
+    <script>
+    (function(){var w=document.getElementById('reelWheel');if(!w)return;var items=[].slice.call(w.querySelectorAll('.reel'));var cur=0;
+    function render(){items.forEach(function(el,i){var d=i-cur;var n=items.length;if(d>n/2)d-=n;if(d<-n/2)d+=n;var a=Math.abs(d);
+    el.classList.toggle('active',d===0);
+    el.style.zIndex=10-a;
+    el.style.opacity=a>2?0:(d===0?1:.75);
+    el.style.pointerEvents=a>2?'none':'auto';
+    el.style.transform='translateX(calc(-50% + '+(d*62)+'%)) translateY('+(a*36)+'px) scale('+(d===0?1:(a===1?.78:.58))+') rotate('+(d*4)+'deg)';
+    var v=el.querySelector('video');if(d!==0&&v&&!v.paused)v.pause();});}
+    function go(d){cur=(cur+d+items.length)%items.length;render();}
+    w.querySelector('.wheel-prev').onclick=function(){go(-1)};
+    w.querySelector('.wheel-next').onclick=function(){go(1)};
+    items.forEach(function(el,i){el.onclick=function(){if(i!==cur){cur=i;render();}};});
+    var sx=null;w.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+    w.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(dx<0?1:-1);sx=null;},{passive:true});
+    render();})();
+    </script>
+    <div class="home-cta">
+      <h2>هل أعجبك أحدها؟</h2>
+      <p class="lead">اطلب نسختك بنفس الأسلوب، بهويتك وأسعارك وWhatsApp الخاص بك.</p>
+      <div class="row">
+        <button type="button" class="btn btn-gold" data-go="pedir">اطلب خدمة</button>
+        <a class="btn btn-wa" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%B4%D8%A7%D9%87%D8%AF%D8%AA%20%D8%A7%D9%84%D8%A3%D9%85%D8%AB%D9%84%D8%A9%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%88%D8%A7%D8%AD%D8%AF%D9%8B%D8%A7%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">اسأل عبر WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 · CONTACTO ================= -->
+<section class="screen" id="screen-contacto" aria-label="تواصل معنا">
+  <div class="wrap screen-head">
+    <p class="eyebrow">تواصل معنا</p>
+    <h2>لنتحدث عن عملك</h2>
+    <p class="lead">نخدم جميع أنحاء المكسيك، وكل شيء عبر الإنترنت. أسرع طريقة هي WhatsApp: اضغط على زر وستكون رسالتك مكتوبة مسبقًا.</p>
+  </div>
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>WhatsApp مباشر</h3>
+        <p class="phone-big">+52 77 0105 0555</p>
+        <p>أخبرنا بما تبيعه وما تحتاجه. سنرد عليك بالسعر والمواعيد والخطوة التالية، دون أي التزام.</p>
+        <a class="btn btn-wa" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">اكتب عبر WhatsApp</a>
+        <button type="button" class="btn btn-outline" data-go="pedir">أفضّل الطلب من الصفحة</button>
+      </div>
+      <form class="card contact-card" id="contactForm" novalidate style="display:grid">
+        <h3>راسلنا هنا</h3>
+        <div class="field"><label for="cNombre">اسمك *</label>
+          <input type="text" id="cNombre" autocomplete="name" placeholder="مثال: María González"></div>
+        <div class="field"><label for="cNegocio">عملك</label>
+          <input type="text" id="cNegocio" placeholder="مثال: عيادة أسنان في Puebla"></div>
+        <div class="field"><label for="cMensaje">ما الذي تحتاجه؟ *</label>
+          <textarea id="cMensaje" placeholder="مثال: أريد صفحة بخدماتي وزر إلى WhatsApp…"></textarea></div>
+        <p class="error" id="contactError" role="alert"></p>
+        <button class="btn btn-dark" type="submit">أرسل عبر WhatsApp</button>
+        <p class="form-note">سيُفتح WhatsApp مع رسالتك جاهزة للإرسال.</p>
+      </form>
+    </div>
+
+    <div class="block">
+      <h3>كيف نعمل</h3>
+      <p class="note">ببساطة ومباشرة ودون تعقيد، أينما كنت في المكسيك.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>أخبرنا عن عملك</h3><p>اطلب خدمتك في هذه الصفحة أو راسلنا عبر WhatsApp: ماذا تبيع، وماذا تحتاج، ومتى تحتاجه.</p></div>
+        <div class="step"><span class="n">2</span><h3>استلم عرضك</h3><p>نؤكد لك السعر النهائي وطريقة الدفع والمواعيد بوضوح، قبل البدء. دون مفاجآت.</p></div>
+        <div class="step"><span class="n">3</span><h3>انشر وبِع</h3><p>Al verificar tu pago empezamos; entregamos tu página, tienda o contenido listo para usar y te acompañamos en el arranque.</p></div>
+      </div>
+    </div>
+
+    <div class="block">
+      <h3 style="text-align:center">الأسئلة الشائعة</h3>
+      <div class="faq">
+        <details class="q"><summary>هل تعملون مع أعمال خارج مدينة مكسيكو؟</summary><p>نعم. نخدم جميع أنحاء المكسيك: العملية كلها عبر الإنترنت وWhatsApp، من الطلب حتى تسليم صفحتك أو متجرك أو محتواك.</p></details>
+        <details class="q"><summary>كيف أدفع مقابل خدمتي؟</summary><p>Puedes pagar directo en esta página con el botón «اشترِ الآن» de los servicios con precio fijo y los paquetes mensuales (Mercado Pago: tarjeta, transferencia u OXXO), o pedir por WhatsApp y te enviamos el enlace. Las páginas y plataformas a la medida se cotizan primero con el formulario o por WhatsApp. يبدأ العمل عندما نتحقق من دفعتك. La صفحة Express se paga 50% para empezar ($1,495) y 50% a la entrega, y se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.</p></details>
+        <details class="q"><summary>ما الفرق بين صفحة Express وصفحة Simple؟</summary><p>La صفحة Express ($2,990) es una página profesional con tus servicios, precios y botón a WhatsApp: perfecta para empezar a recibir clientes. La Simple (ابتداءً من $20,000) es un sitio completo con varias secciones, pensado para negocios que quieren una presencia más amplia. En el diagnóstico te decimos cuál te conviene.</p></details>
+        <details class="q"><summary>هل يقبل المتجر الإلكتروني الدفع بالبطاقة؟</summary><p>نعم. ندمج جميع طرق الدفع ليتمكن عميلك من الدفع عبر الإنترنت دون مغادرة صفحتك، وتتلقى أنت إشعارًا بكل طلب.</p></details>
+        <details class="q"><summary>هل أحتاج إلى تجهيز الصور والنصوص؟</summary><p>No necesariamente. Si ya tienes material, lo aprovechamos; si no, te guiamos en qué necesitamos y cómo conseguirlo. Para Reels trabajamos con tus fotos y video.</p></details>
+        <details class="q"><summary>هل سعر الحاسبة هو السعر النهائي؟</summary><p>إنه تقدير بأسعارنا المنشورة. عند استلام طلبك عبر WhatsApp نؤكد لك السعر النهائي ومواعيد مشروعك قبل البدء، دون مفاجآت.</p></details>
+        <details class="q"><summary>هل يمكنني البدء بشيء صغير؟</summary><p>Claro. Muchos clientes empiezan con el diagnóstico ($499) o un Reel تجريبي ($499) para ver cómo trabajamos, y después crecen a su página, tienda o paquete mensual.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<section aria-label="إنشاء التطبيقات" style="background:#0b0b0d;border-top:1px solid #26241f;padding:48px 0">
+  <div class="wrap">
+    <p class="eyebrow">خدمة جديدة</p>
+    <h2 style="color:#f4efe6">إنشاء التطبيقات</h2>
+    <p class="lead">عملك أيضًا على هاتف عملائك: تطبيقات Android وiOS، بسيطة أو كاملة، مصممة خصيصًا لك.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px">
+      <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
+        <h3 style="color:#c6a15b;margin:0 0 8px">تطبيق بسيط</h3>
+        <p style="color:#a49c8d;margin:0">ابتداءً من <b style="color:#f4efe6">$2,222 USD</b> · في المكسيك، والسعر حسب حساب مشروعك.</p>
+      </div>
+      <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
+        <h3 style="color:#c6a15b;margin:0 0 8px">تطبيق كامل</h3>
+        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> حسب الوظائف. تُسعَّر المرافقة والصيانة بشكل منفصل، شهريًا.</p>
+      </div>
+    </div>
+    <div class="row" style="margin-top:22px">
+      <a class="btn btn-wa" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D9%8B%D8%A7%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">اطلب تطبيقي عبر WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <button type="button" class="logo" data-go="inicio" aria-label="SOFIA STUDIO — الذهاب إلى الرئيسية">
+      <span class="mark">S</span><span><b>SOFIA STUDIO</b><small>وكالة رقمية</small></span>
+    </button>
+    <nav aria-label="تذييل الصفحة">
+      <button type="button" data-go="inicio">الرئيسية</button>
+      <button type="button" data-go="pedir">اطلب خدمة</button>
+      <button type="button" data-go="demos">Demos</button>
+      <button type="button" data-go="contacto">تواصل معنا</button>
+      <a href="https://idiomasconsofia.com/links" target="_blank" rel="noopener" style="color:#b8b0a0;font-weight:700;padding:11px 13px;border-radius:999px;text-decoration:none;display:inline-flex;align-items:center;min-height:46px">جميع روابطنا</a>
+    </nav>
+    <div class="fine">
+      <span>SOFIA STUDIO — وكالة رقمية للأعمال في جميع أنحاء جمهورية المكسيك.</span>
+      <span>صفحات ويب · متجر إلكتروني · Reels · شبكات التواصل الاجتماعي · تطبيقات Android وiOS · WhatsApp +52 77 0105 0555</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener" aria-label="اكتب عبر WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7.1L4 29l7.2-2.3c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3c-.9-1.4-1.4-3-1.4-4.7C7.6 10.6 11.4 6.9 16 6.9s8.4 3.7 8.4 8.3-3.8 9.5-8.4 9.5zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-3.4-4-3.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<nav class="tabbar" aria-label="الشاشات">
+  <button type="button" data-go="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>الرئيسية</button>
+  <button type="button" data-go="pedir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>اطلب</button>
+  <button type="button" data-go="demos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4.5-2.5z"/></svg>Demos</button>
+  <button type="button" data-go="contacto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/></svg>تواصل معنا</button>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var WA = "527701050555";
+  var fmt = function(n){ return "$" + n.toLocaleString("es-MX"); };
+  function waLink(text){ return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+  var WA_ICON = '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.4 7.1L4 29l7.2-2.3c1.5.8 3.1 1.2 4.8 1.2 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.7c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.2 1 1-3.1-.2-.3c-.9-1.4-1.4-3-1.4-4.7C7.6 10.6 11.4 6.9 16 6.9s8.4 3.7 8.4 8.3-3.8 9.5-8.4 9.5zm4.6-6.9c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1-2.3-1.1-3.8-3.4-4-3.6-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5v-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>';
+
+  /* ===== Catálogo ===== */
+  var SERVICES = {
+    "diagnostico":    {name:"التشخيص الرقمي", price:499, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-57bf7b10-565b-425c-8e0e-d2f6ddfc0ca2"},
+      desc:"نراجع حضورك على الإنترنت ونخبرك بما يعيقك وما يجب فعله أولًا.",
+      includes:["مراجعة ملفك ومحتواك","ما الذي يعيق مبيعاتك","توصيات محددة للتحسين"]},
+    "reel-prueba":    {name:"Reel تجريبي", price:499, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-2c987aa0-27e4-4770-8dea-34540d3109d3"},
+      desc:"Reel مصنوع من صورك وفيديوهاتك، جاهز للنشر لترى كيف تبدو هويتك في الفيديو.",
+      includes:["1 Reel بصورك وفيديوهاتك","المونتاج والموسيقى والنص مشمولة","التسليم خلال 48 h بعد الدفع"]},
+    "reel-suelto":    {name:"Reel منفصل", price:650, group:"fixed", pay:{amount:650, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-9ae9e917-9007-471f-835d-0aadda9164d1"}, qty:{label:"كم عدد Reels؟", unit:"Reel(es)", max:30},
+      desc:"Reel كامل في كل مرة تحتاجه، دون باقة شهرية.",
+      includes:["1 Reel لمنتجك أو خدمتك أو عرضك الترويجي","المونتاج والموسيقى والنص مشمولة"]},
+    "pagina-express": {name:"صفحة Express", price:2990, group:"fixed", pay:{amount:1495, anticipo:true, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003"},
+      desc:"Una página profesional con tus servicios, precios y botón directo a tu WhatsApp. Se paga 50% para empezar ($1,495) y 50% a la entrega.",
+      includes:["صفحة بسيطة بخدماتك وأسعارك","زر مباشر إلى WhatsApp الخاص بك","روابط شبكات التواصل الاجتماعي الخاصة بك والخريطة","50% في البداية و50% عند التسليم؛ تُسلَّم صفحتك بعد الدفعة الثانية"]},
+    "cotizar-nicho":  {name:"صفحة لعملي", price:2990, group:"quote", desde:true,
+      desc:"", includes:[]},
+    "presencia":      {name:"باقة الحضور", price:2990, group:"monthly", monthly:true, pay:{amount:2990, url:"https://mpago.la/1rep26c"}, qty:{label:"كم عدد الأشهر؟", unit:"شهر/أشهر", max:12},
+      desc:"حضورك مُعتنى به شهرًا بعد شهر لتبدو نشطًا دائمًا.",
+      includes:["إنشاء Reels ومنشورات بانتظام","خطة محتوى لشبكات التواصل الخاصة بك"]},
+    "ventas":         {name:"باقة المبيعات", price:4990, group:"monthly", monthly:true, hot:true, pay:{amount:4990, url:"https://mpago.la/1kpACjS"}, qty:{label:"كم عدد الأشهر؟", unit:"شهر/أشهر", max:12},
+      desc:"محتوى أكثر من باقة الحضور، مع التركيز على تحويل المتابعين إلى عملاء.",
+      includes:["كل ما في باقة الحضور","حجم محتوى أكبر","التركيز على المبيعات"]},
+    "total":          {name:"الباقة الكاملة", price:7990, group:"monthly", monthly:true, pay:{amount:7990, url:"https://mpago.la/2BBQvrT"}, qty:{label:"كم عدد الأشهر؟", unit:"شهر/أشهر", max:12},
+      desc:"حضورك الكامل على الإنترنت: المحتوى والصفحات والشبكات في باقة واحدة.",
+      includes:["كل ما في باقة المبيعات","إنشاء وتصميم الصفحات","استراتيجية المحتوى","إدارة منتظمة لشبكات التواصل الاجتماعي الخاصة بك"]},
+    "simple":         {name:"صفحة Simple", price:20000, group:"custom", desde:true,
+      desc:"موقع كامل بعدة أقسام لعرض عملك بمستوى احترافي.",
+      includes:["عدة أقسام مخصصة لك","الخدمات ومعرض الأعمال والتواصل","تظهر على Google في مدينتك"]},
+    "completa":       {name:"صفحة كاملة", price:40000, group:"custom", desde:true,
+      desc:"كتالوج وحجوزات عبر الإنترنت ونماذج متقدمة للأعمال التي تبيع بالفعل.",
+      includes:["حجز عبر الإنترنت مع دفعة مقدمة","كتالوج كامل للخدمات","تأكيدات تلقائية"]},
+    "plataforma":     {name:"منصة / متجر إلكتروني", price:80000, group:"custom", desde:true,
+      desc:"متجر إلكتروني مع سلة تسوق ودمج جميع طرق الدفع ولوحة إدارة.",
+      includes:["سلة تسوق كاملة","بطاقة وMercado Pago وتحويل وOXXO","لوحة المنتجات والطلبات"]},
+    "enterprise":     {name:"Enterprise مخصصة", price:1000000, group:"custom", desde:true,
+      desc:"أنظمة مخصصة للشركات: العمليات والعملاء والمبيعات في منصة واحدة.",
+      includes:["منصة مصممة لشركتك","المبيعات والعملاء والتشغيل معًا","مرافقة عند الانطلاق"]}
+  };
+  var EXTRAS = {
+    "diagnostico": {name:"التشخيص الرقمي", price:499},
+    "reel-prueba": {name:"Reel تجريبي", price:499},
+    "reel-suelto": {name:"Reel إضافي منفصل", price:650}
+  };
+
+  function cardHTML(key){
+    var s = SERVICES[key];
+    var price = (s.desde ? "<small>ابتداءً من</small> " : "") + fmt(s.price) + " <small>MXN" + (s.monthly ? " / شهر" : "") + "</small>";
+    var waText = s.group === "custom"
+      ? "مرحبًا SOFIA STUDIO. أريد عرض سعر: " + s.name + " (ابتداءً من " + fmt(s.price) + " MXN). عملي هو: "
+      : "مرحبًا SOFIA STUDIO. أريد الحجز: " + s.name + " (" + fmt(s.price) + " MXN" + (s.monthly ? " / شهر" : "") + "). Mi negocio es: ";
+    var buyLabel = s.pay ? "اشترِ الآن · " + fmt(s.pay.amount) + (s.monthly ? "/شهر" : "") + (s.pay.anticipo ? " دفعة مقدمة" : "") : "";
+    var primary = s.group === "custom"
+      ? '<button type="button" class="btn btn-dark" data-pick="' + key + '">اطلب عرض سعر بالنموذج</button>'
+      : '<a class="btn btn-buy" href="' + s.pay.url + '" target="_blank" rel="noopener">' + buyLabel + '</a>' +
+        '<button type="button" class="btn ' + (s.hot ? "btn-ghost" : "btn-outline") + '" data-pick="' + key + '">اطلب بالنموذج</button>';
+    return '<article class="scard' + (s.hot ? " hot" : "") + '">' +
+      (s.hot ? '<span class="badge">الأكثر اختيارًا</span>' : "") +
+      "<h3>" + s.name + '</h3><span class="amount">' + price + "</span><p>" + s.desc + "</p>" +
+      (s.group === "fixed" || s.group === "monthly" ? '<p class="includes-title">ما الذي يشمله</p>' : "") +
+      "<ul>" + s.includes.map(function(i){ return "<li>" + i + "</li>"; }).join("") + "</ul>" +
+      '<div class="actions">' + primary +
+      '<a class="btn btn-wa" href="' + waLink(waText) + '" target="_blank" rel="noopener" aria-label="احجز عبر WhatsApp: ' + s.name + '">' + WA_ICON + "عبر WhatsApp</a></div>" +
+      (s.pay ? '<p class="pay-line">دفع آمن عبر الإنترنت مع Mercado Pago' + (s.pay.anticipo ? " · اليوم فقط الدفعة المقدمة بنسبة 50%" : "") + "</p>" : "") +
+      "</article>";
+  }
+  ["fixed","monthly","custom"].forEach(function(g){
+    var el = document.getElementById(g === "fixed" ? "catalogFixed" : g === "monthly" ? "catalogMonthly" : "catalogCustom");
+    el.innerHTML = Object.keys(SERVICES).filter(function(k){ return SERVICES[k].group === g; }).map(cardHTML).join("");
+  });
+
+  /* ===== Nichos dentro de اطلب خدمة ===== */
+  var NICHES = [
+    {title:"المصورون", business:"مصور / فيديو",
+     text:"معرض أعمال وباقات بالأسعار وحجوزات مواعيد دون الاعتماد على Instagram. يصل العميل إلى WhatsApp الخاص بك وقد قرر بالفعل، لا ليسأل عن الأساسيات.",
+     demo:"https://muse.ai/s/demo-fotografo-sofia-studio-lo77wbhsxgp1/R_0VOipZydEYUQgajWhDfCPn3mBnmpyjUJpiwx64P8E"},
+    {title:"عيادات الأسنان", business:"عيادة أو مكتب استشارات أو صالون",
+     text:"خدمات بالأسعار وفريق العمل والتقييمات ومواعيد تصل جاهزة إلى WhatsApp الخاص بك. أيضًا للمكاتب الطبية والعيادات البيطرية والصالونات.",
+     demo:"https://muse.ai/s/demo-clinica-dental-sofia-studio-xkxb77wcxpkxs56/-e27pYkVuXmbntvl_PXt5qRrwMH6nZctxjNuCm5EJhU"},
+    {title:"المتاجر الإلكترونية", business:"متجر أو منتجات",
+     text:"كتالوج وسلة تسوق ودفع عبر الإنترنت: تبيع على مدار 24 ساعة في جميع أنحاء المكسيك، دون عمولات الأسواق الإلكترونية.",
+     demo:"https://muse.ai/s/demo-tienda-en-linea-sofia-studio-xtxb77wcxjfexyl/llgxcU5dvZvYMF5AyZgrz7K5KdRrY7ti-Vz4xuZAYNo"},
+    {title:"المطاعم والطعام", business:"مطعم أو طعام",
+     text:"قائمة طعام بالأسعار وطلبات توصيل وحجوزات مباشرة إلى مطبخك، دون دفع عمولات التطبيقات.",
+     demo:"https://muse.ai/s/demo-landing-de-comida-con-37963c7f-nn77wcxuxywxsx0/CI2AnNRW7rFsLsuSRrWdeDRIpgAVEyPKJ_ITSeFT0dY"},
+    {title:"الورش والأثاث", business:"ورشة أو أثاث أو حدادة",
+     text:"كتالوج أعمالك وعروض أسعار مخصصة بالمقاسات والصور وطلبات عبر الإنترنت في جميع أنحاء المكسيك، مثل FORJA BULAT.",
+     demo:"https://forjabulat.com"}
+  ];
+  document.getElementById("nicheList").innerHTML = NICHES.map(function(n){
+    return '<details class="niche"><summary>' + n.title + '</summary><div class="nbody"><p>' + n.text + "</p>" +
+      '<div class="levels-mini">' +
+      "<div><span>المستوى 1 · صفحة بسيطة مع WhatsApp</span><b>$2,990 MXN</b></div>" +
+      "<div><span>المستوى 2 · موقع مع حجز عبر الإنترنت ودفعة مقدمة</span><b>ابتداءً من $40,000 MXN</b></div>" +
+      "<div><span>المستوى 3 · موقع مع متجر وسلة تسوق ودفع</span><b>ابتداءً من $80,000 MXN</b></div></div>" +
+      '<div class="nact"><button type="button" class="btn btn-dark" data-pick="cotizar-nicho" data-business="' + n.business + '">اطلب عرض سعر بالنموذج</button>' +
+      '<a class="btn btn-wa" href="' + waLink("مرحبًا SOFIA STUDIO. لديّ عمل في مجال " + n.title.toLowerCase() + " وأريد عرض سعر لصفحتي.") + '" target="_blank" rel="noopener">' + WA_ICON + "WhatsApp</a>" +
+      '<a class="btn btn-outline" href="' + n.demo + '" target="_blank" rel="noopener">شاهد مثالًا حقيقيًا</a></div>' +
+      "</div></details>";
+  }).join("");
+
+  /* ===== Calculadora / pedido ===== */
+  var sel = document.getElementById("servicio");
+  Object.keys(SERVICES).forEach(function(k){
+    var s = SERVICES[k], o = document.createElement("option");
+    o.value = k;
+    o.textContent = s.name + " — " + (s.desde ? "ابتداءً من " : "") + fmt(s.price) + (s.monthly ? " / شهر" : "") + " MXN";
+    sel.appendChild(o);
+  });
+  sel.value = "pagina-express";
+  var qty = 1;
+  var qtyField = document.getElementById("qtyField"), qtyLabel = document.getElementById("qtyLabel"),
+      qtyHint = document.getElementById("qtyHint"), qtyOut = document.getElementById("qtyOut");
+  function current(){ return SERVICES[sel.value]; }
+  function isQuote(s){ return s.group === "custom" || s.group === "quote"; }
+  function calc(){
+    var s = current(), lines = [], total = 0, q = s.qty ? qty : 1;
+    total += s.price * q;
+    lines.push({label: s.name + (s.qty ? " × " + q + " " + s.qty.unit : "") + (s.desde ? " (ابتداءً من)" : ""), amount: s.price * q});
+    document.querySelectorAll(".extra:checked").forEach(function(cb){
+      if (cb.value === sel.value) return;
+      var e = EXTRAS[cb.value];
+      total += e.price;
+      lines.push({label: "+ " + e.name, amount: e.price});
+    });
+    return {lines:lines, total:total, qty:q};
+  }
+  function render(){
+    var s = current();
+    if (s.qty){
+      qtyField.hidden = false;
+      qtyLabel.textContent = s.qty.label;
+      qtyHint.textContent = fmt(s.price) + (s.monthly ? " / شهر" : " للوحدة");
+      qty = Math.min(Math.max(qty,1), s.qty.max);
+      qtyOut.textContent = qty;
+    } else { qtyField.hidden = true; qty = 1; }
+    var r = calc();
+    document.getElementById("sumLines").innerHTML = r.lines.map(function(l){
+      return "<div><span>" + l.label + "</span><b>" + fmt(l.amount) + "</b></div>";
+    }).join("");
+    document.getElementById("sumTotal").textContent = (s.desde ? "ابتداءً من " : "") + fmt(r.total) + " MXN";
+    document.getElementById("sumNote").textContent =
+      "السعر بالبيزو المكسيكي (MXN)." +
+      (s.monthly ? " الباقة الشهرية: يُظهر المبلغ الإجمالي الأشهر المختارة." : "") +
+      (sel.value === "pagina-express" ? " صفحة Express: تدفع $1,495 للبدء و$1,495 عند التسليم." : "") +
+      " إنه تقدير: يُؤكَّد السعر النهائي عبر WhatsApp حسب مشروعك.";
+    var extrasOn = document.querySelectorAll(".extra:checked").length;
+    var buyBtn = document.getElementById("buyNowBtn"), buyNote = document.getElementById("buyNowNote");
+    var waBtn = document.getElementById("waOrderBtn");
+    waBtn.href = waLink("مرحبًا SOFIA STUDIO. أريد " + (isQuote(s) ? "cotizar" : "reservar") + ": " + s.name +
+      " (" + (s.desde ? "ابتداءً من " : "") + fmt(r.total) + " MXN). عملي هو: ");
+    var checkoutTitle = document.getElementById("checkoutTitle");
+    var secureLine = document.getElementById("secureLine");
+    if (s.pay && r.qty === 1 && extrasOn === 0){
+      checkoutTitle.textContent = "اشترِ عبر الإنترنت";
+      secureLine.textContent = "يبدأ العمل عندما نتحقق من دفعتك.";
+      buyBtn.hidden = false;
+      buyBtn.href = s.pay.url;
+      buyBtn.textContent = "اشترِ الآن · " + fmt(s.pay.amount) + (s.monthly ? "/شهر" : "") + (s.pay.anticipo ? " دفعة مقدمة" : "");
+      buyNote.textContent = s.pay.anticipo
+        ? "اليوم تدفع فقط الدفعة المقدمة بنسبة 50% (" + fmt(s.pay.amount) + ") عبر Mercado Pago؛ والباقي عند تسليم صفحتك."
+        : "تدفع " + fmt(s.pay.amount) + (s.monthly ? " شهريًا" : "") + " عبر الإنترنت مع Mercado Pago: بطاقة أو تحويل أو OXXO.";
+    } else {
+      buyBtn.hidden = true;
+      checkoutTitle.textContent = isQuote(s) ? "اطلب عرض سعر لهذا المشروع" : "اطلب هذه الخدمة";
+      secureLine.textContent = isQuote(s)
+        ? "دون دفع مقدم: نؤكد لك أولًا السعر الدقيق."
+        : "نرسل إليك رابط الدفع بالمبلغ الإجمالي الدقيق.";
+      buyNote.textContent = isQuote(s)
+        ? "يُسعَّر هذا المشروع أولًا: اطلبه عبر WhatsApp أو بالنموذج وسنؤكد لك السعر الدقيق قبل الدفع."
+        : "الشراء المباشر عبر الإنترنت مخصص لخدمة واحدة. أزل الإضافات أو اترك الكمية عند 1 للدفع هنا، أو اطلبه عبر WhatsApp وسنرسل إليك رابط المبلغ الإجمالي.";
+    }
+  }
+  sel.addEventListener("change", function(){ qty = 1; render(); });
+  document.querySelectorAll(".extra").forEach(function(cb){ cb.addEventListener("change", render); });
+  document.getElementById("qtyMinus").addEventListener("click", function(){ qty--; render(); });
+  document.getElementById("qtyPlus").addEventListener("click", function(){ qty++; render(); });
+
+  document.getElementById("quoteForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = document.getElementById("nombre").value.trim();
+    var telefono = document.getElementById("telefono").value.trim();
+    var err = document.getElementById("formError");
+    if (!nombre || telefono.replace(/\D/g,"").length < 10){
+      err.textContent = "اكتب اسمك ورقم WhatsApp صالحًا من 10 أرقام لنتمكن من الرد عليك.";
+      err.classList.add("show");
+      (!nombre ? document.getElementById("nombre") : document.getElementById("telefono")).focus();
+      return;
+    }
+    err.classList.remove("show");
+    var s = current(), r = calc();
+    var lines = [
+      "مرحبًا SOFIA STUDIO. أريد " + (isQuote(s) ? "cotizar" : "reservar") + " خدمة.",
+      "", "الاسم: " + nombre, "رقم WhatsApp الخاص بي: " + telefono,
+      "نوع العمل: " + document.getElementById("negocio").value,
+      "الخدمة: " + s.name + (s.qty ? " × " + r.qty + " " + s.qty.unit : "")
+    ];
+    r.lines.slice(1).forEach(function(l){ lines.push("إضافة: " + l.label.replace("+ ","") + " (" + fmt(l.amount) + ")"); });
+    lines.push("تقدير الصفحة: " + (s.desde ? "ابتداءً من " : "") + fmt(r.total) + " MXN");
+    var msg = document.getElementById("mensaje").value.trim();
+    if (msg) lines.push("", "مشروعي: " + msg);
+    window.open(waLink(lines.join("\n")), "_blank");
+  });
+
+  document.getElementById("contactForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var nombre = document.getElementById("cNombre").value.trim();
+    var mensaje = document.getElementById("cMensaje").value.trim();
+    var err = document.getElementById("contactError");
+    if (!nombre || !mensaje){
+      err.textContent = "اكتب اسمك وما تحتاجه، وسنرد عليك عبر WhatsApp.";
+      err.classList.add("show");
+      (!nombre ? document.getElementById("cNombre") : document.getElementById("cMensaje")).focus();
+      return;
+    }
+    err.classList.remove("show");
+    var negocio = document.getElementById("cNegocio").value.trim();
+    var lines = ["مرحبًا SOFIA STUDIO. أنا " + nombre + "."];
+    if (negocio) lines.push("عملي: " + negocio);
+    lines.push("أحتاج: " + mensaje);
+    window.open(waLink(lines.join("\n")), "_blank");
+  });
+
+  /* ===== Navegación por pantallas (sin anclas ni scroll largo) ===== */
+  var SCREENS = {inicio:"الرئيسية", pedir:"اطلب خدمة", demos:"Demos", contacto:"تواصل معنا"};
+  var burgerBtn = document.getElementById("burger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function setMenu(open){
+    mobileMenu.classList.toggle("open", open);
+    burgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    burgerBtn.setAttribute("aria-label", open ? "أغلق القائمة" : "افتح القائمة");
+  }
+  burgerBtn.addEventListener("click", function(){ setMenu(!mobileMenu.classList.contains("open")); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && mobileMenu.classList.contains("open")){ setMenu(false); burgerBtn.focus(); }
+  });
+
+  function showScreen(id){
+    if (!SCREENS[id]) id = "inicio";
+    Object.keys(SCREENS).forEach(function(k){
+      document.getElementById("screen-" + k).classList.toggle("active", k === id);
+    });
+    document.querySelectorAll("[data-go]").forEach(function(b){
+      if (b.getAttribute("data-go") === id) b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    document.title = id === "inicio" ? "SOFIA STUDIO — وكالة رقمية" : SCREENS[id] + " — SOFIA STUDIO";
+    setMenu(false);
+    window.scrollTo(0, 0);
+    try { history.replaceState(null, "", "#" + id); } catch(e){}
+  }
+
+  function headerOffset(){
+    var h = document.querySelector("header");
+    return (h ? h.getBoundingClientRect().height : 66) + 14;
+  }
+  function scrollBelowHeader(el){
+    var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - headerOffset();
+    window.scrollTo(0, Math.max(0, y));
+  }
+  function goToOrder(){
+    scrollBelowHeader(document.getElementById("orderBox"));
+  }
+
+  /* Al abrir un nicho, su título nunca queda bajo la cabecera fija */
+  document.querySelectorAll("details.niche").forEach(function(d){
+    d.addEventListener("toggle", function(){
+      if (!d.open) return;
+      var top = d.getBoundingClientRect().top;
+      if (top < headerOffset()) scrollBelowHeader(d);
+    });
+  });
+
+  document.addEventListener("click", function(ev){
+    var pick = ev.target.closest ? ev.target.closest("[data-pick]") : null;
+    if (pick){
+      sel.value = pick.getAttribute("data-pick");
+      qty = 1; render();
+      var biz = pick.getAttribute("data-business");
+      if (biz) document.getElementById("negocio").value = biz;
+      showScreen("pedir");
+      goToOrder();
+      return;
+    }
+    var go = ev.target.closest ? ev.target.closest("[data-go]") : null;
+    if (go){ showScreen(go.getAttribute("data-go")); return; }
+    if (mobileMenu.classList.contains("open") && !(ev.target.closest && ev.target.closest("header"))) setMenu(false);
+  });
+
+  var start = (location.hash || "").replace("#","");
+  showScreen(SCREENS[start] ? start : "inicio");
+  render();
+})();
+</script>
+</body>
+</html>
