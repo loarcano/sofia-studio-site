@@ -948,5 +948,41 @@ if ("IntersectionObserver" in window){
 renderGrid();
 renderSummary();
 </script>
+<script>
+/* Referido de socio SOFIA STUDIO: ?ref=CODIGO se recuerda 90 días y se agrega a WhatsApp */
+(function(){
+  var REF_KEY="sofia_ref", REF="";
+  try{
+    var q=new URLSearchParams(location.search).get("ref");
+    if(q && /^[A-Za-z0-9_-]{1,32}$/.test(q)){
+      REF=q;
+      try{localStorage.setItem(REF_KEY,JSON.stringify({code:q,exp:Date.now()+90*24*60*60*1000}));}catch(e){}
+      document.cookie=REF_KEY+"="+encodeURIComponent(q)+"; max-age="+(90*24*60*60)+"; path=/; SameSite=Lax";
+    }else{
+      var raw=null; try{raw=localStorage.getItem(REF_KEY);}catch(e){}
+      if(raw){var r=JSON.parse(raw); if(r&&r.code&&r.exp>Date.now()) REF=r.code;}
+      if(!REF){var m=document.cookie.match(/(?:^|; )sofia_ref=([^;]*)/); if(m) REF=decodeURIComponent(m[1]);}
+    }
+  }catch(e){}
+  if(!REF) return;
+  var suffix=" Vengo recomendado por el socio "+REF+".";
+  function fix(url){
+    try{
+      var u=new URL(url,location.href);
+      if(u.hostname!=="wa.me") return url;
+      var t=u.searchParams.get("text")||"";
+      if(t.indexOf(REF)===-1) u.searchParams.set("text",t+suffix);
+      return u.toString();
+    }catch(e){return url;}
+  }
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(function(a){a.href=fix(a.href);});
+  document.addEventListener("click",function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');
+    if(a) a.href=fix(a.href);
+  },true);
+  var origOpen=window.open;
+  window.open=function(url){ if(url) url=fix(url); return origOpen.apply(window,arguments); };
+})();
+</script>
 </body>
 </html>
