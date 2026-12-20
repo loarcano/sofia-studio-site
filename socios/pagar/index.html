@@ -11,15 +11,22 @@ a.wa{display:block;text-align:center;border:1px solid #c6a15b;color:#c6a15b;padd
 <script>
 const c=new URLSearchParams(location.search).get('c');
 const money=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN';
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 fetch('/api/socios/pay-page?c='+encodeURIComponent(c)).then(r=>r.json()).then(d=>{
  if(d.error){document.getElementById('box').textContent=d.error;return;}
- let h=`<p class="mut">Pago para</p><h2>${d.business}</h2><p>${d.service}</p>
- <p class="mut">Total del servicio: ${money(d.total)}</p><p>A pagar ahora:</p><p class="big">${money(d.due)}</p>`;
- if(d.status==='pagado') h+='<p>✅ Pago registrado. Gracias, empezamos tu proyecto.</p>';
- else if(d.payUrl) h+=`<a class="btn" href="${d.payUrl}">Pagar con Mercado Pago</a>
+ let h=`<p class="mut">Pago para</p><h2>${esc(d.business)}</h2><p>${esc(d.service)}</p>`;
+ if(d.quoted){
+  h+=`<p>Estamos calculando el precio exacto de tu proyecto según lo que pediste. En unos minutos tu socio te confirma el precio final y aquí mismo aparecerá tu botón de pago (pagas el ${d.payPercent}% ahora).</p>`;
+ }else{
+  h+=`<p class="mut">Precio total del servicio: ${money(d.total)}</p>
+  <p>A pagar ahora (${d.payPercent}%):</p><p class="big">${money(d.due)}</p>
+  ${d.remainder>0?`<p class="mut">Resto a la entrega: ${money(d.remainder)}</p>`:'<p class="mut">Pago completo, sin resto.</p>'}`;
+  if(d.status==='pagado') h+='<p>✅ Pago registrado. Gracias, empezamos tu proyecto.</p>';
+  else if(d.payUrl) h+=`<a class="btn" href="${esc(d.payUrl)}">Pagar con Mercado Pago</a>
    <p class="mut">El pago se hace en Mercado Pago, desde tu teléfono. Al pagar, el trabajo se pone en marcha y se lleva hasta su entrega.</p>`;
- else h+=`<p>Para pagar este servicio te enviamos el enlace de pago por WhatsApp. Escríbenos y te lo mandamos enseguida.</p>`;
- h+=`<a class="wa" href="https://wa.me/527701050555?text=${encodeURIComponent('Hola, SOFIA STUDIO. Soy '+d.business+', quiero pagar: '+d.service)}">WhatsApp SOFIA STUDIO</a>`;
+  else h+=`<p>Para pagar este monto te enviamos el enlace de pago por WhatsApp. Escríbenos y te lo mandamos enseguida.</p>`;
+ }
+ h+=`<a class="wa" href="https://wa.me/527701050555?text=${encodeURIComponent('Hola, SOFIA STUDIO. Soy '+d.business+', quiero pagar: '+d.service+(d.quoted?'':' — '+money(d.due)))}">WhatsApp SOFIA STUDIO</a>`;
  document.getElementById('box').innerHTML=h;
 }).catch(()=>{document.getElementById('box').textContent='Error al cargar. Escríbenos por WhatsApp +52 77 0105 0555.'});
 </script></body></html>
