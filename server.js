@@ -213,6 +213,19 @@ async function api(req,res,url){
     if(!amount||amount<=0) return json(res,400,{error:'Monto no válido'});
     return json(res,201,{payment:recordPayment(c,amount,'manual',null)});
   }
+  const delMatch = p.match(/^\/api\/socios\/clients\/([\w-]+)\/delete$/);
+  if (delMatch && req.method==='POST'){
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador puede eliminar clientes'});
+    const idx=db.clients.findIndex(x=>x.id===delMatch[1]);
+    if(idx<0) return json(res,404,{error:'Cliente no encontrado'});
+    const b=await body(req);
+    const pays=db.payments.filter(x=>x.clientId===delMatch[1]);
+    if(pays.length && !b.force)
+      return json(res,409,{error:'Este cliente tiene pagos verificados. Confirma la eliminación forzada para borrarlo con sus pagos y comisiones.',payments:pays.length});
+    db.clients.splice(idx,1);
+    db.payments=db.payments.filter(x=>x.clientId!==delMatch[1]);
+    save(); return json(res,200,{ok:true,deletedPayments:pays.length});
+  }
   const commMatch = p.match(/^\/api\/socios\/payments\/([\w-]+)\/commission-paid$/);
   if (commMatch && req.method==='POST'){
     if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
