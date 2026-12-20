@@ -16,13 +16,29 @@ const SERVICES = [
   { id:'pagina-express', name:'Página Express (50% anticipo)', total:2990, due:1495, payUrl:'https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003' },
   { id:'landing-entrega', name:'Landing WhatsApp + entrega Uber/DiDi (50% anticipo)', total:4990, due:2495, payUrl:null },
   { id:'tienda-premium', name:'Tienda premium Mercado Libre (50% anticipo)', total:8990, due:4495, payUrl:null },
-  { id:'tienda-pago', name:'Tienda con carrito y pago en línea (50% anticipo)', total:11990, due:5995, payUrl:null },
+  { id:'tienda-pago', name:'Tienda con carrito y pago en línea (desde $9,990)', total:9990, due:4995, payUrl:null, quote:true },
   { id:'sincronizacion-ml', name:'Sincronización Mercado Libre (50% anticipo)', total:19990, due:9995, payUrl:null },
+  { id:'pagina-simple', name:'Página Simple (desde $20,000)', total:20000, due:10000, payUrl:null, quote:true },
+  { id:'pagina-completa', name:'Página Completa (desde $40,000)', total:40000, due:20000, payUrl:null, quote:true },
+  { id:'plataforma', name:'Plataforma (desde $80,000)', total:80000, due:40000, payUrl:null, quote:true },
+  { id:'app', name:'Aplicación Android/iOS (desde $2,222 USD)', total:0, due:0, payUrl:null, quote:true },
   { id:'presencia', name:'Paquete Presencia (primer mes)', total:2990, due:2990, payUrl:'https://mpago.la/1rep26c' },
   { id:'ventas', name:'Paquete Ventas (primer mes)', total:4990, due:4990, payUrl:'https://mpago.la/1kpACjS' },
   { id:'total', name:'Paquete Total (primer mes)', total:7990, due:7990, payUrl:'https://mpago.la/2BBQvrT' },
   { id:'mantenimiento', name:'Mantenimiento de sitio (primer mes)', total:499, due:499, payUrl:null },
-  { id:'otro', name:'Otro proyecto (monto a confirmar)', total:0, due:0, payUrl:null },
+  { id:'otro', name:'Otro proyecto (precio a cotizar)', total:0, due:0, payUrl:null, quote:true },
+];
+// What the client wants — agent marks every form that applies; studio prices the exact combination.
+const NEEDS = [
+  { id:'pagina', name:'Página web / landing' },
+  { id:'tienda', name:'Tienda en línea (catálogo / carrito)' },
+  { id:'mercado-libre', name:'Integración Mercado Libre' },
+  { id:'entrega', name:'Entrega a domicilio Uber / DiDi' },
+  { id:'pago-en-linea', name:'Pago en línea (Mercado Pago)' },
+  { id:'pedido-whatsapp', name:'Pedidos por WhatsApp' },
+  { id:'redes', name:'Redes sociales / Reels' },
+  { id:'app', name:'Aplicación móvil' },
+  { id:'otro', name:'Otro' },
 ];
 
 function hashPw(pw){ const s=crypto.randomBytes(16).toString('hex'); return s+':'+crypto.scryptSync(pw,s,32).toString('hex'); }
@@ -51,10 +67,13 @@ function totalsFor(code){ const pays=db.payments.filter(p=>!code||p.agentCode===
     commissionPending:pays.filter(p=>!p.commissionPaid).reduce((s,p)=>s+p.commission,0),
     commissionPaid:pays.filter(p=>p.commissionPaid).reduce((s,p)=>s+p.commission,0) }; }
 
-async function mpCreatePreference(client, service){
+function clientPrice(c){ const s=SERVICES.find(x=>x.id===c.serviceId)||{};
+  return { service:s, total: c.exactTotal!=null?c.exactTotal:(s.total||0),
+    due: c.exactDue!=null?c.exactDue:(s.due||0), quoted: c.status==='cotizacion' }; }
+async function mpCreatePreference(client, service, due){
   const r = await fetch('https://api.mercadopago.com/checkout/preferences', { method:'POST',
-    headers:{'Authorization':'Bearer '+MP_TOKEN,'Content-Type':'application/json','X-Idempotency-Key':'socios-'+client.id},
-    body: JSON.stringify({ items:[{title:'SOFIA STUDIO — '+service.name+' — '+client.business, quantity:1, currency_id:'MXN', unit_price:service.due}],
+    headers:{'Authorization':'Bearer '+MP_TOKEN,'Content-Type':'application/json','X-Idempotency-Key':'socios-'+client.id+'-'+due},
+    body: JSON.stringify({ items:[{title:'SOFIA STUDIO — '+service.name+' — '+client.business, quantity:1, currency_id:'MXN', unit_price:due}],
       external_reference: client.id, notification_url: BASE+'/api/socios/mp-webhook',
       back_urls:{success:BASE+'/socios/pagar/?c='+client.id+'&ok=1', failure:BASE+'/socios/pagar/?c='+client.id},
       auto_return:'approved' }) });
@@ -89,15 +108,27 @@ async function api(req,res,url){
   if (p==='/api/socios/pay-page' && req.method==='GET'){
     const c=db.clients.find(x=>x.id===url.searchParams.get('c'));
     if(!c) return json(res,404,{error:'Enlace no válido'});
-    const s=SERVICES.find(x=>x.id===c.serviceId);
-    return json(res,200,{business:c.business,service:s.name,total:s.total,due:s.due,status:c.status,
-      payUrl:c.payUrl||s.payUrl, mpAuto:!!MP_TOKEN});
+    const {service:s,total,due,quoted}=clientPrice(c);
+    return json(res,200,{business:c.business,service:s.name,total,due,status:c.status,quoted,
+      payPercent: c.payPercent||(total?Math.round(due/total*100):100), remainder: Math.max(0,Math.round((total-due)*100)/100),
+      payUrl: quoted?null:(c.payUrl||(due===s.due?s.payUrl:null)), mpAuto:!!MP_TOKEN});
   }
   const me = readSession(req);
   if(!me) return json(res,401,{error:'Sesión no iniciada'});
   if (p==='/api/socios/logout' && req.method==='POST')
     return json(res,200,{ok:true},{'Set-Cookie':'socios=; Path=/; HttpOnly; Secure; Max-Age=0'});
-  if (p==='/api/socios/me') return json(res,200,{code:me.code,name:me.name,role:me.role,services:SERVICES,mpAuto:!!MP_TOKEN});
+  if (p==='/api/socios/me') return json(res,200,{code:me.code,name:me.name,role:me.role,services:SERVICES,needs:NEEDS,
+    bank: me.bank||null, mpAuto:!!MP_TOKEN});
+  if (p==='/api/socios/bank' && req.method==='POST'){
+    if(me.role!=='agent') return json(res,403,{error:'Solo un socio guarda sus datos bancarios'});
+    const b=await body(req);
+    const holder=String(b.holder||'').trim().slice(0,120), bankName=String(b.bank||'').trim().slice(0,80);
+    const clabe=String(b.clabe||'').replace(/\D/g,'');
+    if(!holder||!bankName) return json(res,400,{error:'Faltan nombre como en el banco o banco'});
+    if(clabe.length!==18) return json(res,400,{error:'La CLABE debe tener 18 dígitos'});
+    me.bank={holder,bank:bankName,clabe,updatedAt:new Date().toISOString()}; save();
+    return json(res,200,{ok:true,bank:me.bank});
+  }
   if (p==='/api/socios/change-password' && req.method==='POST'){
     const b=await body(req);
     if(!checkPw(String(b.current||''),me.pw)) return json(res,400,{error:'Contraseña actual incorrecta'});
@@ -108,7 +139,7 @@ async function api(req,res,url){
     const list = db.clients.filter(c=>me.role==='admin'||c.agentCode===me.code)
       .map(c=>({...pubClient(c), payments:db.payments.filter(x=>x.clientId===c.id)}));
     return json(res,200,{clients:list, totals:totalsFor(me.role==='admin'?null:me.code),
-      agents: me.role==='admin' ? db.agents.filter(a=>a.role==='agent').map(a=>({code:a.code,name:a.name,
+      agents: me.role==='admin' ? db.agents.filter(a=>a.role==='agent').map(a=>({code:a.code,name:a.name,bank:a.bank||null,
         clients:db.clients.filter(c=>c.agentCode===a.code).length, ...totalsFor(a.code)})) : undefined});
   }
   if (p==='/api/socios/clients' && req.method==='POST'){
@@ -119,17 +150,43 @@ async function api(req,res,url){
     if(phone.length<10) return json(res,400,{error:'WhatsApp no válido'});
     if(db.clients.find(c=>normPhone(c.whatsapp)===phone))
       return json(res,409,{error:'Este cliente ya está registrado en SOFIA STUDIO. Un cliente pertenece a un solo socio.'});
+    const needs=Array.isArray(b.needs)?b.needs.filter(id=>NEEDS.find(n=>n.id===id)).slice(0,NEEDS.length):[];
+    const description=String(b.description||b.note||'').trim().slice(0,1500);
+    const needsQuote=!!s.quote||!!b.requestQuote;
+    if(needsQuote && !description)
+      return json(res,400,{error:'Describe exactamente qué quiere el cliente para cotizar el precio exacto'});
+    const payPercent=[50,70,100].includes(Number(b.payPercent))?Number(b.payPercent):50;
     const c={ id:crypto.randomUUID(), agentCode:me.code, business:String(b.business).slice(0,120),
-      whatsapp:String(b.whatsapp).slice(0,30), serviceId:s.id, note:String(b.note||'').slice(0,300),
-      status:'registrado', payUrl:null, createdAt:new Date().toISOString() };
-    if(MP_TOKEN && s.due>0){ try{ c.payUrl=await mpCreatePreference(c,s); }catch(e){ console.error('mp pref',e.message); } }
+      whatsapp:String(b.whatsapp).slice(0,30), serviceId:s.id, needs, description, payPercent,
+      note:description.slice(0,300),
+      exactTotal: needsQuote?null:s.total,
+      exactDue: needsQuote?null:Math.round(s.total*payPercent)/100,
+      status: needsQuote?'cotizacion':'registrado', payUrl:null, createdAt:new Date().toISOString() };
+    if(!needsQuote && MP_TOKEN && c.exactDue>0){ try{ c.payUrl=await mpCreatePreference(c,s,c.exactDue); }catch(e){ console.error('mp pref',e.message); } }
     db.clients.push(c); save();
     return json(res,201,{client:c, payPage:BASE+'/socios/pagar/?c='+c.id});
+  }
+  const priceMatch = p.match(/^\/api\/socios\/clients\/([\w-]+)\/set-price$/);
+  if (priceMatch && req.method==='POST'){
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador pone el precio exacto'});
+    const c=db.clients.find(x=>x.id===priceMatch[1]); if(!c) return json(res,404,{error:'Cliente no encontrado'});
+    if(c.status==='pagado') return json(res,400,{error:'Este cliente ya pagó'});
+    const b=await body(req); const total=Number(b.total);
+    const pct=[50,70,100].includes(Number(c.payPercent))?Number(c.payPercent):50;
+    let due=b.due!=null&&b.due!==''?Number(b.due):Math.round(total*pct)/100;
+    if(!total||total<=0||!due||due<=0||due>total) return json(res,400,{error:'Precio no válido'});
+    c.exactTotal=Math.round(total*100)/100; c.exactDue=Math.round(due*100)/100;
+    c.payPercent=Math.round(c.exactDue/c.exactTotal*100);
+    c.status='precio-listo'; c.priceSetAt=new Date().toISOString(); c.payUrl=null;
+    const s=SERVICES.find(x=>x.id===c.serviceId);
+    if(MP_TOKEN){ try{ c.payUrl=await mpCreatePreference(c,s,c.exactDue); }catch(e){ console.error('mp pref',e.message); } }
+    save(); return json(res,200,{client:c});
   }
   const payMatch = p.match(/^\/api\/socios\/clients\/([\w-]+)\/confirm-payment$/);
   if (payMatch && req.method==='POST'){
     if(me.role!=='admin') return json(res,403,{error:'Solo el administrador confirma pagos'});
     const c=db.clients.find(x=>x.id===payMatch[1]); if(!c) return json(res,404,{error:'Cliente no encontrado'});
+    if(c.status==='cotizacion') return json(res,400,{error:'Primero pon el precio exacto de este cliente'});
     const b=await body(req); const amount=Number(b.amount);
     if(!amount||amount<=0) return json(res,400,{error:'Monto no válido'});
     return json(res,201,{payment:recordPayment(c,amount,'manual',null)});
