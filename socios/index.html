@@ -1,0 +1,97 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Socios — SOFIA STUDIO</title>
+<style>
+body{margin:0;background:#0b0b0d;color:#f4efe6;font-family:Georgia,serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
+h1{font-weight:400}h1 b{color:#c6a15b;font-weight:400}
+.card{border:1px solid #26241f;padding:20px;margin:16px 0;background:#111013}
+label{display:block;margin:12px 0 4px;color:#a49c8d;font-size:.9rem}
+input,select,textarea{width:100%;box-sizing:border-box;background:#0b0b0d;color:#f4efe6;border:1px solid #3a362c;padding:12px;font-size:1rem}
+button{background:#c6a15b;color:#0b0b0d;border:0;padding:13px 22px;font-size:1rem;cursor:pointer;margin-top:14px}
+button.ghost{background:none;color:#c6a15b;border:1px solid #c6a15b;padding:8px 14px}
+.err{color:#e08a8a}.ok{color:#9fd49f}.mut{color:#a49c8d}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid #26241f;padding:8px 6px;text-align:left;vertical-align:top}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid #26241f;padding:14px;flex:1;min-width:150px}
+.stat b{display:block;font-size:1.4rem;color:#c6a15b;font-weight:400}
+a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+</style></head><body><div class="wrap">
+<h1>SOFIA <b>STUDIO</b> · Socios</h1>
+<div id="login" class="card">
+ <p class="mut">Acceso para socios y administración. Tu comisión es el 20% de cada pago verificado del cliente.</p>
+ <label>Código</label><input id="code" autocomplete="username" placeholder="SOCIO01">
+ <label>Contraseña</label><input id="pw" type="password" autocomplete="current-password">
+ <button onclick="login()">Entrar</button><p id="lerr" class="err"></p>
+</div>
+<div id="app" style="display:none">
+ <div class="row"><p id="who"></p><button class="ghost" onclick="logout()">Salir</button></div>
+ <div class="stats" id="stats"></div>
+ <div id="agentBox" class="card" style="display:none">
+  <h2>Registrar cliente</h2>
+  <label>Negocio</label><input id="biz">
+  <label>WhatsApp del cliente</label><input id="wa" placeholder="+52 ...">
+  <label>Servicio</label><select id="svc"></select>
+  <label>Nota</label><textarea id="note" rows="2"></textarea>
+  <button onclick="addClient()">Registrar y crear enlace de pago</button>
+  <p id="cerr" class="err"></p><p id="cok" class="ok"></p>
+ </div>
+ <div id="adminBox" class="card" style="display:none">
+  <h2>Crear socio</h2>
+  <label>Código</label><input id="acode" placeholder="SOCIO02">
+  <label>Nombre</label><input id="aname">
+  <label>Contraseña inicial</label><input id="apw">
+  <button onclick="addAgent()">Crear socio</button><p id="aerr" class="err"></p><p id="aok" class="ok"></p>
+  <h2>Socios</h2><div id="agents"></div>
+ </div>
+ <div class="card"><h2>Clientes</h2><div id="clients"></div></div>
+ <div class="card"><h2>Cambiar contraseña</h2>
+  <label>Actual</label><input id="cpw" type="password">
+  <label>Nueva</label><input id="npw" type="password">
+  <button class="ghost" onclick="changePw()">Cambiar</button><p id="perr" class="err"></p><p id="pok" class="ok"></p>
+ </div>
+</div></div>
+<script>
+let ME=null,SERVICES=[];
+const $=id=>document.getElementById(id), money=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(p,m,b){const r=await fetch(p,{method:m||'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
+ const d=await r.json().catch(()=>({})); if(!r.ok) throw new Error(d.error||'Error'); return d;}
+async function login(){try{await api('/api/socios/login','POST',{code:$('code').value,password:$('pw').value});await load();}
+ catch(e){$('lerr').textContent=e.message}}
+async function logout(){await api('/api/socios/logout','POST',{});location.reload()}
+async function load(){const me=await api('/api/socios/me');ME=me;SERVICES=me.services;
+ $('login').style.display='none';$('app').style.display='block';
+ $('who').textContent=me.name+' ('+me.code+')'+(me.role==='admin'?' · Administrador':' · Socio 20%');
+ if(me.role==='agent'){$('agentBox').style.display='block';
+  $('svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${esc(s.name)} — total ${money(s.total)}, a pagar ahora ${money(s.due)}</option>`).join('');}
+ if(me.role==='admin')$('adminBox').style.display='block';
+ await refresh();}
+async function refresh(){const d=await api('/api/socios/clients');const t=d.totals;
+ $('stats').innerHTML=[['Pagos verificados',money(t.paidTotal)],['Comisión ganada',money(t.commissionEarned)],
+  ['Comisión por pagar',money(t.commissionPending)],['Comisión pagada',money(t.commissionPaid)]]
+  .map(x=>`<div class="stat"><span class="mut">${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ if(d.agents)$('agents').innerHTML='<table><tr><th>Código</th><th>Clientes</th><th>Pagos</th><th>Comisión por pagar</th></tr>'+
+  d.agents.map(a=>`<tr><td>${esc(a.code)}<br><span class="mut">${esc(a.name)}</span></td><td>${a.clients}</td><td>${money(a.paidTotal)}</td><td>${money(a.commissionPending)}</td></tr>`).join('')+'</table>';
+ $('clients').innerHTML=d.clients.length?'<table><tr><th>Negocio</th><th>Servicio / estado</th><th>Pagos y comisión</th><th>Enlace de pago</th></tr>'+
+  d.clients.map(c=>{const s=SERVICES.find(x=>x.id===c.serviceId)||{};
+   const pays=c.payments.map(p=>`${money(p.amount)} · comisión ${money(p.commission)} ${p.commissionPaid?'(pagada)':'(por pagar)'}
+     ${ME.role==='admin'&&!p.commissionPaid?`<button class="ghost" onclick="payComm('${p.id}')">Marcar comisión pagada</button>`:''}`).join('<br>');
+   return `<tr><td><b>${esc(c.business)}</b><br><span class="mut">${esc(c.whatsapp)} · socio ${esc(c.agentCode)}<br>${new Date(c.createdAt).toLocaleString('es-MX')}</span></td>
+   <td>${esc(s.name||c.serviceId)}<br><span class="mut">${esc(c.status)}</span>
+   ${ME.role==='admin'?`<br><input id="amt-${c.id}" type="number" placeholder="Monto pagado" style="width:130px">
+     <button class="ghost" onclick="confirmPay('${c.id}')">Confirmar pago</button>`:''}</td>
+   <td>${pays||'<span class="mut">Sin pago verificado</span>'}</td>
+   <td><a href="/socios/pagar/?c=${c.id}" target="_blank">Abrir</a><br>
+     <button class="ghost" onclick="navigator.clipboard.writeText(location.origin+'/socios/pagar/?c=${c.id}');this.textContent='Copiado'">Copiar enlace</button></td></tr>`}).join('')+'</table>'
+  :'<p class="mut">Todavía no hay clientes registrados.</p>';}
+async function addClient(){try{const d=await api('/api/socios/clients','POST',{business:$('biz').value,whatsapp:$('wa').value,serviceId:$('svc').value,note:$('note').value});
+ $('cerr').textContent='';$('cok').innerHTML='Cliente registrado y protegido a tu nombre. Envía este enlace al cliente para que pague desde su teléfono: <a href="'+d.payPage+'" target="_blank">'+d.payPage+'</a>';
+ await refresh();}catch(e){$('cerr').textContent=e.message}}
+async function confirmPay(id){try{await api('/api/socios/clients/'+id+'/confirm-payment','POST',{amount:Number($('amt-'+id).value)});await refresh();}catch(e){alert(e.message)}}
+async function payComm(id){try{await api('/api/socios/payments/'+id+'/commission-paid','POST',{});await refresh();}catch(e){alert(e.message)}}
+async function addAgent(){try{await api('/api/socios/agents','POST',{code:$('acode').value,name:$('aname').value,password:$('apw').value});
+ $('aok').textContent='Socio creado.';$('aerr').textContent='';await refresh();}catch(e){$('aerr').textContent=e.message}}
+async function changePw(){try{await api('/api/socios/change-password','POST',{current:$('cpw').value,next:$('npw').value});
+ $('pok').textContent='Contraseña cambiada.';$('perr').textContent='';}catch(e){$('perr').textContent=e.message}}
+api('/api/socios/me').then(()=>load()).catch(()=>{});
+</script></body></html>
