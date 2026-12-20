@@ -11,7 +11,7 @@ import os
 import re
 import urllib.parse
 
-BASE = "https://sofia-studio-site-production.up.railway.app"
+BASE = "https://sofiastudio.agency"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "i18n")
 
