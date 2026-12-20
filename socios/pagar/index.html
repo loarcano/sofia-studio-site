@@ -1,0 +1,25 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Pago — SOFIA STUDIO</title>
+<style>body{margin:0;background:#0b0b0d;color:#f4efe6;font-family:Georgia,serif}
+.wrap{max-width:560px;margin:0 auto;padding:32px 16px}h1{font-weight:400}h1 b{color:#c6a15b;font-weight:400}
+.card{border:1px solid #26241f;padding:24px;background:#111013}.mut{color:#a49c8d}
+.big{font-size:2rem;color:#c6a15b}a.btn{display:block;text-align:center;background:#c6a15b;color:#0b0b0d;
+padding:16px;text-decoration:none;font-size:1.1rem;margin-top:20px}
+a.wa{display:block;text-align:center;border:1px solid #c6a15b;color:#c6a15b;padding:14px;text-decoration:none;margin-top:12px}</style>
+</head><body><div class="wrap"><h1>SOFIA <b>STUDIO</b></h1><div class="card" id="box">Cargando…</div></div>
+<script>
+const c=new URLSearchParams(location.search).get('c');
+const money=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2})+' MXN';
+fetch('/api/socios/pay-page?c='+encodeURIComponent(c)).then(r=>r.json()).then(d=>{
+ if(d.error){document.getElementById('box').textContent=d.error;return;}
+ let h=`<p class="mut">Pago para</p><h2>${d.business}</h2><p>${d.service}</p>
+ <p class="mut">Total del servicio: ${money(d.total)}</p><p>A pagar ahora:</p><p class="big">${money(d.due)}</p>`;
+ if(d.status==='pagado') h+='<p>✅ Pago registrado. Gracias, empezamos tu proyecto.</p>';
+ else if(d.payUrl) h+=`<a class="btn" href="${d.payUrl}">Pagar con Mercado Pago</a>
+   <p class="mut">El pago se hace en Mercado Pago, desde tu teléfono. Al pagar, el trabajo se pone en marcha y se lleva hasta su entrega.</p>`;
+ else h+=`<p>Para pagar este servicio te enviamos el enlace de pago por WhatsApp. Escríbenos y te lo mandamos enseguida.</p>`;
+ h+=`<a class="wa" href="https://wa.me/527701050555?text=${encodeURIComponent('Hola, SOFIA STUDIO. Soy '+d.business+', quiero pagar: '+d.service)}">WhatsApp SOFIA STUDIO</a>`;
+ document.getElementById('box').innerHTML=h;
+}).catch(()=>{document.getElementById('box').textContent='Error al cargar. Escríbenos por WhatsApp +52 77 0105 0555.'});
+</script></body></html>
