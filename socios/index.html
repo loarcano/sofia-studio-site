@@ -19,6 +19,9 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #qrBox{max-width:460px;margin:24px auto;background:#111013;border:1px solid #c6a15b;padding:24px;text-align:center}
 #qrCanvas{width:min(86vw,380px);height:auto;background:#fff}
 .qrbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.need{display:inline-block;border:1px solid #3a362c;padding:8px 12px;margin:4px 4px 4px 0;cursor:pointer;color:#f4efe6}
+.need input{width:auto;margin-right:6px}
+.badge{display:inline-block;border:1px solid #c6a15b;color:#c6a15b;padding:2px 8px;font-size:.82rem}
 </style></head><body><div class="wrap">
 <h1>SOFIA <b>STUDIO</b> · Socios</h1>
 <div id="login" class="card">
@@ -35,9 +38,26 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   <label>Negocio</label><input id="biz">
   <label>WhatsApp del cliente</label><input id="wa" placeholder="+52 ...">
   <label>Servicio</label><select id="svc"></select>
-  <label>Nota</label><textarea id="note" rows="2"></textarea>
-  <button onclick="addClient()">Registrar y crear enlace de pago</button>
+  <label>¿Qué quiere el cliente? Marca todo lo que aplica</label><div id="needs"></div>
+  <label>Describe exactamente qué quiere el cliente</label>
+  <textarea id="note" rows="3" placeholder="Ej.: tienda de ropa con 50 productos, pago en línea, entrega Uber en CDMX y sincronización con Mercado Libre…"></textarea>
+  <label>¿Qué parte paga el cliente ahora?</label>
+  <select id="payPct"><option value="50">50% ahora, resto a la entrega</option>
+  <option value="70">70% ahora, resto a la entrega</option>
+  <option value="100">100% ahora (pago completo)</option></select>
+  <label style="color:#f4efe6"><input type="checkbox" id="reqQuote" style="width:auto"> Pedir precio exacto a SOFIA STUDIO (proyecto a medida)</label>
+  <p class="mut">Servicios con precio fijo: el QR de pago aparece enseguida. Servicios «desde» o a medida: nos mandas la solicitud, en minutos ponemos el precio exacto aquí, se lo dices al cliente y al aprobar aparece su QR.</p>
+  <button onclick="addClient()">Registrar cliente</button>
   <p id="cerr" class="err"></p><p id="cok" class="ok"></p>
+ </div>
+ <div id="bankBox" class="card" style="display:none">
+  <h2>Mis datos bancarios — tu comisión llega aquí</h2>
+  <p class="mut">Tu comisión del 20% se transfiere a esta cuenta dentro de los 3 días hábiles después de confirmar el pago del cliente.</p>
+  <label>Nombre completo como aparece en el banco</label><input id="bholder">
+  <label>Banco</label><input id="bbank" placeholder="BBVA, Banorte, Nu…">
+  <label>CLABE (18 dígitos)</label><input id="bclabe" inputmode="numeric" maxlength="18">
+  <button onclick="saveBank()">Guardar datos bancarios</button>
+  <p id="berr" class="err"></p><p id="bok" class="ok"></p>
  </div>
  <div id="adminBox" class="card" style="display:none">
   <h2>Crear socio</h2>
@@ -68,7 +88,11 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
  </div>
 </div></div>
 <script>
-let ME=null,SERVICES=[],CLIENTS=[],QR_CURRENT=null;
+let ME=null,SERVICES=[],NEEDS=[],CLIENTS=[],QR_CURRENT=null;
+const STATUS={registrado:'Registrado — QR listo',cotizacion:'Esperando precio exacto de SOFIA STUDIO','precio-listo':'Precio exacto listo — QR listo',pagado:'Pagado'};
+const priceOf=c=>{const s=SERVICES.find(x=>x.id===c.serviceId)||{};
+ const total=c.exactTotal!=null?c.exactTotal:(s.total||0),due=c.exactDue!=null?c.exactDue:(s.due||0);
+ return {s,total,due,pct:c.payPercent||(total?Math.round(due/total*100):100),remainder:Math.max(0,total-due)};};
 // QR encoder (byte mode, ECC M) — self-contained, no external service.
 const QR_ECC_PER_BLOCK=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
 const QR_NUM_BLOCKS=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,38,40,43,45,47,49,51];
@@ -188,42 +212,72 @@ async function api(p,m,b){const r=await fetch(p,{method:m||'GET',headers:{'Conte
 async function login(){try{await api('/api/socios/login','POST',{code:$('code').value,password:$('pw').value});await load();}
  catch(e){$('lerr').textContent=e.message}}
 async function logout(){await api('/api/socios/logout','POST',{});location.reload()}
-async function load(){const me=await api('/api/socios/me');ME=me;SERVICES=me.services;
+async function load(){const me=await api('/api/socios/me');ME=me;SERVICES=me.services;NEEDS=me.needs||[];
  $('login').style.display='none';$('app').style.display='block';
  $('who').textContent=me.name+' ('+me.code+')'+(me.role==='admin'?' · Administrador':' · Socio 20%');
- if(me.role==='agent'){$('agentBox').style.display='block';
-  $('svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${esc(s.name)} — total ${money(s.total)}, a pagar ahora ${money(s.due)}</option>`).join('');}
+ if(me.role==='agent'){$('agentBox').style.display='block';$('bankBox').style.display='block';
+  if(me.bank){$('bholder').value=me.bank.holder;$('bbank').value=me.bank.bank;$('bclabe').value=me.bank.clabe;
+   $('bok').textContent='Datos guardados. Tu comisión se transfiere a esta CLABE.';}
+  $('needs').innerHTML=NEEDS.map(n=>`<label class="need"><input type="checkbox" class="needChk" value="${n.id}">${esc(n.name)}</label>`).join('');
+  $('svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${esc(s.name)}${s.quote?' — precio exacto por cotizar':' — total '+money(s.total)+', a pagar ahora '+money(s.due)}</option>`).join('');}
  if(me.role==='admin')$('adminBox').style.display='block';
  await refresh();}
 async function refresh(){const d=await api('/api/socios/clients');CLIENTS=d.clients;const t=d.totals;
  $('stats').innerHTML=[['Pagos verificados',money(t.paidTotal)],['Comisión ganada',money(t.commissionEarned)],
   ['Comisión por pagar',money(t.commissionPending)],['Comisión pagada',money(t.commissionPaid)]]
   .map(x=>`<div class="stat"><span class="mut">${x[0]}</span><b>${x[1]}</b></div>`).join('');
- if(d.agents)$('agents').innerHTML='<table><tr><th>Código</th><th>Clientes</th><th>Pagos</th><th>Comisión por pagar</th></tr>'+
-  d.agents.map(a=>`<tr><td>${esc(a.code)}<br><span class="mut">${esc(a.name)}</span></td><td>${a.clients}</td><td>${money(a.paidTotal)}</td><td>${money(a.commissionPending)}</td></tr>`).join('')+'</table>';
+ if(d.agents)$('agents').innerHTML='<table><tr><th>Código</th><th>Clientes</th><th>Pagos</th><th>Comisión por pagar</th><th>Datos bancarios (comisión)</th></tr>'+
+  d.agents.map(a=>`<tr><td>${esc(a.code)}<br><span class="mut">${esc(a.name)}</span></td><td>${a.clients}</td><td>${money(a.paidTotal)}</td><td>${money(a.commissionPending)}</td>
+   <td>${a.bank?esc(a.bank.holder)+'<br>'+esc(a.bank.bank)+'<br><span class="mut">CLABE '+esc(a.bank.clabe)+'</span>':'<span class="err">Sin datos bancarios</span>'}</td></tr>`).join('')+'</table>';
  $('clients').innerHTML=d.clients.length?'<table><tr><th>Negocio</th><th>Servicio / estado</th><th>Pagos y comisión</th><th>Enlace de pago</th></tr>'+
-  d.clients.map(c=>{const s=SERVICES.find(x=>x.id===c.serviceId)||{};
+  d.clients.map(c=>{const {s,total,due,pct,remainder}=priceOf(c);
+   const needNames=(c.needs||[]).map(id=>{const n=NEEDS.find(x=>x.id===id);return n?n.name:id;}).join(' · ');
    const pays=c.payments.map(p=>`${money(p.amount)} · comisión ${money(p.commission)} ${p.commissionPaid?'(pagada)':'(por pagar)'}
      ${ME.role==='admin'&&!p.commissionPaid?`<button class="ghost" onclick="payComm('${p.id}')">Marcar comisión pagada</button>`:''}`).join('<br>');
-   return `<tr><td><b>${esc(c.business)}</b><br><span class="mut">${esc(c.whatsapp)} · socio ${esc(c.agentCode)}<br>${new Date(c.createdAt).toLocaleString('es-MX')}</span></td>
-   <td>${esc(s.name||c.serviceId)}<br><span class="mut">${esc(c.status)}</span>
-   ${ME.role==='admin'?`<br><input id="amt-${c.id}" type="number" placeholder="Monto pagado" style="width:130px">
+   const quoting=c.status==='cotizacion';
+   return `<tr><td><b>${esc(c.business)}</b><br><span class="mut">${esc(c.whatsapp)} · socio ${esc(c.agentCode)}<br>${new Date(c.createdAt).toLocaleString('es-MX')}</span>
+     ${needNames?'<br>'+esc(needNames):''}${c.description?'<br><span class="mut">«'+esc(c.description)+'»</span>':''}</td>
+   <td>${esc(s.name||c.serviceId)}<br><span class="badge">${esc(STATUS[c.status]||c.status)}</span>
+     ${quoting?'<br><span class="mut">Precio exacto en cálculo — el cliente paga el '+pct+'% ahora. Dile que en minutos tiene el precio.</span>'
+       :'<br>Precio total: <b>'+money(total)+'</b><br>A pagar ahora ('+pct+'%): <b>'+money(due)+'</b>'
+        +(remainder>0?'<br>Resto a la entrega: '+money(remainder):'<br>Pago completo')
+        +'<br><span class="mut">Comisión de este pago: '+money(due*0.2)+'</span>'}
+   ${ME.role==='admin'&&c.status!=='pagado'?`<br><input id="tot-${c.id}" type="number" placeholder="Precio total exacto" style="width:150px" value="${c.exactTotal||''}">
+     <input id="due-${c.id}" type="number" placeholder="A pagar ahora (${pct}% si vacío)" style="width:170px" value="${c.exactDue||''}">
+     <button class="ghost" onclick="setPrice('${c.id}')">Poner precio exacto</button>`:''}
+   ${ME.role==='admin'&&!quoting?`<br><input id="amt-${c.id}" type="number" placeholder="Monto pagado" style="width:130px" value="${due||''}">
      <button class="ghost" onclick="confirmPay('${c.id}')">Confirmar pago</button>`:''}</td>
    <td>${pays||'<span class="mut">Sin pago verificado</span>'}</td>
-   <td><a href="/socios/pagar/?c=${c.id}" target="_blank">Abrir</a><br>
+   <td>${quoting?'<span class="mut">El QR aparece cuando SOFIA STUDIO ponga el precio exacto.</span>'
+     :`<a href="/socios/pagar/?c=${c.id}" target="_blank">Abrir</a><br>
      <button class="ghost" onclick="showQr('${c.id}')">Mostrar QR</button><br>
-     <button class="ghost" onclick="navigator.clipboard.writeText('https://sofiastudio.agency/socios/pagar/?c=${c.id}');this.textContent='Copiado'">Copiar enlace</button></td></tr>`}).join('')+'</table>'
+     <button class="ghost" onclick="navigator.clipboard.writeText('https://sofiastudio.agency/socios/pagar/?c=${c.id}');this.textContent='Copiado'">Copiar enlace</button>`}</td></tr>`}).join('')+'</table>'
   :'<p class="mut">Todavía no hay clientes registrados.</p>';}
-async function addClient(){try{const d=await api('/api/socios/clients','POST',{business:$('biz').value,whatsapp:$('wa').value,serviceId:$('svc').value,note:$('note').value});
- $('cerr').textContent='';$('cok').innerHTML='Cliente registrado y protegido a tu nombre. Muéstrale el QR para que lo escanee y pague desde su teléfono, o envíale el enlace: <a href="'+d.payPage+'" target="_blank">'+d.payPage+'</a>';
- await refresh();showQr(d.client.id);}catch(e){$('cerr').textContent=e.message}}
+async function addClient(){try{
+ const needs=[...document.querySelectorAll('.needChk:checked')].map(x=>x.value);
+ const d=await api('/api/socios/clients','POST',{business:$('biz').value,whatsapp:$('wa').value,serviceId:$('svc').value,
+  needs,description:$('note').value,requestQuote:$('reqQuote').checked,payPercent:Number($('payPct').value)});
+ $('cerr').textContent='';
+ if(d.client.status==='cotizacion'){
+  $('cok').textContent='Cliente registrado y protegido a tu nombre. Solicitud de precio exacto enviada a SOFIA STUDIO: en minutos verás aquí el precio exacto y aparecerá su QR (paga el '+d.client.payPercent+'% ahora).';
+  await refresh();
+ }else{
+  $('cok').innerHTML='Cliente registrado y protegido a tu nombre. Muéstrale el QR para que lo escanee y pague desde su teléfono, o envíale el enlace: <a href="'+d.payPage+'" target="_blank">'+d.payPage+'</a>';
+  await refresh();showQr(d.client.id);
+ }}catch(e){$('cerr').textContent=e.message}}
+async function saveBank(){try{await api('/api/socios/bank','POST',{holder:$('bholder').value,bank:$('bbank').value,clabe:$('bclabe').value});
+ $('bok').textContent='Datos bancarios guardados. Tu comisión se transfiere a esta CLABE en 3 días hábiles tras confirmar el pago.';$('berr').textContent='';}
+ catch(e){$('berr').textContent=e.message}}
+async function setPrice(id){try{await api('/api/socios/clients/'+id+'/set-price','POST',
+ {total:Number($('tot-'+id).value),due:$('due-'+id).value});await refresh();}catch(e){alert(e.message)}}
 
 function payUrl(id){return 'https://sofiastudio.agency/socios/pagar/?c='+id;}
-function showQr(id){const c=CLIENTS.find(x=>x.id===id);if(!c)return;
- const s=SERVICES.find(x=>x.id===c.serviceId)||{};
- QR_CURRENT={id,business:c.business,service:s.name||c.serviceId,due:s.due||0,total:s.total||0,url:payUrl(id)};
+function showQr(id){const c=CLIENTS.find(x=>x.id===id);if(!c||c.status==='cotizacion')return;
+ const {s,total,due,pct,remainder}=priceOf(c);
+ QR_CURRENT={id,business:c.business,service:s.name||c.serviceId,due,total,url:payUrl(id)};
  $('qrTitle').textContent='QR de pago — '+c.business;
- $('qrInfo').textContent=(s.name||c.serviceId)+' · A pagar ahora: '+money(s.due||0)+' MXN'+(s.total&&s.total!==s.due?' · Total: '+money(s.total)+' MXN':'');
+ $('qrInfo').textContent=(s.name||c.serviceId)+' · Precio total: '+money(total)+' MXN · A pagar ahora ('+pct+'%): '+money(due)+' MXN'
+  +(remainder>0?' · Resto a la entrega: '+money(remainder)+' MXN':' · Pago completo');
  $('qrLink').textContent=QR_CURRENT.url;
  qrDraw($('qrCanvas'),QR_CURRENT.url,900);
  $('qrModal').style.display='block';window.scrollTo(0,0);}
