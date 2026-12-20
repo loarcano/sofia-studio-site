@@ -41,9 +41,7 @@ const NEEDS = [
   { id:'pedido-whatsapp', name:'Pedidos por WhatsApp' },
   { id:'redes', name:'Redes sociales / Reels' },
   { id:'app', name:'Aplicación móvil' },
-  { id:'fanpage', name:'Diseño de Fanpage Facebook/Instagram (50% anticipo)', total:2990, due:1495, payUrl:null },
-  { id:'app-completa', name:'Aplicación completa para sitio existente ($15,000–$20,000 USD)', total:0, due:0, payUrl:null, quote:true },
-  { id:'enterprise', name:'Enterprise / plataforma grande (desde $1,000,000)', total:1000000, due:500000, payUrl:null, quote:true },
+  { id:'fanpage', name:'Diseño de Fanpage Facebook/Instagram' },
   { id:'otro', name:'Otro' },
 ];
 
@@ -65,7 +63,9 @@ function readSession(req){ const m=(req.headers.cookie||'').match(/socios=([^;]+
     return db.agents.find(a=>a.code===o.code)||null; }catch{ return null; } }
 function json(res,code,obj,headers){ res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...(headers||{})}); res.end(JSON.stringify(obj)); }
 function body(req){ return new Promise(r=>{ let d=''; req.on('data',c=>{d+=c; if(d.length>1e6) req.destroy();}); req.on('end',()=>{ try{r(JSON.parse(d||'{}'))}catch{r({})} }); }); }
-const normPhone = p => String(p||'').replace(/\D/g,'').replace(/^521/,'52');
+// Compare phones by their last 10 digits, so 7701050555, +52 770 105 0555
+// and +52 1 770 105 0555 are the same client and cannot be registered twice.
+const normPhone = p => String(p||'').replace(/\D/g,'').slice(-10);
 const pubClient = c => ({...c});
 function totalsFor(code){ const pays=db.payments.filter(p=>!code||p.agentCode===code);
   return { paidTotal:pays.reduce((s,p)=>s+p.amount,0),
@@ -93,6 +93,7 @@ function recordPayment(client, amount, source, mpId){
   db.payments.push(pay); client.status='pagado'; client.paidAt=pay.createdAt; save(); return pay;
 }
 
+const loginFails = new Map(); // ip|code -> failed login timestamps (15 min window)
 async function api(req,res,url){
   const p = url.pathname;
   if (p==='/api/socios/mp-webhook' && req.method==='POST'){
@@ -100,14 +101,24 @@ async function api(req,res,url){
     if (MP_TOKEN && pid){ try{
       const r=await fetch('https://api.mercadopago.com/v1/payments/'+pid,{headers:{'Authorization':'Bearer '+MP_TOKEN}});
       const pay=await r.json();
-      if (pay.status==='approved'){ const c=db.clients.find(x=>x.id===pay.external_reference);
-        if(c) recordPayment(c, pay.transaction_amount, 'mercadopago', pay.id); }
+      if (pay.status==='approved' && pay.currency_id==='MXN'){ const c=db.clients.find(x=>x.id===pay.external_reference);
+        // Auto-record only the exact amount we asked for; anything else waits
+        // for the admin to check Mercado Pago and confirm manually.
+        if(c && c.exactDue!=null && Math.abs(pay.transaction_amount-c.exactDue)<0.01)
+          recordPayment(c, pay.transaction_amount, 'mercadopago', pay.id); }
     }catch(e){ console.error('webhook',e.message); } }
     return json(res,200,{ok:true});
   }
   if (p==='/api/socios/login' && req.method==='POST'){
-    const b=await body(req); const a=db.agents.find(x=>x.code===String(b.code||'').trim().toUpperCase());
-    if(!a || !checkPw(String(b.password||''), a.pw)) return json(res,401,{error:'Código o contraseña incorrectos'});
+    const b=await body(req); const code=String(b.code||'').trim().toUpperCase();
+    const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim();
+    const key=ip+'|'+code, now=Date.now();
+    const fails=(loginFails.get(key)||[]).filter(t=>now-t<15*60e3);
+    if(fails.length>=10) return json(res,429,{error:'Demasiados intentos. Espera 15 minutos.'});
+    const a=db.agents.find(x=>x.code===code);
+    if(!a || !checkPw(String(b.password||''), a.pw)){ fails.push(now); loginFails.set(key,fails);
+      return json(res,401,{error:'Código o contraseña incorrectos'}); }
+    loginFails.delete(key);
     return json(res,200,{code:a.code,name:a.name,role:a.role},
       {'Set-Cookie':'socios='+makeSession(a.code)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800'});
   }
@@ -161,7 +172,12 @@ async function api(req,res,url){
     const needsQuote=!!s.quote||!!b.requestQuote;
     if(needsQuote && !description)
       return json(res,400,{error:'Describe exactamente qué quiere el cliente para cotizar el precio exacto'});
-    const payPercent=[50,70,100].includes(Number(b.payPercent))?Number(b.payPercent):50;
+    // The agent may ask for MORE upfront, never less than the service terms:
+    // services due in full (diagnóstico, reels, monthly packages, maintenance)
+    // stay at 100%, 50/50 services allow 50/70/100.
+    const minPct = s.total>0 ? Math.round((s.due||s.total)/s.total*100) : 50;
+    const wanted=[50,70,100].includes(Number(b.payPercent))?Number(b.payPercent):minPct;
+    const payPercent=Math.max(wanted,minPct);
     const c={ id:crypto.randomUUID(), agentCode:me.code, business:String(b.business).slice(0,120),
       whatsapp:String(b.whatsapp).slice(0,30), serviceId:s.id, needs, description, payPercent,
       note:description.slice(0,300),
