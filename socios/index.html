@@ -15,6 +15,10 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1
 .stats{display:flex;gap:12px;flex-wrap:wrap}.stat{border:1px solid #26241f;padding:14px;flex:1;min-width:150px}
 .stat b{display:block;font-size:1.4rem;color:#c6a15b;font-weight:400}
 a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#qrModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;overflow:auto}
+#qrBox{max-width:460px;margin:24px auto;background:#111013;border:1px solid #c6a15b;padding:24px;text-align:center}
+#qrCanvas{width:min(86vw,380px);height:auto;background:#fff}
+.qrbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 </style></head><body><div class="wrap">
 <h1>SOFIA <b>STUDIO</b> · Socios</h1>
 <div id="login" class="card">
@@ -50,8 +54,133 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   <button class="ghost" onclick="changePw()">Cambiar</button><p id="perr" class="err"></p><p id="pok" class="ok"></p>
  </div>
 </div></div>
+<div id="qrModal"><div id="qrBox">
+ <h2 id="qrTitle">QR de pago</h2>
+ <p id="qrInfo" class="mut"></p>
+ <canvas id="qrCanvas" width="900" height="900"></canvas>
+ <p class="mut">Muestra este código al cliente: lo escanea con su teléfono y paga desde su propio teléfono. Este QR es único para este cliente y este servicio.</p>
+ <p id="qrLink" style="word-break:break-all"></p>
+ <div class="qrbtns">
+  <button onclick="downloadQr()">Descargar QR</button>
+  <button onclick="shareQr()">Compartir</button>
+  <button class="ghost" onclick="copyQrLink(this)">Copiar enlace</button>
+  <button class="ghost" onclick="closeQr()">Cerrar</button>
+ </div>
+</div></div>
 <script>
-let ME=null,SERVICES=[];
+let ME=null,SERVICES=[],CLIENTS=[],QR_CURRENT=null;
+// QR encoder (byte mode, ECC M) — self-contained, no external service.
+const QR_ECC_PER_BLOCK=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+const QR_NUM_BLOCKS=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,38,40,43,45,47,49,51];
+function qrRawModules(v){let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+function qrDataCodewords(v){return Math.floor(qrRawModules(v)/8)-QR_ECC_PER_BLOCK[v]*QR_NUM_BLOCKS[v];}
+function qrAlignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2;const step=v===32?26:Math.ceil((v*4+4)/(n*2-2))*2;const r=[6];for(let p=v*4+10,i=0;i<n-1;i++,p-=step)r.splice(1,0,p);return r;}
+function qrRsDivisor(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+ for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=qrGfMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1];}root=qrGfMul(root,2);}return r;}
+function qrRsRemainder(data,div){const r=new Array(div.length).fill(0);
+ for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=qrGfMul(c,f));}return r;}
+function qrGfMul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if(((y>>>i)&1)!==0)z^=x;}return z;}
+function qrEncode(text){
+ const bytes=[...new TextEncoder().encode(text)];let ver=1;
+ for(;ver<=40;ver++){const used=4+(ver<=9?8:16)+bytes.length*8;if(used<=qrDataCodewords(ver)*8)break;}
+ if(ver>40)throw new Error('QR: texto demasiado largo');
+ const bits=[];const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1);};
+ push(4,4);push(bytes.length,ver<=9?8:16);bytes.forEach(b=>push(b,8));
+ const cap=qrDataCodewords(ver)*8;push(0,Math.min(4,cap-bits.length));
+ while(bits.length%8)bits.push(0);
+ for(let pad=0xEC;bits.length<cap;pad^=0xEC^0x11)push(pad,8);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+ const nb=QR_NUM_BLOCKS[ver],eccLen=QR_ECC_PER_BLOCK[ver],raw=Math.floor(qrRawModules(ver)/8);
+ const numShort=nb-raw%nb,shortLen=Math.floor(raw/nb),div=qrRsDivisor(eccLen),blocks=[];
+ for(let i=0,k=0;i<nb;i++){const len=shortLen-eccLen+(i<numShort?0:1);const blk=data.slice(k,k+len);k+=len;
+  const ecc=qrRsRemainder(blk,div);if(i<numShort)blk.push(0);blocks.push(blk.concat(ecc));}
+ const result=[];
+ for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-eccLen||j>=numShort)result.push(b[i]);});
+ const size=ver*4+17;
+ let modules=Array.from({length:size},()=>new Array(size).fill(null));
+ const set=(x,y,v)=>{if(0<=x&&x<size&&0<=y&&y<size)modules[y][x]=v;};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+   const d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,d!==2&&d!==4);}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const ap=qrAlignPos(ver);
+ for(const cy of ap)for(const cx of ap){if(modules[cy][cx]!==null)continue;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+ const drawFormat=mask=>{const dataBits=mask;let rem=dataBits;
+  for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+  const b=(dataBits<<10|rem)^0x5412;const bit=i=>((b>>>i)&1)!==0;
+  for(let i=0;i<=5;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+  for(let i=9;i<15;i++)set(14-i,8,bit(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,bit(i));
+  for(let i=8;i<15;i++)set(8,size-15+i,bit(i));set(8,size-8,true);};
+ drawFormat(0);
+ if(ver>=7){let rem=ver;for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+  const b=ver<<12|rem;for(let i=0;i<18;i++){const bit=((b>>>i)&1)!==0;
+   set(size-11+i%3,Math.floor(i/3),bit);set(Math.floor(i/3),size-11+i%3,bit);}}
+ let i=0;
+ for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+  for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){
+   const x=right-j,y=((right+1)&2)===0?size-1-vert:vert;
+   if(modules[y][x]===null){let bit=false;
+    if(i<result.length*8)bit=((result[i>>>3]>>>(7-(i&7)))&1)!==0;
+    modules[y][x]=bit;i++;}}}
+ const maskBit=(mask,x,y)=>{switch(mask){
+   case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;
+   case 3:return (x+y)%3===0;case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;
+   case 5:return x*y%2+x*y%3===0;case 6:return (x*y%2+x*y%3)%2===0;
+   case 7:return ((x+y)%2+x*y%3)%2===0;}};
+ // function modules mask: rebuild template to know which cells are data
+ const isFunc=(()=>{const t=Array.from({length:size},()=>new Array(size).fill(false));
+   // mark by re-deriving: cells set before data placement are function; approximate via finder/timing/format/alignment/version zones
+   for(let k=0;k<size;k++){t[6][k]=true;t[k][6]=true;}
+   const zone=(cx,cy,r)=>{for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+     const x=cx+dx,y=cy+dy;if(0<=x&&x<size&&0<=y&&y<size)t[y][x]=true;}};
+   zone(3,3,4);zone(size-4,3,4);zone(3,size-4,4);
+   for(const cy of ap)for(const cx of ap)if(!(cx<9&&cy<9)&&!(cx>size-10&&cy<9)&&!(cx<9&&cy>size-10))zone(cx,cy,2);
+   for(let k=0;k<9;k++){t[8][k]=true;t[k][8]=true;}
+   for(let k=0;k<8;k++){t[8][size-1-k]=true;t[size-1-k][8]=true;}
+   t[size-8][8]=true;
+   if(ver>=7)for(let k=0;k<6;k++)for(let j=0;j<3;j++){t[k][size-11+j]=true;t[size-11+j][k]=true;}
+   return t;})();
+ let best=null,bestPenalty=Infinity;
+ for(let mask=0;mask<8;mask++){
+  const m=modules.map(row=>row.slice());
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!isFunc[y][x]&&maskBit(mask,x,y))m[y][x]=!m[y][x];
+  const saved=modules;modules=m;drawFormat(mask);const pen=qrPenalty(m);modules=saved;
+  if(pen<bestPenalty){bestPenalty=pen;best=m;}}
+ return best;
+}
+function qrPenalty(m){const size=m.length;let result=0;
+ const runHistory=new Array(7).fill(0);
+ const penaltyRuns=()=>{let n=runHistory[1];const core=n>0&&runHistory[2]===n&&runHistory[3]===n*3&&runHistory[4]===n&&runHistory[5]===n;
+  return (core&&runHistory[0]>=n*4&&runHistory[6]>=n?40:0)+(core&&runHistory[6]>=n*4&&runHistory[0]>=n?40:0);};
+ const addRun=(len)=>{if(runHistory[0]===0)len+=size;runHistory.pop();runHistory.unshift(len);};
+ for(let y=0;y<size;y++){let color=false,run=0;runHistory.fill(0);
+  for(let x=0;x<size;x++){if(m[y][x]===color){run++;if(run===5)result+=3;else if(run>5)result++;}
+   else{addRun(run);if(!color)result+=penaltyRuns();color=m[y][x];run=1;}}
+  result+=qrTerminateRuns(color,run,runHistory,size,penaltyRuns,addRun);}
+ for(let x=0;x<size;x++){let color=false,run=0;runHistory.fill(0);
+  for(let y=0;y<size;y++){if(m[y][x]===color){run++;if(run===5)result+=3;else if(run>5)result++;}
+   else{addRun(run);if(!color)result+=penaltyRuns();color=m[y][x];run=1;}}
+  result+=qrTerminateRuns(color,run,runHistory,size,penaltyRuns,addRun);}
+ for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++)
+  if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])result+=3;
+ let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++;}));
+ const total=size*size,k=Math.ceil(Math.abs(dark*20-total*10)/total)-1;
+ result+=k*10;return result;}
+function qrTerminateRuns(color,run,runHistory,size,penaltyRuns,addRun){
+ let result=0;
+ if(color){addRun(run);run=0;}
+ run+=size;addRun(run);result+=penaltyRuns();
+ return result;}
+function qrDraw(canvas,text,px){const m=qrEncode(text),size=m.length,border=4;
+ const scale=Math.max(1,Math.floor(px/(size+border*2))),dim=(size+border*2)*scale;
+ canvas.width=dim;canvas.height=dim;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,dim,dim);ctx.fillStyle='#000';
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(m[y][x])
+  ctx.fillRect((x+border)*scale,(y+border)*scale,scale,scale);
+ return canvas;}
+
 const $=id=>document.getElementById(id), money=n=>'$'+Number(n).toLocaleString('es-MX',{minimumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(p,m,b){const r=await fetch(p,{method:m||'GET',headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});
@@ -66,7 +195,7 @@ async function load(){const me=await api('/api/socios/me');ME=me;SERVICES=me.ser
   $('svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${esc(s.name)} — total ${money(s.total)}, a pagar ahora ${money(s.due)}</option>`).join('');}
  if(me.role==='admin')$('adminBox').style.display='block';
  await refresh();}
-async function refresh(){const d=await api('/api/socios/clients');const t=d.totals;
+async function refresh(){const d=await api('/api/socios/clients');CLIENTS=d.clients;const t=d.totals;
  $('stats').innerHTML=[['Pagos verificados',money(t.paidTotal)],['Comisión ganada',money(t.commissionEarned)],
   ['Comisión por pagar',money(t.commissionPending)],['Comisión pagada',money(t.commissionPaid)]]
   .map(x=>`<div class="stat"><span class="mut">${x[0]}</span><b>${x[1]}</b></div>`).join('');
@@ -82,11 +211,57 @@ async function refresh(){const d=await api('/api/socios/clients');const t=d.tota
      <button class="ghost" onclick="confirmPay('${c.id}')">Confirmar pago</button>`:''}</td>
    <td>${pays||'<span class="mut">Sin pago verificado</span>'}</td>
    <td><a href="/socios/pagar/?c=${c.id}" target="_blank">Abrir</a><br>
-     <button class="ghost" onclick="navigator.clipboard.writeText(location.origin+'/socios/pagar/?c=${c.id}');this.textContent='Copiado'">Copiar enlace</button></td></tr>`}).join('')+'</table>'
+     <button class="ghost" onclick="showQr('${c.id}')">Mostrar QR</button><br>
+     <button class="ghost" onclick="navigator.clipboard.writeText('https://sofiastudio.agency/socios/pagar/?c=${c.id}');this.textContent='Copiado'">Copiar enlace</button></td></tr>`}).join('')+'</table>'
   :'<p class="mut">Todavía no hay clientes registrados.</p>';}
 async function addClient(){try{const d=await api('/api/socios/clients','POST',{business:$('biz').value,whatsapp:$('wa').value,serviceId:$('svc').value,note:$('note').value});
- $('cerr').textContent='';$('cok').innerHTML='Cliente registrado y protegido a tu nombre. Envía este enlace al cliente para que pague desde su teléfono: <a href="'+d.payPage+'" target="_blank">'+d.payPage+'</a>';
- await refresh();}catch(e){$('cerr').textContent=e.message}}
+ $('cerr').textContent='';$('cok').innerHTML='Cliente registrado y protegido a tu nombre. Muéstrale el QR para que lo escanee y pague desde su teléfono, o envíale el enlace: <a href="'+d.payPage+'" target="_blank">'+d.payPage+'</a>';
+ await refresh();showQr(d.client.id);}catch(e){$('cerr').textContent=e.message}}
+
+function payUrl(id){return 'https://sofiastudio.agency/socios/pagar/?c='+id;}
+function showQr(id){const c=CLIENTS.find(x=>x.id===id);if(!c)return;
+ const s=SERVICES.find(x=>x.id===c.serviceId)||{};
+ QR_CURRENT={id,business:c.business,service:s.name||c.serviceId,due:s.due||0,total:s.total||0,url:payUrl(id)};
+ $('qrTitle').textContent='QR de pago — '+c.business;
+ $('qrInfo').textContent=(s.name||c.serviceId)+' · A pagar ahora: '+money(s.due||0)+' MXN'+(s.total&&s.total!==s.due?' · Total: '+money(s.total)+' MXN':'');
+ $('qrLink').textContent=QR_CURRENT.url;
+ qrDraw($('qrCanvas'),QR_CURRENT.url,900);
+ $('qrModal').style.display='block';window.scrollTo(0,0);}
+function closeQr(){$('qrModal').style.display='none';}
+function copyQrLink(btn){if(!QR_CURRENT)return;navigator.clipboard.writeText(QR_CURRENT.url);btn.textContent='Copiado';}
+function qrCardCanvas(){const c=document.createElement('canvas');c.width=1080;c.height=1400;
+ const x=c.getContext('2d');x.fillStyle='#0b0b0d';x.fillRect(0,0,1080,1400);
+ x.textAlign='center';x.fillStyle='#f4efe6';x.font='64px Georgia,serif';
+ x.fillText('SOFIA STUDIO',540,110);
+ x.fillStyle='#c6a15b';x.font='44px Georgia,serif';x.fillText('QR de pago',540,180);
+ x.fillStyle='#f4efe6';x.font='40px Georgia,serif';
+ const biz=QR_CURRENT.business.length>34?QR_CURRENT.business.slice(0,34)+'…':QR_CURRENT.business;
+ x.fillText(biz,540,250);
+ x.fillStyle='#a49c8d';x.font='34px Georgia,serif';
+ const svc=QR_CURRENT.service.length>42?QR_CURRENT.service.slice(0,42)+'…':QR_CURRENT.service;
+ x.fillText(svc,540,305);
+ x.fillStyle='#c6a15b';x.font='56px Georgia,serif';
+ x.fillText('A pagar: '+money(QR_CURRENT.due)+' MXN',540,385);
+ const q=document.createElement('canvas');qrDraw(q,QR_CURRENT.url,820);
+ x.drawImage(q,130,430,820,820);
+ x.fillStyle='#a49c8d';x.font='30px Georgia,serif';
+ x.fillText('Escanea con tu teléfono y paga en línea',540,1320);
+ x.font='24px monospace';x.fillText(QR_CURRENT.url,540,1365);
+ return c;}
+function downloadQr(){if(!QR_CURRENT)return;
+ qrCardCanvas().toBlob(b=>{const a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download='qr-pago-sofia-studio.png';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);},'image/png');}
+async function shareQr(){if(!QR_CURRENT)return;
+ const text='Hola, este es tu enlace de pago de SOFIA STUDIO para '+QR_CURRENT.service+': '+QR_CURRENT.url;
+ try{const blob=await new Promise(r=>qrCardCanvas().toBlob(r,'image/png'));
+  const file=new File([blob],'qr-pago-sofia-studio.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:'QR de pago SOFIA STUDIO',text});return;}
+  if(navigator.share){await navigator.share({title:'Pago SOFIA STUDIO',text,url:QR_CURRENT.url});return;}
+  throw new Error('share no disponible');
+ }catch(e){if(e&&e.name==='AbortError')return;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}}
 async function confirmPay(id){try{await api('/api/socios/clients/'+id+'/confirm-payment','POST',{amount:Number($('amt-'+id).value)});await refresh();}catch(e){alert(e.message)}}
 async function payComm(id){try{await api('/api/socios/payments/'+id+'/commission-paid','POST',{});await refresh();}catch(e){alert(e.message)}}
 async function addAgent(){try{await api('/api/socios/agents','POST',{code:$('acode').value,name:$('aname').value,password:$('apw').value});
