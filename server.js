@@ -26,6 +26,9 @@ const SERVICES = [
   { id:'ventas', name:'Paquete Ventas (primer mes)', total:4990, due:4990, payUrl:'https://mpago.la/1kpACjS' },
   { id:'total', name:'Paquete Total (primer mes)', total:7990, due:7990, payUrl:'https://mpago.la/2BBQvrT' },
   { id:'mantenimiento', name:'Mantenimiento de sitio (primer mes)', total:499, due:499, payUrl:null },
+  { id:'fanpage', name:'Diseño de Fanpage Facebook/Instagram (50% anticipo)', total:2990, due:1495, payUrl:null },
+  { id:'app-completa', name:'Aplicación completa para sitio existente ($15,000–$20,000 USD)', total:0, due:0, payUrl:null, quote:true },
+  { id:'enterprise', name:'Enterprise / plataforma grande (desde $1,000,000)', total:1000000, due:500000, payUrl:null, quote:true },
   { id:'otro', name:'Otro proyecto (precio a cotizar)', total:0, due:0, payUrl:null, quote:true },
 ];
 // What the client wants — agent marks every form that applies; studio prices the exact combination.
@@ -38,6 +41,9 @@ const NEEDS = [
   { id:'pedido-whatsapp', name:'Pedidos por WhatsApp' },
   { id:'redes', name:'Redes sociales / Reels' },
   { id:'app', name:'Aplicación móvil' },
+  { id:'fanpage', name:'Diseño de Fanpage Facebook/Instagram (50% anticipo)', total:2990, due:1495, payUrl:null },
+  { id:'app-completa', name:'Aplicación completa para sitio existente ($15,000–$20,000 USD)', total:0, due:0, payUrl:null, quote:true },
+  { id:'enterprise', name:'Enterprise / plataforma grande (desde $1,000,000)', total:1000000, due:500000, payUrl:null, quote:true },
   { id:'otro', name:'Otro' },
 ];
 
