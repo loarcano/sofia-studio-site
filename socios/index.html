@@ -247,7 +247,8 @@ async function refresh(){const d=await api('/api/socios/clients');CLIENTS=d.clie
      <button class="ghost" onclick="setPrice('${c.id}')">Poner precio exacto</button>`:''}
    ${ME.role==='admin'&&!quoting?`<br><input id="amt-${c.id}" type="number" placeholder="Monto pagado" style="width:130px" value="${due||''}">
      <button class="ghost" onclick="confirmPay('${c.id}')">Confirmar pago</button>`:''}</td>
-   <td>${pays||'<span class="mut">Sin pago verificado</span>'}</td>
+   <td>${pays||'<span class="mut">Sin pago verificado</span>'}
+   ${ME.role==='admin'?`<br><button class="ghost" style="color:#e07a6a;border-color:#e07a6a" onclick="deleteClient('${c.id}')">Eliminar cliente</button>`:''}</td>
    <td>${quoting?'<span class="mut">El QR aparece cuando SOFIA STUDIO ponga el precio exacto.</span>'
      :`<a href="/socios/pagar/?c=${c.id}" target="_blank">Abrir</a><br>
      <button class="ghost" onclick="showQr('${c.id}')">Mostrar QR</button><br>
@@ -317,6 +318,13 @@ async function shareQr(){if(!QR_CURRENT)return;
  }catch(e){if(e&&e.name==='AbortError')return;
   window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');}}
 async function confirmPay(id){try{await api('/api/socios/clients/'+id+'/confirm-payment','POST',{amount:Number($('amt-'+id).value)});await refresh();}catch(e){alert(e.message)}}
+async function deleteClient(id){const c=CLIENTS.find(x=>x.id===id);if(!c)return;
+ if(!confirm('¿Eliminar el cliente «'+c.business+'» ('+c.whatsapp+')? Esta acción no se puede deshacer.'))return;
+ try{await api('/api/socios/clients/'+id+'/delete','POST',{});await refresh();}
+ catch(e){
+  if(/pagos verificados/.test(e.message)&&confirm(e.message+'\n\n¿Eliminar de todas formas, con sus pagos y comisiones?')){
+   try{await api('/api/socios/clients/'+id+'/delete','POST',{force:true});await refresh();}catch(e2){alert(e2.message)}
+  }else if(!/pagos verificados/.test(e.message))alert(e.message);}}
 async function payComm(id){try{await api('/api/socios/payments/'+id+'/commission-paid','POST',{});await refresh();}catch(e){alert(e.message)}}
 async function addAgent(){try{await api('/api/socios/agents','POST',{code:$('acode').value,name:$('aname').value,password:$('apw').value});
  $('aok').textContent='Socio creado.';$('aerr').textContent='';await refresh();}catch(e){$('aerr').textContent=e.message}}
