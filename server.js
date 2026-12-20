@@ -1,0 +1,183 @@
+// SOFIA STUDIO — static site + socios (partner) cabinet API. No dependencies.
+const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
+const PORT = process.env.PORT || 8080;
+const ROOT = __dirname;
+const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : path.join(ROOT, 'data'));
+fs.mkdirSync(DATA_DIR, { recursive: true });
+const DB_FILE = path.join(DATA_DIR, 'socios-db.json');
+const SECRET = process.env.SESSION_SECRET || 'dev-secret-change-me';
+const MP_TOKEN = process.env.MP_ACCESS_TOKEN || '';
+const BASE = 'https://sofiastudio.agency';
+
+const SERVICES = [
+  { id:'diagnostico', name:'Diagnóstico digital', total:499, due:499, payUrl:'https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-57bf7b10-565b-425c-8e0e-d2f6ddfc0ca2' },
+  { id:'reel-prueba', name:'Reel de prueba', total:499, due:499, payUrl:'https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-2c987aa0-27e4-4770-8dea-34540d3109d3' },
+  { id:'reel-suelto', name:'Reel suelto', total:650, due:650, payUrl:'https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-9ae9e917-9007-471f-835d-0aadda9164d1' },
+  { id:'pagina-express', name:'Página Express (50% anticipo)', total:2990, due:1495, payUrl:'https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003' },
+  { id:'landing-entrega', name:'Landing WhatsApp + entrega Uber/DiDi (50% anticipo)', total:4990, due:2495, payUrl:null },
+  { id:'tienda-premium', name:'Tienda premium Mercado Libre (50% anticipo)', total:8990, due:4495, payUrl:null },
+  { id:'tienda-pago', name:'Tienda con carrito y pago en línea (50% anticipo)', total:11990, due:5995, payUrl:null },
+  { id:'sincronizacion-ml', name:'Sincronización Mercado Libre (50% anticipo)', total:19990, due:9995, payUrl:null },
+  { id:'presencia', name:'Paquete Presencia (primer mes)', total:2990, due:2990, payUrl:'https://mpago.la/1rep26c' },
+  { id:'ventas', name:'Paquete Ventas (primer mes)', total:4990, due:4990, payUrl:'https://mpago.la/1kpACjS' },
+  { id:'total', name:'Paquete Total (primer mes)', total:7990, due:7990, payUrl:'https://mpago.la/2BBQvrT' },
+  { id:'mantenimiento', name:'Mantenimiento de sitio (primer mes)', total:499, due:499, payUrl:null },
+  { id:'otro', name:'Otro proyecto (monto a confirmar)', total:0, due:0, payUrl:null },
+];
+
+function hashPw(pw){ const s=crypto.randomBytes(16).toString('hex'); return s+':'+crypto.scryptSync(pw,s,32).toString('hex'); }
+function checkPw(pw,stored){ if(!stored) return false; const [s,h]=stored.split(':'); return crypto.timingSafeEqual(Buffer.from(h,'hex'), crypto.scryptSync(pw,s,32)); }
+let db;
+try { db = JSON.parse(fs.readFileSync(DB_FILE,'utf8')); } catch { db = { agents:[], clients:[], payments:[] }; }
+function save(){ fs.writeFileSync(DB_FILE, JSON.stringify(db,null,1)); }
+function seed(code,name,role,pw){ if(pw && !db.agents.find(a=>a.code===code)) db.agents.push({code,name,role,pw:hashPw(pw),createdAt:new Date().toISOString()}); }
+seed('ADMIN','Administrador SOFIA STUDIO','admin',process.env.ADMIN_PASSWORD);
+seed('SOCIO01','Socio 01','agent',process.env.SOCIO01_PASSWORD);
+save();
+
+function sign(data){ return crypto.createHmac('sha256',SECRET).update(data).digest('base64url'); }
+function makeSession(code){ const p=Buffer.from(JSON.stringify({code,exp:Date.now()+7*864e5})).toString('base64url'); return p+'.'+sign(p); }
+function readSession(req){ const m=(req.headers.cookie||'').match(/socios=([^;]+)/); if(!m) return null;
+  const [p,s]=m[1].split('.'); if(!p||sign(p)!==s) return null;
+  try{ const o=JSON.parse(Buffer.from(p,'base64url')); if(o.exp<Date.now()) return null;
+    return db.agents.find(a=>a.code===o.code)||null; }catch{ return null; } }
+function json(res,code,obj,headers){ res.writeHead(code,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...(headers||{})}); res.end(JSON.stringify(obj)); }
+function body(req){ return new Promise(r=>{ let d=''; req.on('data',c=>{d+=c; if(d.length>1e6) req.destroy();}); req.on('end',()=>{ try{r(JSON.parse(d||'{}'))}catch{r({})} }); }); }
+const normPhone = p => String(p||'').replace(/\D/g,'').replace(/^521/,'52');
+const pubClient = c => ({...c});
+function totalsFor(code){ const pays=db.payments.filter(p=>!code||p.agentCode===code);
+  return { paidTotal:pays.reduce((s,p)=>s+p.amount,0),
+    commissionEarned:pays.reduce((s,p)=>s+p.commission,0),
+    commissionPending:pays.filter(p=>!p.commissionPaid).reduce((s,p)=>s+p.commission,0),
+    commissionPaid:pays.filter(p=>p.commissionPaid).reduce((s,p)=>s+p.commission,0) }; }
+
+async function mpCreatePreference(client, service){
+  const r = await fetch('https://api.mercadopago.com/checkout/preferences', { method:'POST',
+    headers:{'Authorization':'Bearer '+MP_TOKEN,'Content-Type':'application/json','X-Idempotency-Key':'socios-'+client.id},
+    body: JSON.stringify({ items:[{title:'SOFIA STUDIO — '+service.name+' — '+client.business, quantity:1, currency_id:'MXN', unit_price:service.due}],
+      external_reference: client.id, notification_url: BASE+'/api/socios/mp-webhook',
+      back_urls:{success:BASE+'/socios/pagar/?c='+client.id+'&ok=1', failure:BASE+'/socios/pagar/?c='+client.id},
+      auto_return:'approved' }) });
+  const d = await r.json(); return d.init_point || null;
+}
+function recordPayment(client, amount, source, mpId){
+  if (mpId && db.payments.find(p=>p.mpId===String(mpId))) return null;
+  const pay = { id:crypto.randomUUID(), clientId:client.id, agentCode:client.agentCode, amount,
+    commission: Math.round(amount*0.20*100)/100, commissionPaid:false, source, mpId: mpId?String(mpId):null,
+    createdAt:new Date().toISOString() };
+  db.payments.push(pay); client.status='pagado'; client.paidAt=pay.createdAt; save(); return pay;
+}
+
+async function api(req,res,url){
+  const p = url.pathname;
+  if (p==='/api/socios/mp-webhook' && req.method==='POST'){
+    const b = await body(req); const pid = (b.data&&b.data.id)||url.searchParams.get('data.id');
+    if (MP_TOKEN && pid){ try{
+      const r=await fetch('https://api.mercadopago.com/v1/payments/'+pid,{headers:{'Authorization':'Bearer '+MP_TOKEN}});
+      const pay=await r.json();
+      if (pay.status==='approved'){ const c=db.clients.find(x=>x.id===pay.external_reference);
+        if(c) recordPayment(c, pay.transaction_amount, 'mercadopago', pay.id); }
+    }catch(e){ console.error('webhook',e.message); } }
+    return json(res,200,{ok:true});
+  }
+  if (p==='/api/socios/login' && req.method==='POST'){
+    const b=await body(req); const a=db.agents.find(x=>x.code===String(b.code||'').trim().toUpperCase());
+    if(!a || !checkPw(String(b.password||''), a.pw)) return json(res,401,{error:'Código o contraseña incorrectos'});
+    return json(res,200,{code:a.code,name:a.name,role:a.role},
+      {'Set-Cookie':'socios='+makeSession(a.code)+'; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800'});
+  }
+  if (p==='/api/socios/pay-page' && req.method==='GET'){
+    const c=db.clients.find(x=>x.id===url.searchParams.get('c'));
+    if(!c) return json(res,404,{error:'Enlace no válido'});
+    const s=SERVICES.find(x=>x.id===c.serviceId);
+    return json(res,200,{business:c.business,service:s.name,total:s.total,due:s.due,status:c.status,
+      payUrl:c.payUrl||s.payUrl, mpAuto:!!MP_TOKEN});
+  }
+  const me = readSession(req);
+  if(!me) return json(res,401,{error:'Sesión no iniciada'});
+  if (p==='/api/socios/logout' && req.method==='POST')
+    return json(res,200,{ok:true},{'Set-Cookie':'socios=; Path=/; HttpOnly; Secure; Max-Age=0'});
+  if (p==='/api/socios/me') return json(res,200,{code:me.code,name:me.name,role:me.role,services:SERVICES,mpAuto:!!MP_TOKEN});
+  if (p==='/api/socios/change-password' && req.method==='POST'){
+    const b=await body(req);
+    if(!checkPw(String(b.current||''),me.pw)) return json(res,400,{error:'Contraseña actual incorrecta'});
+    if(String(b.next||'').length<8) return json(res,400,{error:'La nueva contraseña debe tener 8+ caracteres'});
+    me.pw=hashPw(String(b.next)); save(); return json(res,200,{ok:true});
+  }
+  if (p==='/api/socios/clients' && req.method==='GET'){
+    const list = db.clients.filter(c=>me.role==='admin'||c.agentCode===me.code)
+      .map(c=>({...pubClient(c), payments:db.payments.filter(x=>x.clientId===c.id)}));
+    return json(res,200,{clients:list, totals:totalsFor(me.role==='admin'?null:me.code),
+      agents: me.role==='admin' ? db.agents.filter(a=>a.role==='agent').map(a=>({code:a.code,name:a.name,
+        clients:db.clients.filter(c=>c.agentCode===a.code).length, ...totalsFor(a.code)})) : undefined});
+  }
+  if (p==='/api/socios/clients' && req.method==='POST'){
+    if(me.role!=='agent') return json(res,403,{error:'Solo un socio registra clientes'});
+    const b=await body(req); const s=SERVICES.find(x=>x.id===b.serviceId);
+    if(!b.business||!b.whatsapp||!s) return json(res,400,{error:'Faltan negocio, WhatsApp o servicio'});
+    const phone=normPhone(b.whatsapp);
+    if(phone.length<10) return json(res,400,{error:'WhatsApp no válido'});
+    if(db.clients.find(c=>normPhone(c.whatsapp)===phone))
+      return json(res,409,{error:'Este cliente ya está registrado en SOFIA STUDIO. Un cliente pertenece a un solo socio.'});
+    const c={ id:crypto.randomUUID(), agentCode:me.code, business:String(b.business).slice(0,120),
+      whatsapp:String(b.whatsapp).slice(0,30), serviceId:s.id, note:String(b.note||'').slice(0,300),
+      status:'registrado', payUrl:null, createdAt:new Date().toISOString() };
+    if(MP_TOKEN && s.due>0){ try{ c.payUrl=await mpCreatePreference(c,s); }catch(e){ console.error('mp pref',e.message); } }
+    db.clients.push(c); save();
+    return json(res,201,{client:c, payPage:BASE+'/socios/pagar/?c='+c.id});
+  }
+  const payMatch = p.match(/^\/api\/socios\/clients\/([\w-]+)\/confirm-payment$/);
+  if (payMatch && req.method==='POST'){
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador confirma pagos'});
+    const c=db.clients.find(x=>x.id===payMatch[1]); if(!c) return json(res,404,{error:'Cliente no encontrado'});
+    const b=await body(req); const amount=Number(b.amount);
+    if(!amount||amount<=0) return json(res,400,{error:'Monto no válido'});
+    return json(res,201,{payment:recordPayment(c,amount,'manual',null)});
+  }
+  const commMatch = p.match(/^\/api\/socios\/payments\/([\w-]+)\/commission-paid$/);
+  if (commMatch && req.method==='POST'){
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
+    const pay=db.payments.find(x=>x.id===commMatch[1]); if(!pay) return json(res,404,{error:'Pago no encontrado'});
+    pay.commissionPaid=true; pay.commissionPaidAt=new Date().toISOString(); save();
+    return json(res,200,{ok:true});
+  }
+  if (p==='/api/socios/agents' && req.method==='POST'){
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
+    const b=await body(req); const code=String(b.code||'').trim().toUpperCase();
+    if(!/^[A-Z0-9_-]{3,20}$/.test(code)||db.agents.find(a=>a.code===code))
+      return json(res,400,{error:'Código no válido o ya existe'});
+    if(String(b.password||'').length<8) return json(res,400,{error:'Contraseña de 8+ caracteres'});
+    db.agents.push({code,name:String(b.name||code).slice(0,80),role:'agent',pw:hashPw(String(b.password)),createdAt:new Date().toISOString()});
+    save(); return json(res,201,{ok:true,code});
+  }
+  return json(res,404,{error:'No encontrado'});
+}
+
+const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg',
+ '.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.xml':'application/xml','.txt':'text/plain',
+ '.json':'application/json','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2'};
+function serveFile(req,res,file){
+  const st=fs.statSync(file); const type=MIME[path.extname(file).toLowerCase()]||'application/octet-stream';
+  const cache = file.endsWith('index.html') ? 'no-cache, must-revalidate' : 'public, max-age=86400';
+  const range=req.headers.range;
+  if(range){ const m=range.match(/bytes=(\d*)-(\d*)/); let start=m[1]?+m[1]:0, end=m[2]?+m[2]:st.size-1;
+    res.writeHead(206,{'Content-Type':type,'Content-Range':`bytes ${start}-${end}/${st.size}`,
+      'Accept-Ranges':'bytes','Content-Length':end-start+1,'Cache-Control':cache});
+    return fs.createReadStream(file,{start,end}).pipe(res); }
+  res.writeHead(200,{'Content-Type':type,'Content-Length':st.size,'Accept-Ranges':'bytes','Cache-Control':cache});
+  fs.createReadStream(file).pipe(res);
+}
+const server=http.createServer(async (req,res)=>{
+  try{
+    const url=new URL(req.url,'http://x');
+    if(req.headers.host==='www.sofiastudio.agency'){
+      res.writeHead(301,{Location:'https://sofiastudio.agency'+req.url}); return res.end(); }
+    if(url.pathname.startsWith('/api/socios/')) return await api(req,res,url);
+    let fp=path.normalize(path.join(ROOT,decodeURIComponent(url.pathname)));
+    if(!fp.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
+    if(fs.existsSync(fp)&&fs.statSync(fp).isDirectory()) fp=path.join(fp,'index.html');
+    if(!fs.existsSync(fp)) fp=path.join(ROOT,'index.html');
+    serveFile(req,res,fp);
+  }catch(e){ console.error(e); res.writeHead(500); res.end('Error'); }
+});
+server.listen(PORT,()=>console.log('SOFIA STUDIO socios server on',PORT,'data',DATA_DIR,'mpAuto',!!MP_TOKEN));
