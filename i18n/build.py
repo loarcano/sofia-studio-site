@@ -32,6 +32,7 @@ WA_TEXTS = [
     "Hola, SOFIA STUDIO. Quiero información para mi negocio.",
     "Hola, SOFIA STUDIO. Quiero una aplicación para mi negocio.",
     "Hola, SOFIA STUDIO. Vi los ejemplos y quiero uno para mi negocio.",
+    "Hola, SOFIA STUDIO. Quiero mi demo gratis para mi negocio.",
 ]
 
 SWITCHER_CSS = """
