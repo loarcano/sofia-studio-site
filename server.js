@@ -5,6 +5,7 @@ const ROOT = __dirname;
 const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : path.join(ROOT, 'data'));
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_FILE = path.join(DATA_DIR, 'socios-db.json');
+const TELNYX_EVENTS_FILE = path.join(DATA_DIR, 'telnyx-whatsapp-events.jsonl');
 const SECRET = process.env.SESSION_SECRET || 'dev-secret-change-me';
 const MP_TOKEN = process.env.MP_ACCESS_TOKEN || '';
 const BASE = 'https://sofiastudio.agency';
@@ -91,6 +92,46 @@ function recordPayment(client, amount, source, mpId){
     commission: Math.round(amount*0.20*100)/100, commissionPaid:false, source, mpId: mpId?String(mpId):null,
     createdAt:new Date().toISOString() };
   db.payments.push(pay); client.status='pagado'; client.paidAt=pay.createdAt; save(); return pay;
+}
+
+// Telnyx WhatsApp webhook receiver. Events are appended as JSON lines on the
+// Railway volume; message contents are only readable via the admin session.
+function rawBody(req, limit){ return new Promise(resolve=>{ const chunks=[]; let size=0, truncated=false;
+  req.on('data',c=>{ size+=c.length;
+    if(size<=limit) chunks.push(c);
+    else { truncated=true; const room=limit-(size-c.length); if(room>0) chunks.push(c.subarray(0,room)); } });
+  req.on('end',()=>resolve({ text:Buffer.concat(chunks).toString('utf8'), truncated }));
+  req.on('error',()=>resolve({ text:Buffer.concat(chunks).toString('utf8'), truncated })); }); }
+async function telnyxApi(req,res,url){
+  const p=url.pathname;
+  if(p==='/api/telnyx/whatsapp-webhook' && req.method==='GET')
+    return json(res,200,{ok:true,service:'telnyx-whatsapp-webhook'});
+  if(p==='/api/telnyx/whatsapp-webhook' && req.method==='POST'){
+    const {text,truncated}=await rawBody(req,2*1024*1024);
+    let parsed;
+    try{ parsed=JSON.parse(text||'{}'); }
+    catch(e){ console.error('telnyx webhook invalid JSON:',e.message);
+      parsed={raw:text.slice(0,10000),parseError:true}; }
+    const headers={};
+    for(const h of ['telnyx-signature-ed25519','telnyx-timestamp'])
+      if(req.headers[h]) headers[h]=req.headers[h];
+    const record={receivedAt:new Date().toISOString(),headers,body:parsed};
+    if(truncated) record.truncated=true;
+    try{ fs.appendFileSync(TELNYX_EVENTS_FILE,JSON.stringify(record)+'\n'); }
+    catch(e){ console.error('telnyx webhook store failed:',e.message); }
+    return json(res,200,{ok:true});
+  }
+  if(p==='/api/telnyx/events' && req.method==='GET'){
+    const me=readSession(req);
+    if(!me) return json(res,401,{error:'Sesión no iniciada'});
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
+    let events=[];
+    try{ events=fs.readFileSync(TELNYX_EVENTS_FILE,'utf8').split('\n').filter(Boolean).slice(-100)
+      .map(line=>{ try{return JSON.parse(line);}catch{return null;} }).filter(Boolean); }
+    catch{ events=[]; }
+    return json(res,200,{ok:true,events});
+  }
+  return json(res,404,{error:'No encontrado'});
 }
 
 const loginFails = new Map(); // ip|code -> failed login timestamps (15 min window)
@@ -264,6 +305,7 @@ const server=http.createServer(async (req,res)=>{
     const url=new URL(req.url,'http://x');
     if(req.headers.host==='www.sofiastudio.agency'){
       res.writeHead(301,{Location:'https://sofiastudio.agency'+req.url}); return res.end(); }
+    if(url.pathname.startsWith('/api/telnyx/')) return await telnyxApi(req,res,url);
     if(url.pathname.startsWith('/api/socios/')) return await api(req,res,url);
     let fp=path.normalize(path.join(ROOT,decodeURIComponent(url.pathname)));
     if(!fp.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
