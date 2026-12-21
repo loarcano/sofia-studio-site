@@ -165,3 +165,8 @@
 - 25 new/changed strings translated all 9 dictionaries, rebuilt 10 languages. Screenshot checks/antislop-plus-live-390.png + checks/antislop-plus-live-demo-390.png checked by eye (phone checks, demo plaque, facts, nothing clipped).
 - GitHub commits: index 536384383de6, en abe634158326, ru cbe42ffac6c6, zh e03ef37ff4b0, pt 4366ce306519, fr 47feb9c0ca27, de 205ef671b3c4, ar dbe46aa0f598, id a9cbd9298597, th 8bc5a6cba2f8, source-es 2e9c53ce0e99, build.py 05d2a96131b8, dictionaries 24dca0f7226f..2f123277a077. Railway deployment 8381b130-1422-41ce-85ef-b8cf28cc508c SUCCESS.
 - Live verified as stranger: / 200 100,503 bytes md5 identical to local index.html, plus-demo markers, 8 Comprar ahora; /en/ /ru/ 200 with translated free-demo; /demos/taqueria/ 200; /socios/ 200; /api/telnyx/count 200.
+
+## Rotacion de nichos en el telefono + paneles opacos — 21 Dec 2026 00:18 CST
+- Alex approved: hero phone rotates niches every 2 seconds (1s too fast to read). Slides: Taqueria Los Primos, Tienda Luna & Barro (real demo products/prices), Clinica Sonrisa Viva, Valentina Rios Fotografia; each checkmarks/total/button animation sped to 2s rhythm, button + hero CTA link to the matching real demo, caption under phone changes with niche. prefers-reduced-motion: no rotation/animation, static first niche. Phone height fixed 348px, no layout jump.
+- Ghost text fix: header and bottom tabbar now fully opaque (#0b0b0d), content no longer shows through.
+- 21 new strings translated all 9 dictionaries, rebuilt 10 languages. Screenshots checks/rotate-niche1-390.png + checks/rotate-niche2-390.png verified by eye (taqueria -> tienda, caption changed).
