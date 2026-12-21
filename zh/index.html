@@ -462,6 +462,32 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .hero-cta .btn,.home-cta .btn,.scard .actions .btn{border-radius:0}
 .burger{border-radius:0}
 @media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
+/* ===== Antislop plus: telefono vivo, demo gratis, hechos (Alex, 20 Dec 2026) ===== */
+.phone{position:relative}
+.phone .item{position:relative}
+.phone .phone-screen .item{padding-right:46px}
+.phone .item::after{content:"✓";position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(0);width:20px;height:20px;border-radius:50%;background:#1faa55;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:plusCheck 6s infinite}
+.phone .item:nth-child(2)::after{animation-delay:.6s}
+.phone .item:nth-child(3)::after{animation-delay:1.4s}
+.phone .item:nth-child(4)::after{animation-delay:2.2s}
+@keyframes plusCheck{0%,8%{transform:translateY(-50%) scale(0)}14%,78%{transform:translateY(-50%) scale(1)}88%,100%{transform:translateY(-50%) scale(0)}}
+.phone .order{animation:plusPulse 6s infinite}
+@keyframes plusPulse{0%,52%{transform:scale(1)}58%{transform:scale(1.05)}64%,100%{transform:scale(1)}}
+.plus-toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);background:#12351f;color:#d8ffe2;border:1px solid #1faa55;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;animation:plusToast 6s infinite;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@keyframes plusToast{0%,62%{opacity:0;transform:translate(-50%,16px)}70%,88%{opacity:1;transform:translate(-50%,0)}96%,100%{opacity:0;transform:translate(-50%,10px)}}
+.plus-total{display:flex;justify-content:space-between;padding:9px 14px;font-size:13px;color:#5b4a1e;border-top:1px dashed #d8c690}
+.plus-total b{color:#241a04}
+.plus-demo{margin-top:16px;border:1.5px solid #c9a24b;border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(201,162,75,.16),rgba(201,162,75,.04))}
+.plus-demo .tag2{display:inline-block;background:#c9a24b;color:#171204;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.plus-demo h3{margin:10px 0 6px;font-size:21px;line-height:1.2;color:#f5ecd7}
+.plus-demo p{margin:0 0 12px;color:#cfc4ae;font-size:14.5px;line-height:1.45}
+.plus-demo a{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 16px;font-size:15.5px}
+.plus-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,162,75,.35);border:1px solid rgba(201,162,75,.35);border-radius:16px;overflow:hidden;margin:22px 0 4px}
+.plus-facts div{background:#14110a;padding:16px 14px;text-align:center}
+.plus-facts b{display:block;font-size:27px;color:#e8c877;line-height:1}
+.plus-facts span{display:block;margin-top:6px;font-size:12.5px;color:#cfc4ae;line-height:1.35}
+@media(min-width:760px){.plus-facts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast{animation:none}.phone .item::after{transform:translateY(-50%) scale(1)}}
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -513,7 +539,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
         <div class="rule" aria-hidden="true"></div>
         <p class="eyebrow">真实演示 · 亲自触摸</p>
         <h1>触摸看看<em>你的</em>会是什么样</h1>
-        <p class="sub">你的客户这样下单：带价格的菜单、购物车、订单直达你的 WhatsApp。无需付费广告。付钱前先看真实示例。</p>
+        <p class="sub">你的客户这样下单：带价格的菜单、购物车，订单直接发到你的 WhatsApp，无需为每个订单付广告费。网页本身不会带来客户：客户来自 Google、你的社交网络和推荐——我们会帮你做这些。付一分钱之前，先看一个真实示例。</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="/demos/taqueria/">打开真实演示</a>
           <a class="btn btn-wa" href="https://wa.me/527701050555?text=%E4%BD%A0%E5%A5%BD%EF%BC%8CSOFIA%20STUDIO%E3%80%82%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E4%B8%BA%E6%88%91%E7%94%9F%E6%84%8F%E6%8F%90%E4%BE%9B%E7%9A%84%E6%9C%8D%E5%8A%A1%E3%80%82" target="_blank" rel="noopener">通过 WhatsApp 订我的</a>
@@ -522,6 +548,12 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <span>Página <b>$2,990</b></span><span>商店起价 <b>$8,990</b></span>
           <span>试做 Reel <b>$499</b></span><span>Android 应用起价 <b>$2,222 USD</b></span>
         </div>
+        <div class="plus-demo">
+          <span class="tag2">无需付款</span>
+          <h3>你的生意的免费演示</h3>
+          <p>我用你的名字、你的价格和你的 WhatsApp 做一个样品——在你付一分钱之前先给你看。不喜欢，就不付钱。</p>
+          <a href="https://wa.me/527701050555?text=%E4%BD%A0%E5%A5%BD%EF%BC%8CSOFIA%20STUDIO%E3%80%82%E6%88%91%E6%83%B3%E8%A6%81%E6%88%91%E7%94%9F%E6%84%8F%E7%9A%84%E5%85%8D%E8%B4%B9%E6%BC%94%E7%A4%BA%E3%80%82" target="_blank" rel="noopener">我要我的免费演示</a>
+        </div>
       </div>
       <div>
         <div class="phone"><div class="phone-screen">
@@ -529,19 +561,26 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
           <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
           <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-          <div class="order">通过 WhatsApp 订购</div>
+          <div class="plus-total"><span>订单总额</span><b>$205</b></div><div class="order">通过 WhatsApp 订购</div><div class="plus-toast">✓ 订单已发送到你的 WhatsApp</div>
         </div></div>
         <p class="demo-note">塔可店示例商店 — 打开完整演示，以客户身份试用。</p>
       </div>
     </div>
   </div>
 
+  <div class="wrap"><div class="plus-facts">
+    <div><b>10</b><span>种语言在网站上，你的客户用自己的语言阅读</span></div>
+    <div><b>6</b><span>个可触摸的真实演示，不是图片</span></div>
+    <div><b>2</b><span>个我们自己的生意今天在网上销售</span></div>
+    <div><b>WhatsApp</b><span>直接回复，没有无休止的表格</span></div>
+  </div></div>
+
   <div class="wrap home-sec">
     <p class="eyebrow">证明，不是承诺</p>
     <h2>我们的两个业务已在网上销售。<em>你的可以成为第三个。</em></h2>
     <p class="lead">我们不给你看图画：打开这些真实网站，价格、付款和订单今天都在运行。</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">真实项目 · Iztapalapa 工坊</span><h3>FORJA BULAT</h3><p><span class="num">110 件产品</span> 金属制品带照片和价格，通过 Mercado Libre 销往墨西哥各地。</p><span class="go">打开 forjabulat.com →</span></a>
+      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">真实项目 · Mercado Libre 受保护购买</span><h3>FORJA BULAT</h3><p><span class="num">110 件产品</span> 件金属制品，带照片和价格。我们在 Iztapalapa 的自有作坊，Mercado Libre 受保护购买，配送全墨西哥。</p><span class="go">打开 forjabulat.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">真实项目 · 在线学校</span><h3>语言s con Sofía</h3><p>儿童 A1 课程， <span class="num">6 种语言</span>，含考试、证书和在线付款。</p><span class="go">打开 idiomasconsofia.com →</span></a>
     </div>
   </div>
@@ -552,8 +591,8 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div class="ladder">
       <div class="price"><h3>快速建站页面</h3><div class="amount">$2,990</div><p>Tu vitrina profesional en Google.</p><ul><li>服务与价格</li><li>直达您 WhatsApp 的按钮</li><li>50% 启动，50% 交付时</li></ul></div>
       <div class="price main"><h3>在线商店</h3><div class="amount">$8,990–11,990</div><p>目录、购物车和在线结账。</p><ul><li>Mercado Pago 付款</li><li>订单到你的 WhatsApp</li><li>根据业务提供送货上门</li></ul></div>
-      <div class="price"><h3>每月维护</h3><div class="amount">$499/月</div><p>你的页面无需你盯着也能活着。</p><ul><li>服务器和域名有人照看</li><li>包含小改动</li><li>WhatsApp 支持</li></ul></div>
-      <div class="price"><h3>App Android</h3><div class="amount">起价 $2,222 USD</div><p>你的业务在客户手机里。</p><ul><li>用于订单、目录或预订的简单应用</li><li>完整版按功能： $15,000–20,000 USD</li><li>维护另计</li></ul></div>
+      <div class="price"><h3>每月维护</h3><div class="amount">$499/月</div><p>你的页面无需你盯着也能活着。</p><ul><li>在我们的服务器上托管，带 HTTPS</li><li>文字、照片和价格的小修改</li><li>WhatsApp 支持和备份</li><li>另付：域名、新版块或新功能</li><li>如果你不付款，我们会在通知你后暂停；你的副本会被保留</li></ul></div>
+      <div class="price"><h3>App Android</h3><div class="amount">起价 $2,222 USD</div><p>你的生意在客户的手机里。仅限 Android，没有虚假承诺。</p><ul><li>从 $2,222 USD 起：一个生意的简单应用——目录、订单或预订</li><li>完整版 $15,000–20,000 USD：客户账户、在线支付、管理面板和多个分店或角色</li><li>维护另付，视功能而定</li></ul></div>
     </div>
     <p class="lead">只想试试？试用 Reel $499 或诊断 $499。</p>
   </div>
@@ -935,11 +974,11 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px">
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">简单 Android 应用</h3>
-        <p style="color:#a49c8d;margin:0">起价 <b style="color:#f4efe6">$2,222 USD</b> · 墨西哥价格，根据您的项目计算。</p>
+        <p style="color:#a49c8d;margin:0">起价 <b style="color:#f4efe6">$2,222 USD</b> · 一个生意：目录、订单或预订，按钮直达你的 WhatsApp。仅限 Android。</p>
       </div>
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">完整 Android 应用</h3>
-        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> 视功能而定。陪跑支持与维护另行按月报价。</p>
+        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> 视功能而定：客户账户、在线支付、管理面板、多个分店或角色。维护另付，按月。</p>
       </div>
     </div>
     <div class="row" style="margin-top:22px">
