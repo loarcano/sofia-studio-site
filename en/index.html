@@ -135,7 +135,10 @@ main{padding-bottom:26px}
 .scard .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .scard .actions .btn{min-height:52px;padding:11px 12px;font-size:.93rem}
 .btn-buy{background:linear-gradient(135deg,var(--burg2),var(--burg));color:#fff;box-shadow:0 12px 28px rgba(122,31,61,.32)}
-.scard .actions .btn-buy{grid-column:1/-1;min-height:58px;font-size:1.02rem}
+.scard .actions .btn-buy{min-height:58px;font-size:.95rem}
+.btn-stripe{background:transparent;border:1px solid #7a8cff;color:#aebaff;box-shadow:none}
+.btn-stripe:hover{background:#7a8cff;color:#0b0b0d}
+.checkout .btn-stripe{display:block;text-align:center;margin-top:10px;padding:14px}
 .scard.hot .actions .btn-buy{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c05}
 .scard .pay-line{font-size:.83rem;color:var(--mut);text-align:center;margin-top:-2px}
 .scard.hot .pay-line{color:#d8c9de}
@@ -577,16 +580,16 @@ header,.tabbar{background-color:#0b0b0d}
       <h1>I build your page. <em>You receive the orders.</em></h1>
       <p class="va-sub">A page or store with cart and payments, ready to sell through WhatsApp. No runaround, with a clear price from the start.</p>
       <div class="va-prices">
-        <div><b>$2,990</b><span>Express Page</span></div>
-        <div><b>$8,990</b><span>Shop from</span></div>
-        <div><b>$499</b><span>Trial Reel</span></div>
+        <div><b>$150 USD</b><span>Express Page</span></div>
+        <div><b>$450 USD</b><span>Shop from</span></div>
+        <div><b>$25 USD</b><span>Trial Reel</span></div>
         <div><b>$2,222 USD</b><span>Android app from</span></div>
       </div>
       <div class="va-actions">
         <a class="va-main" href="https://wa.me/527701050555?text=Hello%2C%20SOFIA%20STUDIO.%20I%20want%20my%20free%20demo%20for%20my%20business." target="_blank" rel="noopener">I want my free demo</a>
         <a class="va-wa" href="https://wa.me/527701050555?text=Hi%2C%20SOFIA%20STUDIO.%20I%27d%20like%20information%20for%20my%20business." target="_blank" rel="noopener">Order mine on WhatsApp</a>
       </div>
-      <p class="va-note">Monthly care $499/mo · See a real example before you pay</p>
+      <p class="va-note">Monthly care $25 USD/mo · See a real example before you pay</p>
     </div></div>
   </div>
   <div class="hero">
@@ -666,12 +669,12 @@ header,.tabbar{background-color:#0b0b0d}
     <p class="eyebrow">Clear prices</p>
     <h2>Start small, grow when you sell</h2>
     <div class="ladder">
-      <div class="price"><h3>Express Page</h3><div class="amount">$2,990</div><p>Tu vitrina profesional en Google.</p><ul><li>Services and prices</li><li>Direct button to your WhatsApp</li><li>50% to start, 50% on delivery</li></ul></div>
-      <div class="price main"><h3>Online store</h3><div class="amount">$8,990–11,990</div><p>Catalog, cart and online checkout.</p><ul><li>Payment with Mercado Pago</li><li>Orders to your WhatsApp</li><li>Home delivery depending on your business</li></ul></div>
-      <div class="price"><h3>Monthly care</h3><div class="amount">$499/month</div><p>Your page alive without you watching it.</p><ul><li>Hosting on our server with HTTPS</li><li>Small changes to text, photos and prices</li><li>WhatsApp support and backups</li><li>Separate: domain, new sections or features</li><li>If you do not pay, we pause after warning you; your copy is kept</li></ul></div>
+      <div class="price"><h3>Express Page</h3><div class="amount">$150 USD</div><p>Tu vitrina profesional en Google.</p><ul><li>Services and prices</li><li>Direct button to your WhatsApp</li><li>50% to start, 50% on delivery</li></ul></div>
+      <div class="price main"><h3>Online store</h3><div class="amount">$450–600 USD</div><p>Catalog, cart and online checkout.</p><ul><li>Payment with Mercado Pago</li><li>Orders to your WhatsApp</li><li>Home delivery depending on your business</li></ul></div>
+      <div class="price"><h3>Monthly care</h3><div class="amount">$25 USD/month</div><p>Your page alive without you watching it.</p><ul><li>Hosting on our server with HTTPS</li><li>Small changes to text, photos and prices</li><li>WhatsApp support and backups</li><li>Separate: domain, new sections or features</li><li>If you do not pay, we pause after warning you; your copy is kept</li></ul></div>
       <div class="price"><h3>App Android</h3><div class="amount">from $2,222 USD</div><p>Your business on your customer phone. Android only, no false promises.</p><ul><li>From $2,222 USD: simple app for one business — catalog, orders or bookings</li><li>Full $15,000–20,000 USD: customer accounts, online payments, panel and several branches or roles</li><li>Maintenance separate, depending on features</li></ul></div>
     </div>
-    <p class="lead">Just want to try? Trial Reel $499 or presence diagnosis $499.</p>
+    <p class="lead">Just want to try? Trial Reel $25 USD or presence diagnosis $25 USD.</p>
   </div>
 
   <div class="wrap sofia-hero">
@@ -687,25 +690,25 @@ header,.tabbar{background-color:#0b0b0d}
       <article class="home-card">
         <span class="num">01</span><h3>Websites</h3>
         <p>Your professional showcase on Google: services, prices, portfolio and a direct button to your WhatsApp.</p>
-        <div class="foot"><span class="price-from">From<b>$2,990 MXN</b></span>
+        <div class="foot"><span class="price-from">From<b>$150 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="pagina-express">Order my website</button></div>
       </article>
       <article class="home-card">
         <span class="num">02</span><h3>Online store</h3>
         <p>Sell 24 hours a day: catalog, shopping cart and online payments without the customer leaving your page.</p>
-        <div class="foot"><span class="price-from">Shop from<b>$8,990 MXN</b></span>
+        <div class="foot"><span class="price-from">Shop from<b>$450 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="tienda-premium">Order my store</button></div>
       </article>
       <article class="home-card">
         <span class="num">03</span><h3>Reels and content</h3>
         <p>We turn your photos and video into Reels ready to publish, with your brand and your style.</p>
-        <div class="foot"><span class="price-from">Trial Reel<b>$499 MXN</b></span>
+        <div class="foot"><span class="price-from">Trial Reel<b>$25 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="reel-prueba">Order a Reel</button></div>
       </article>
       <article class="home-card">
         <span class="num">04</span><h3>Social media and audit</h3>
         <p>Monthly packages for your presence, or an honest audit of what’s holding you back and what to do first.</p>
-        <div class="foot"><span class="price-from">Audit<b>$499 MXN</b></span>
+        <div class="foot"><span class="price-from">Audit<b>$25 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="diagnostico">Order an audit</button></div>
       </article>
     </div>
@@ -736,7 +739,7 @@ header,.tabbar{background-color:#0b0b0d}
   <div class="wrap screen-head">
     <p class="eyebrow">Order a service</p>
     <h2>Choose your service and order it here</h2>
-    <p class="lead">Clear prices in Mexican pesos. Fixed-price services and packages are bought online with <b>Buy now</b> (Mercado Pago); las páginas y plataformas a la medida se <b>are quoted via the form or WhatsApp</b>. Work begins after we verify your payment.</p>
+    <p class="lead">Clear prices in US dollars (USD). Fixed-price services and packages are bought online with <b>Buy now</b> (Mercado Pago); las páginas y plataformas a la medida se <b>are quoted via the form or WhatsApp</b>. Work begins after we verify your payment.</p>
   </div>
 
   <div class="wrap">
@@ -805,9 +808,9 @@ header,.tabbar{background-color:#0b0b0d}
           </div>
           <div class="field"><label>Add if you need it</label>
             <div class="extras">
-              <label><input type="checkbox" class="extra" value="diagnostico"><span>Digital audit<small>First we check what makes sense for you</small></span><span class="p">+$499</span></label>
-              <label><input type="checkbox" class="extra" value="reel-prueba"><span>Trial Reel<small>With your photos and video</small></span><span class="p">+$499</span></label>
-              <label><input type="checkbox" class="extra" value="reel-suelto"><span>Additional individual Reel<small>Ready to publish</small></span><span class="p">+$650</span></label>
+              <label><input type="checkbox" class="extra" value="diagnostico"><span>Digital audit<small>First we check what makes sense for you</small></span><span class="p">+$25 USD</span></label>
+              <label><input type="checkbox" class="extra" value="reel-prueba"><span>Trial Reel<small>With your photos and video</small></span><span class="p">+$25 USD</span></label>
+              <label><input type="checkbox" class="extra" value="reel-suelto"><span>Additional individual Reel<small>Ready to publish</small></span><span class="p">+$33 USD</span></label>
             </div>
           </div>
           <div class="field"><label for="mensaje">Cuéntanos de tu proyecto (opcional)</label>
@@ -822,18 +825,19 @@ header,.tabbar{background-color:#0b0b0d}
           <div class="sum-lines" id="sumLines"></div>
           <div class="sum-total">
             <small>Estimated investment</small>
-            <div class="total" id="sumTotal">$2,990 MXN</div>
-            <p id="sumNote">Price in Mexican pesos (MXN). It’s an estimate: the final price is confirmed via WhatsApp based on your project.</p>
+            <div class="total" id="sumTotal">$150 USD</div>
+            <p id="sumNote">Price in US dollars (USD) (USD). It’s an estimate: the final price is confirmed via WhatsApp based on your project.</p>
           </div>
           <div class="checkout">
             <h4 id="checkoutTitle">Buy online</h4>
             <p id="buyNowNote">Secure payment with Mercado Pago.</p>
             <a class="btn btn-buy" id="buyNowBtn" href="#" target="_blank" rel="noopener">Buy now</a>
+            <a class="btn btn-stripe" id="stripeBtn" href="#" target="_blank" rel="noopener" hidden>Stripe USD</a>
             <a class="btn btn-wa" id="waOrderBtn" href="#" target="_blank" rel="noopener">Reserve via WhatsApp</a>
             <p class="secure" id="secureLine">Work begins when we verify your payment.</p>
           </div>
           <div class="pay-note">
-            <b>How payment works:</b> directly here with the Mercado Pago “Buy now” button, or we’ll send you the link via WhatsApp if you prefer to order first. The <b>Express Page</b> se paga 50% para empezar ($1,495) y 50% a la entrega; tu página se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.
+            <b>How payment works:</b> directly here with the Mercado Pago “Buy now” button, or we’ll send you the link via WhatsApp if you prefer to order first. The <b>Express Page</b> se paga 50% para empezar ($75 USD) y 50% a la entrega; tu página se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.
           </div>
         </aside>
       </div>
@@ -995,9 +999,9 @@ header,.tabbar{background-color:#0b0b0d}
         <a class="btn btn-wa" href="https://wa.me/527701050555?text=Hi%2C%20SOFIA%20STUDIO.%20I%27d%20like%20information%20for%20my%20business." target="_blank" rel="noopener">Write to Sofía on WhatsApp</a>
         <button type="button" class="btn btn-outline" data-go="pedir">I’d rather order on the page</button>
         <div class="contact-facts">
-          <span>Reel <b>$499</b></span><span>Página <b>$2,990</b></span>
-          <span>Shop from <b>$8,990</b></span><span>Android app from <b>$2,222 USD</b></span>
-          <span class="wide">Cuidado <b>$499/month</b></span>
+          <span>Reel <b>$25 USD</b></span><span>Página <b>$150 USD</b></span>
+          <span>Shop from <b>$450 USD</b></span><span>Android app from <b>$2,222 USD</b></span>
+          <span class="wide">Cuidado <b>$25 USD/month</b></span>
         </div>
       </div>
       <form class="card contact-card" id="contactForm" novalidate style="display:grid">
@@ -1028,12 +1032,12 @@ header,.tabbar{background-color:#0b0b0d}
       <h3 style="text-align:center">Frequently asked questions</h3>
       <div class="faq">
         <details class="q"><summary>Do you work with businesses outside Mexico City?</summary><p>Yes. We serve all of Mexico: the whole process is online and via WhatsApp, from ordering to delivery of your website, store or content.</p></details>
-        <details class="q"><summary>How do I pay for my service?</summary><p>Puedes pagar directo en esta página con el botón «Buy now» de los servicios con precio fijo y los paquetes mensuales (Mercado Pago: tarjeta, transferencia u OXXO), o pedir por WhatsApp y te enviamos el enlace. Las páginas y plataformas a la medida se cotizan primero con el formulario o por WhatsApp. Work begins when we verify your payment. La Express Page se paga 50% para empezar ($1,495) y 50% a la entrega, y se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.</p></details>
-        <details class="q"><summary>What’s the difference between the Express Page and a Simple page?</summary><p>La Express Page ($2,990) es una página profesional con tus servicios, precios y botón a WhatsApp: perfecta para empezar a recibir clientes. If you need a shop with cart and payments, that is the Online Shop ($8,990–11,990). In the diagnosis we tell you which suits you.</p></details>
+        <details class="q"><summary>How do I pay for my service?</summary><p>Puedes pagar directo en esta página con el botón «Buy now» de los servicios con precio fijo y los paquetes mensuales (Mercado Pago: tarjeta, transferencia u OXXO), o pedir por WhatsApp y te enviamos el enlace. Las páginas y plataformas a la medida se cotizan primero con el formulario o por WhatsApp. Work begins when we verify your payment. La Express Page se paga 50% para empezar ($75 USD) y 50% a la entrega, y se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.</p></details>
+        <details class="q"><summary>What’s the difference between the Express Page and a Simple page?</summary><p>La Express Page ($150 USD) es una página profesional con tus servicios, precios y botón a WhatsApp: perfecta para empezar a recibir clientes. If you need a shop with cart and payments, that is the Online Shop ($450–600 USD). In the diagnosis we tell you which suits you.</p></details>
         <details class="q"><summary>Does the online store accept card payments?</summary><p>Yes. We integrate every payment method so your customer can pay online without leaving your page, and you receive a notification for every order.</p></details>
         <details class="q"><summary>Do I need to have photos and text ready?</summary><p>No necesariamente. Si ya tienes material, lo aprovechamos; si no, te guiamos en qué necesitamos y cómo conseguirlo. Para Reels trabajamos con tus fotos y video.</p></details>
         <details class="q"><summary>Is the calculator price the final price?</summary><p>It’s an estimate based on our published prices. When we receive your order via WhatsApp, we’ll confirm your project’s final price and timelines before we start, with no surprises.</p></details>
-        <details class="q"><summary>Can I start with something small?</summary><p>Claro. Muchos clientes empiezan con el diagnóstico ($499) o un Trial Reel ($499) para ver cómo trabajamos, y después crecen a su página, tienda o paquete mensual.</p></details>
+        <details class="q"><summary>Can I start with something small?</summary><p>Claro. Muchos clientes empiezan con el diagnóstico ($25 USD) o un Trial Reel ($25 USD) para ver cómo trabajamos, y después crecen a su página, tienda o paquete mensual.</p></details>
       </div>
     </div>
   </div>
@@ -1142,76 +1146,88 @@ header,.tabbar{background-color:#0b0b0d}
 
   /* ===== Catálogo ===== */
   var SERVICES = {
-    "diagnostico":    {name:"Digital audit", price:499, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-57bf7b10-565b-425c-8e0e-d2f6ddfc0ca2"},
+    "diagnostico":    {name:"Digital audit", price:25, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-57bf7b10-565b-425c-8e0e-d2f6ddfc0ca2"},
       desc:"We review your online presence and tell you what’s holding you back and what to do first.",
       includes:["Review of your profile and content","What’s holding back your sales","Concrete recommendations for improvement"]},
-    "reel-prueba":    {name:"Trial Reel", price:499, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-2c987aa0-27e4-4770-8dea-34540d3109d3"},
+    "reel-prueba":    {name:"Trial Reel", price:25, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-2c987aa0-27e4-4770-8dea-34540d3109d3"},
       desc:"A Reel made with your photos and video, ready to publish and see how your brand looks on video.",
       includes:["1 Reel with your photos and videos","Editing, music and text included","Delivery within 48 h after payment"]},
-    "reel-suelto":    {name:"Individual Reel", price:650, group:"fixed", pay:{amount:650, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-9ae9e917-9007-471f-835d-0aadda9164d1"}, qty:{label:"How many Reels?", unit:"Reel(es)", max:30},
+    "reel-suelto":    {name:"Individual Reel", price:33, group:"fixed", pay:{amount:650, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-9ae9e917-9007-471f-835d-0aadda9164d1"}, qty:{label:"How many Reels?", unit:"Reel(es)", max:30},
       desc:"A complete Reel whenever you need it, with no monthly package.",
       includes:["1 Reel for your product, service or promotion","Editing, music and text included"]},
-    "pagina-express": {name:"Express Page", price:2990, group:"fixed", pay:{amount:1495, anticipo:true, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003"},
-      desc:"Una página profesional con tus servicios, precios y botón directo a tu WhatsApp. Se paga 50% para empezar ($1,495) y 50% a la entrega.",
+    "pagina-express": {name:"Express Page", price:150, group:"fixed", pay:{amount:1495, anticipo:true, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003"},
+      desc:"Una página profesional con tus servicios, precios y botón directo a tu WhatsApp. Se paga 50% para empezar ($75 USD) y 50% a la entrega.",
       includes:["Simple page with your services and prices","Direct button to your WhatsApp","Links to your social media and map","50% at the start and 50% on delivery; your page is delivered after the second payment"]},
-    "cotizar-nicho":  {name:"Page for my business", price:2990, group:"quote", desde:true,
+    "cotizar-nicho":  {name:"Page for my business", price:150, group:"quote", desde:true,
       desc:"", includes:[]},
-    "presencia":      {name:"Presence Package", price:2990, group:"monthly", monthly:true, pay:{amount:2990, url:"https://mpago.la/1rep26c"}, qty:{label:"How many months?", unit:"month(s)", max:12},
+    "presencia":      {name:"Presence Package", price:150, group:"monthly", monthly:true, pay:{amount:2990, url:"https://mpago.la/1rep26c"}, qty:{label:"How many months?", unit:"month(s)", max:12},
       desc:"Your presence looked after month after month so you never stop looking active.",
       includes:["Regular creation of Reels and posts","Content plan for your social media"]},
-    "ventas":         {name:"Sales Package", price:4990, group:"monthly", monthly:true, hot:true, pay:{amount:4990, url:"https://mpago.la/1kpACjS"}, qty:{label:"How many months?", unit:"month(s)", max:12},
+    "ventas":         {name:"Sales Package", price:250, group:"monthly", monthly:true, hot:true, pay:{amount:4990, url:"https://mpago.la/1kpACjS"}, qty:{label:"How many months?", unit:"month(s)", max:12},
       desc:"More content than the Presence package, focused on turning followers into customers.",
       includes:["Everything in the Presence package","Greater volume of content","Focus on sales"]},
-    "total":          {name:"Total Package", price:7990, group:"monthly", monthly:true, pay:{amount:7990, url:"https://mpago.la/2BBQvrT"}, qty:{label:"How many months?", unit:"month(s)", max:12},
+    "total":          {name:"Total Package", price:400, group:"monthly", monthly:true, pay:{amount:7990, url:"https://mpago.la/2BBQvrT"}, qty:{label:"How many months?", unit:"month(s)", max:12},
       desc:"Your complete online presence: content, pages and social media in a single package.",
       includes:["Everything in the Sales package","Page creation and design","Content strategy","Regular management of your social media"]},
-    "simple":         {name:"Simple Page", price:20000, group:"custom", desde:true,
+    "simple":         {name:"Simple Page", price:1000, group:"custom", desde:true,
       desc:"Complete site with several sections to present your business at a professional level.",
       includes:["Several sections tailored to you","Services, portfolio and contact","You show up on Google in your city"]},
-    "completa":       {name:"Complete Page", price:40000, group:"custom", desde:true,
+    "completa":       {name:"Complete Page", price:2000, group:"custom", desde:true,
       desc:"Catalog, online bookings and advanced forms for businesses that are already selling.",
       includes:["Online booking with deposit","Complete service catalog","Automatic confirmations"]},
-    "plataforma":     {name:"Platform / Online Store", price:80000, group:"custom", desde:true,
+    "plataforma":     {name:"Platform / Online Store", price:4000, group:"custom", desde:true,
       desc:"Online store with cart, integration of every payment method and an admin panel.",
       includes:["Complete shopping cart","Card, Mercado Pago, bank transfer and OXXO","Product and order panel"]},
-    "fanpage":        {name:"Facebook / Instagram Fanpage", price:2990, group:"custom",
+    "fanpage":        {name:"Facebook / Instagram Fanpage", price:150, group:"custom",
       desc:"Your business page designed professionally: cover, description and contact buttons so clients write to you directly.",
       includes:["Professional cover and profile photo","Clear description of your business","Contact and WhatsApp buttons"]},
-    "landing-entrega":{name:"Landing with Uber/DiDi delivery", price:4990, group:"custom",
+    "landing-entrega":{name:"Landing with Uber/DiDi delivery", price:250, group:"custom",
       desc:"Catalog with WhatsApp ordering and turnkey home delivery set up: your client orders, pays and receives at home.",
       includes:["Catalog with prices and WhatsApp ordering","Uber or DiDi delivery set up","We teach you to call the courier with one button"]},
-    "tienda-premium": {name:"Premium Mercado Libre store", price:8990, group:"custom",
+    "tienda-premium": {name:"Premium Mercado Libre store", price:450, group:"custom",
       desc:"Premium showcase for Mercado Libre sellers: catalog, buying via Mercado Libre and custom orders by WhatsApp.",
       includes:["Premium catalog with your products","Buy button to Mercado Libre","Custom orders by WhatsApp"]},
-    "sincronizacion-ml":{name:"Mercado Libre synchronization", price:19990, group:"custom",
+    "sincronizacion-ml":{name:"Mercado Libre synchronization", price:1000, group:"custom",
       desc:"Your store and Mercado Libre in sync: prices, photos and stock update themselves and orders arrive in one panel.",
       includes:["Automatic prices and stock","New products appear by themselves","Single order panel"]},
-    "mantenimiento":  {name:"Website maintenance (monthly)", price:499, group:"custom",
+    "mantenimiento":  {name:"Website maintenance (monthly)", price:25, group:"custom",
       desc:"Your site always online and cared for: HTTPS, price and photo changes, and WhatsApp help every month.",
       includes:["Site online with HTTPS","Price and photo changes","WhatsApp help"]},
-    "automatizacion-ia":{name:"AI message automation", price:4990, group:"custom", desde:true,
-      desc:"An artificial-intelligence assistant on your own WhatsApp: it answers prices, catalog and opening hours by your rules, day and night. What it does not know, it passes to you. Setup from $4,990 MXN + $999 MXN/month service. We test it first with your real products before full payment.",
+    "automatizacion-ia":{name:"AI message automation", price:250, group:"custom", desde:true,
+      desc:"An artificial-intelligence assistant on your own WhatsApp: it answers prices, catalog and opening hours by your rules, day and night. What it does not know, it passes to you. Setup from $250 USD + $50 USD/month service. We test it first with your real products before full payment.",
       includes:["Answers on your WhatsApp number, 24/7","Prices, catalog and orders by your rules","Complex questions go straight to you, no inventing"]},
-    "enterprise":     {name:"Custom Enterprise", price:1000000, group:"custom", desde:true,
+    "enterprise":     {name:"Custom Enterprise", price:50000, group:"custom", desde:true,
       desc:"Custom systems for companies: operations, customers and sales on a single platform.",
       includes:["Platform designed for your company","Sales, customers and operations together","Support at launch"]}
   };
   var EXTRAS = {
-    "diagnostico": {name:"Digital audit", price:499},
-    "reel-prueba": {name:"Trial Reel", price:499},
-    "reel-suelto": {name:"Additional individual Reel", price:650}
+    "diagnostico": {name:"Digital audit", price:25},
+    "reel-prueba": {name:"Trial Reel", price:25},
+    "reel-suelto": {name:"Additional individual Reel", price:33}
   };
 
+  /* Stripe USD payment links: fill when created in Stripe (do not invent URLs).
+     Needed: diagnostico $25, reel-prueba $25, reel-suelto $33,
+     pagina-express deposit $75, presencia $150/month, ventas $250/month, total $400/month. */
+  var STRIPE_LINKS = {};
+  function stripeUSD(s){ return s.pay && s.pay.anticipo ? Math.round(s.price/2) : s.price; }
+  function stripeBtnHTML(key,s){
+    if(!s.pay) return "";
+    var usd = stripeUSD(s);
+    var label = "Stripe · " + fmt(usd) + " USD" + (s.monthly ? "/month" : "") + (s.pay.anticipo ? " deposit" : "");
+    var href = STRIPE_LINKS[key] || waLink("Hola, SOFIA STUDIO. I want to pay with Stripe in USD: " + s.name + " (" + fmt(usd) + " USD). Can you send me the payment link?");
+    return '<a class="btn btn-stripe" href="' + href + '" target="_blank" rel="noopener">' + label + '</a>';
+  }
   function cardHTML(key){
     var s = SERVICES[key];
-    var price = (s.desde ? "<small>from</small> " : "") + fmt(s.price) + " <small>MXN" + (s.monthly ? " / month" : "") + "</small>";
+    var price = (s.desde ? "<small>from</small> " : "") + fmt(s.price) + " <small>USD" + (s.monthly ? " / month" : "") + "</small>";
     var waText = s.group === "custom"
-      ? "Hi, SOFIA STUDIO. I’d like a quote for: " + s.name + " (from " + fmt(s.price) + " MXN). My business is: "
-      : "Hi, SOFIA STUDIO. I’d like to reserve: " + s.name + " (" + fmt(s.price) + " MXN" + (s.monthly ? " / month" : "") + "). Mi negocio es: ";
-    var buyLabel = s.pay ? "Buy now · " + fmt(s.pay.amount) + (s.monthly ? "/month" : "") + (s.pay.anticipo ? " deposit" : "") : "";
+      ? "Hi, SOFIA STUDIO. I’d like a quote for: " + s.name + " (from " + fmt(s.price) + " USD). My business is: "
+      : "Hi, SOFIA STUDIO. I’d like to reserve: " + s.name + " (" + fmt(s.price) + " USD" + (s.monthly ? " / month" : "") + "). Mi negocio es: ";
+    var buyLabel = s.pay ? "Buy now · " + fmt(s.pay.amount) + " MXN" + (s.monthly ? "/month" : "") + (s.pay.anticipo ? " deposit" : "") : "";
     var primary = s.group === "custom"
       ? '<button type="button" class="btn btn-dark" data-pick="' + key + '">Get a quote with the form</button>'
-      : '<a class="btn btn-buy" href="' + s.pay.url + '" target="_blank" rel="noopener">' + buyLabel + '</a>' +
+      : '<a class="btn btn-buy" href="' + s.pay.url + '" target="_blank" rel="noopener">' + buyLabel + '</a>' + stripeBtnHTML(key,s) +
         '<button type="button" class="btn ' + (s.hot ? "btn-ghost" : "btn-outline") + '" data-pick="' + key + '">Order with the form</button>';
     return '<article class="scard' + (s.hot ? " hot" : "") + '">' +
       (s.hot ? '<span class="badge">Most popular</span>' : "") +
@@ -1249,9 +1265,9 @@ header,.tabbar{background-color:#0b0b0d}
   document.getElementById("nicheList").innerHTML = NICHES.map(function(n){
     return '<details class="niche"><summary>' + n.title + '</summary><div class="nbody"><p>' + n.text + "</p>" +
       '<div class="levels-mini">' +
-      "<div><span>Level 1 · Simple page with WhatsApp</span><b>$2,990 MXN</b></div>" +
-      "<div><span>Level 2 · Shop with catalog and WhatsApp orders</span><b>from $8,990 MXN</b></div>" +
-      "<div><span>Level 3 · Shop with cart, payments and delivery</span><b>$11,990 MXN</b></div></div>" +
+      "<div><span>Level 1 · Simple page with WhatsApp</span><b>$150 USD</b></div>" +
+      "<div><span>Level 2 · Shop with catalog and WhatsApp orders</span><b>from $450 USD</b></div>" +
+      "<div><span>Level 3 · Shop with cart, payments and delivery</span><b>$600 USD</b></div></div>" +
       '<div class="nact"><button type="button" class="btn btn-dark" data-pick="cotizar-nicho" data-business="' + n.business + '">Get a quote with the form</button>' +
       '<a class="btn btn-wa" href="' + waLink("Hi, SOFIA STUDIO. My business is " + n.title.toLowerCase() + " and I want a quote for my page.") + '" target="_blank" rel="noopener">' + WA_ICON + "WhatsApp</a>" +
       '<a class="btn btn-outline" href="' + n.demo + '" target="_blank" rel="noopener">See a real example</a></div>' +
@@ -1263,7 +1279,7 @@ header,.tabbar{background-color:#0b0b0d}
   Object.keys(SERVICES).forEach(function(k){
     var s = SERVICES[k], o = document.createElement("option");
     o.value = k;
-    o.textContent = s.name + " — " + (s.desde ? "from " : "") + fmt(s.price) + (s.monthly ? " / month" : "") + " MXN";
+    o.textContent = s.name + " — " + (s.desde ? "from " : "") + fmt(s.price) + (s.monthly ? " / month" : "") + " USD";
     sel.appendChild(o);
   });
   sel.value = "pagina-express";
@@ -1297,17 +1313,17 @@ header,.tabbar{background-color:#0b0b0d}
     document.getElementById("sumLines").innerHTML = r.lines.map(function(l){
       return "<div><span>" + l.label + "</span><b>" + fmt(l.amount) + "</b></div>";
     }).join("");
-    document.getElementById("sumTotal").textContent = (s.desde ? "from " : "") + fmt(r.total) + " MXN";
+    document.getElementById("sumTotal").textContent = (s.desde ? "from " : "") + fmt(r.total) + " USD";
     document.getElementById("sumNote").textContent =
-      "Price in Mexican pesos (MXN)." +
+      "Price in US dollars (USD) (USD)." +
       (s.monthly ? " Monthly package: the total shows the months selected." : "") +
-      (sel.value === "pagina-express" ? " Express Page: you pay $1,495 to start and $1,495 on delivery." : "") +
+      (sel.value === "pagina-express" ? " Express Page: you pay $75 USD to start and $75 USD on delivery." : "") +
       " It’s an estimate: the final price is confirmed via WhatsApp based on your project.";
     var extrasOn = document.querySelectorAll(".extra:checked").length;
-    var buyBtn = document.getElementById("buyNowBtn"), buyNote = document.getElementById("buyNowNote");
+    var buyBtn = document.getElementById("buyNowBtn"), buyNote = document.getElementById("buyNowNote"), stripeBtn = document.getElementById("stripeBtn");
     var waBtn = document.getElementById("waOrderBtn");
     waBtn.href = waLink("Hi, SOFIA STUDIO. I want " + (isQuote(s) ? "cotizar" : "reservar") + ": " + s.name +
-      " (" + (s.desde ? "from " : "") + fmt(r.total) + " MXN). My business is: ");
+      " (" + (s.desde ? "from " : "") + fmt(r.total) + " USD). My business is: ");
     var checkoutTitle = document.getElementById("checkoutTitle");
     var secureLine = document.getElementById("secureLine");
     if (s.pay && r.qty === 1 && extrasOn === 0){
@@ -1315,12 +1331,16 @@ header,.tabbar{background-color:#0b0b0d}
       secureLine.textContent = "Work begins when we verify your payment.";
       buyBtn.hidden = false;
       buyBtn.href = s.pay.url;
-      buyBtn.textContent = "Buy now · " + fmt(s.pay.amount) + (s.monthly ? "/month" : "") + (s.pay.anticipo ? " deposit" : "");
+      stripeBtn.hidden = false;
+      stripeBtn.href = STRIPE_LINKS[sel.value] || waLink("Hola, SOFIA STUDIO. I want to pay with Stripe in USD: " + s.name + " (" + fmt(stripeUSD(s)) + " USD). Can you send me the payment link?");
+      stripeBtn.textContent = "Stripe · " + fmt(stripeUSD(s)) + " USD" + (s.monthly ? "/month" : "") + (s.pay.anticipo ? " deposit" : "");
+      buyBtn.textContent = "Buy now · " + fmt(s.pay.amount) + " MXN" + (s.monthly ? "/month" : "") + (s.pay.anticipo ? " deposit" : "");
       buyNote.textContent = s.pay.anticipo
-        ? "Today you pay only the 50% deposit (" + fmt(s.pay.amount) + ") with Mercado Pago; the rest, on delivery of your page."
-        : "You pay " + fmt(s.pay.amount) + (s.monthly ? " per month" : "") + " online with Mercado Pago: card, bank transfer or OXXO.";
+        ? "Today you pay only the 50% deposit (" + fmt(s.pay.amount) + " MXN) with Mercado Pago; the rest, on delivery of your page."
+        : "You pay " + fmt(s.pay.amount) + " MXN" + (s.monthly ? " per month" : "") + " online with Mercado Pago: card, bank transfer or OXXO.";
     } else {
       buyBtn.hidden = true;
+      stripeBtn.hidden = true;
       checkoutTitle.textContent = isQuote(s) ? "Get a quote for this project" : "Order this service";
       secureLine.textContent = isQuote(s)
         ? "No upfront payment: first we confirm the exact price for you."
@@ -1355,7 +1375,7 @@ header,.tabbar{background-color:#0b0b0d}
       "Service: " + s.name + (s.qty ? " × " + r.qty + " " + s.qty.unit : "")
     ];
     r.lines.slice(1).forEach(function(l){ lines.push("Extra: " + l.label.replace("+ ","") + " (" + fmt(l.amount) + ")"); });
-    lines.push("Website estimate: " + (s.desde ? "from " : "") + fmt(r.total) + " MXN");
+    lines.push("Website estimate: " + (s.desde ? "from " : "") + fmt(r.total) + " USD");
     var msg = document.getElementById("mensaje").value.trim();
     if (msg) lines.push("", "My project: " + msg);
     window.open(waLink(lines.join("\n")), "_blank");
