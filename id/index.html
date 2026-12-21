@@ -135,7 +135,10 @@ main{padding-bottom:26px}
 .scard .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .scard .actions .btn{min-height:52px;padding:11px 12px;font-size:.93rem}
 .btn-buy{background:linear-gradient(135deg,var(--burg2),var(--burg));color:#fff;box-shadow:0 12px 28px rgba(122,31,61,.32)}
-.scard .actions .btn-buy{grid-column:1/-1;min-height:58px;font-size:1.02rem}
+.scard .actions .btn-buy{min-height:58px;font-size:.95rem}
+.btn-stripe{background:transparent;border:1px solid #7a8cff;color:#aebaff;box-shadow:none}
+.btn-stripe:hover{background:#7a8cff;color:#0b0b0d}
+.checkout .btn-stripe{display:block;text-align:center;margin-top:10px;padding:14px}
 .scard.hot .actions .btn-buy{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1c05}
 .scard .pay-line{font-size:.83rem;color:var(--mut);text-align:center;margin-top:-2px}
 .scard.hot .pay-line{color:#d8c9de}
@@ -577,16 +580,16 @@ header,.tabbar{background-color:#0b0b0d}
       <h1>Saya buat halamanmu. <em>Kamu menerima pesanan.</em></h1>
       <p class="va-sub">Halaman atau toko dengan keranjang dan pembayaran, siap menjual lewat WhatsApp. Tanpa berbelit-belit dan harga jelas sejak awal.</p>
       <div class="va-prices">
-        <div><b>$2,990</b><span>Halaman Express</span></div>
-        <div><b>$8,990</b><span>Toko mulai</span></div>
-        <div><b>$499</b><span>Reel percobaan</span></div>
+        <div><b>$150 USD</b><span>Halaman Express</span></div>
+        <div><b>$450 USD</b><span>Toko mulai</span></div>
+        <div><b>$25 USD</b><span>Reel percobaan</span></div>
         <div><b>$2,222 USD</b><span>Aplikasi Android mulai</span></div>
       </div>
       <div class="va-actions">
         <a class="va-main" href="https://wa.me/527701050555?text=Halo%2C%20SOFIA%20STUDIO.%20Saya%20mau%20demo%20gratis%20untuk%20bisnis%20saya." target="_blank" rel="noopener">Saya mau demo gratis saya</a>
         <a class="va-wa" href="https://wa.me/527701050555?text=Halo%2C%20SOFIA%20STUDIO.%20Saya%20ingin%20informasi%20untuk%20bisnis%20saya." target="_blank" rel="noopener">Pesan milikku via WhatsApp</a>
       </div>
-      <p class="va-note">Perawatan bulanan $499/bulan · Lihat contoh nyata sebelum membayar</p>
+      <p class="va-note">Perawatan bulanan $25 USD/bulan · Lihat contoh nyata sebelum membayar</p>
     </div></div>
   </div>
   <div class="hero">
@@ -666,12 +669,12 @@ header,.tabbar{background-color:#0b0b0d}
     <p class="eyebrow">Harga jelas</p>
     <h2>Mulai kecil, tumbuh saat menjual</h2>
     <div class="ladder">
-      <div class="price"><h3>Halaman Express</h3><div class="amount">$2,990</div><p>Tu vitrina profesional en Google.</p><ul><li>Layanan dan harga</li><li>Tombol langsung ke WhatsApp Anda</li><li>50% untuk mulai, 50% saat serah terima</li></ul></div>
-      <div class="price main"><h3>Toko online</h3><div class="amount">$8,990–11,990</div><p>Katalog, keranjang dan pembayaran online.</p><ul><li>Pembayaran dengan Mercado Pago</li><li>Pesanan ke WhatsApp kamu</li><li>Pengantaran ke rumah sesuai bisnismu</li></ul></div>
-      <div class="price"><h3>Perawatan bulanan</h3><div class="amount">$499/bulan</div><p>Halamanmu hidup tanpa kamu awasi.</p><ul><li>Hosting di server kami dengan HTTPS</li><li>Perubahan kecil teks, foto dan harga</li><li>Dukungan WhatsApp dan cadangan</li><li>Terpisah: domain, bagian atau fungsi baru</li><li>Jika Anda tidak membayar, kami jeda setelah memberi tahu; salinan Anda disimpan</li></ul></div>
+      <div class="price"><h3>Halaman Express</h3><div class="amount">$150 USD</div><p>Tu vitrina profesional en Google.</p><ul><li>Layanan dan harga</li><li>Tombol langsung ke WhatsApp Anda</li><li>50% untuk mulai, 50% saat serah terima</li></ul></div>
+      <div class="price main"><h3>Toko online</h3><div class="amount">$450–600 USD</div><p>Katalog, keranjang dan pembayaran online.</p><ul><li>Pembayaran dengan Mercado Pago</li><li>Pesanan ke WhatsApp kamu</li><li>Pengantaran ke rumah sesuai bisnismu</li></ul></div>
+      <div class="price"><h3>Perawatan bulanan</h3><div class="amount">$25 USD/bulan</div><p>Halamanmu hidup tanpa kamu awasi.</p><ul><li>Hosting di server kami dengan HTTPS</li><li>Perubahan kecil teks, foto dan harga</li><li>Dukungan WhatsApp dan cadangan</li><li>Terpisah: domain, bagian atau fungsi baru</li><li>Jika Anda tidak membayar, kami jeda setelah memberi tahu; salinan Anda disimpan</li></ul></div>
       <div class="price"><h3>App Android</h3><div class="amount">mulai $2,222 USD</div><p>Bisnis Anda di telepon pelanggan Anda. Hanya Android, tanpa janji palsu.</p><ul><li>Mulai $2,222 USD: aplikasi sederhana satu bisnis — katalog, pesanan atau reservasi</li><li>Lengkap $15,000–20,000 USD: akun pelanggan, pembayaran online, panel dan beberapa cabang atau peran</li><li>Pemeliharaan terpisah, tergantung fungsi</li></ul></div>
     </div>
-    <p class="lead">Hanya ingin mencoba? Reel uji $499 atau diagnosis $499.</p>
+    <p class="lead">Hanya ingin mencoba? Reel uji $25 USD atau diagnosis $25 USD.</p>
   </div>
 
   <div class="wrap sofia-hero">
@@ -687,25 +690,25 @@ header,.tabbar{background-color:#0b0b0d}
       <article class="home-card">
         <span class="num">01</span><h3>Halaman web</h3>
         <p>Etalase profesional Anda di Google: layanan, harga, portofolio, dan tombol langsung ke WhatsApp Anda.</p>
-        <div class="foot"><span class="price-from">Mulai<b>$2,990 MXN</b></span>
+        <div class="foot"><span class="price-from">Mulai<b>$150 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="pagina-express">Pesan halaman saya</button></div>
       </article>
       <article class="home-card">
         <span class="num">02</span><h3>Toko online</h3>
         <p>Berjualan 24 jam: katalog, keranjang belanja, dan pembayaran online tanpa pelanggan meninggalkan halaman Anda.</p>
-        <div class="foot"><span class="price-from">Toko mulai<b>$8,990 MXN</b></span>
+        <div class="foot"><span class="price-from">Toko mulai<b>$450 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="tienda-premium">Pesan toko saya</button></div>
       </article>
       <article class="home-card">
         <span class="num">03</span><h3>Reels dan konten</h3>
         <p>Kami mengubah foto dan video Anda menjadi Reels siap terbit, dengan merek dan gaya Anda.</p>
-        <div class="foot"><span class="price-from">Reel percobaan<b>$499 MXN</b></span>
+        <div class="foot"><span class="price-from">Reel percobaan<b>$25 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="reel-prueba">Pesan Reel</button></div>
       </article>
       <article class="home-card">
         <span class="num">04</span><h3>Media sosial dan diagnosis</h3>
         <p>Paket bulanan untuk kehadiran Anda, atau diagnosis jujur tentang apa yang menghambat Anda dan apa yang harus dilakukan pertama.</p>
-        <div class="foot"><span class="price-from">Diagnosis<b>$499 MXN</b></span>
+        <div class="foot"><span class="price-from">Diagnosis<b>$25 USD</b></span>
         <button type="button" class="btn btn-dark" data-pick="diagnostico">Pesan diagnosis</button></div>
       </article>
     </div>
@@ -736,7 +739,7 @@ header,.tabbar{background-color:#0b0b0d}
   <div class="wrap screen-head">
     <p class="eyebrow">Pesan layanan</p>
     <h2>Pilih layanan Anda dan pesan di sini</h2>
-    <p class="lead">Harga jelas dalam peso Meksiko. Layanan berharga tetap dan paket dibeli online dengan <b>Beli sekarang</b> (Mercado Pago); las páginas y plataformas a la medida se <b>dihitung harganya melalui formulir atau WhatsApp</b>. Pekerjaan dimulai setelah pembayaran Anda terverifikasi.</p>
+    <p class="lead">Harga jelas dalam dolar AS (USD). Layanan berharga tetap dan paket dibeli online dengan <b>Beli sekarang</b> (Mercado Pago); las páginas y plataformas a la medida se <b>dihitung harganya melalui formulir atau WhatsApp</b>. Pekerjaan dimulai setelah pembayaran Anda terverifikasi.</p>
   </div>
 
   <div class="wrap">
@@ -805,9 +808,9 @@ header,.tabbar{background-color:#0b0b0d}
           </div>
           <div class="field"><label>Tambahkan jika perlu</label>
             <div class="extras">
-              <label><input type="checkbox" class="extra" value="diagnostico"><span>Diagnosis digital<small>Kami periksa dulu yang paling cocok</small></span><span class="p">+$499</span></label>
-              <label><input type="checkbox" class="extra" value="reel-prueba"><span>Reel percobaan<small>Dengan foto dan video Anda</small></span><span class="p">+$499</span></label>
-              <label><input type="checkbox" class="extra" value="reel-suelto"><span>Reel satuan tambahan<small>Siap terbit</small></span><span class="p">+$650</span></label>
+              <label><input type="checkbox" class="extra" value="diagnostico"><span>Diagnosis digital<small>Kami periksa dulu yang paling cocok</small></span><span class="p">+$25 USD</span></label>
+              <label><input type="checkbox" class="extra" value="reel-prueba"><span>Reel percobaan<small>Dengan foto dan video Anda</small></span><span class="p">+$25 USD</span></label>
+              <label><input type="checkbox" class="extra" value="reel-suelto"><span>Reel satuan tambahan<small>Siap terbit</small></span><span class="p">+$33 USD</span></label>
             </div>
           </div>
           <div class="field"><label for="mensaje">Cuéntanos de tu proyecto (opcional)</label>
@@ -822,18 +825,19 @@ header,.tabbar{background-color:#0b0b0d}
           <div class="sum-lines" id="sumLines"></div>
           <div class="sum-total">
             <small>Estimasi investasi</small>
-            <div class="total" id="sumTotal">$2,990 MXN</div>
-            <p id="sumNote">Harga dalam peso Meksiko (MXN). Ini estimasi: harga final dikonfirmasi via WhatsApp sesuai proyek Anda.</p>
+            <div class="total" id="sumTotal">$150 USD</div>
+            <p id="sumNote">Harga dalam dolar AS (USD) (USD). Ini estimasi: harga final dikonfirmasi via WhatsApp sesuai proyek Anda.</p>
           </div>
           <div class="checkout">
             <h4 id="checkoutTitle">Beli online</h4>
             <p id="buyNowNote">Pembayaran aman dengan Mercado Pago.</p>
             <a class="btn btn-buy" id="buyNowBtn" href="#" target="_blank" rel="noopener">Beli sekarang</a>
+            <a class="btn btn-stripe" id="stripeBtn" href="#" target="_blank" rel="noopener" hidden>Stripe USD</a>
             <a class="btn btn-wa" id="waOrderBtn" href="#" target="_blank" rel="noopener">Reservasi via WhatsApp</a>
             <p class="secure" id="secureLine">Pekerjaan dimulai saat pembayaran Anda kami verifikasi.</p>
           </div>
           <div class="pay-note">
-            <b>Cara membayar:</b> langsung di sini dengan tombol «Beli sekarang» Mercado Pago, atau kami kirim tautannya via WhatsApp jika Anda lebih suka memesan dulu. Untuk <b>Halaman Express</b> se paga 50% para empezar ($1,495) y 50% a la entrega; tu página se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.
+            <b>Cara membayar:</b> langsung di sini dengan tombol «Beli sekarang» Mercado Pago, atau kami kirim tautannya via WhatsApp jika Anda lebih suka memesan dulu. Untuk <b>Halaman Express</b> se paga 50% para empezar ($75 USD) y 50% a la entrega; tu página se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.
           </div>
         </aside>
       </div>
@@ -995,9 +999,9 @@ header,.tabbar{background-color:#0b0b0d}
         <a class="btn btn-wa" href="https://wa.me/527701050555?text=Halo%2C%20SOFIA%20STUDIO.%20Saya%20ingin%20informasi%20untuk%20bisnis%20saya." target="_blank" rel="noopener">Tulis ke Sofía di WhatsApp</a>
         <button type="button" class="btn btn-outline" data-go="pedir">Saya lebih suka memesan di halaman ini</button>
         <div class="contact-facts">
-          <span>Reel <b>$499</b></span><span>Página <b>$2,990</b></span>
-          <span>Toko mulai <b>$8,990</b></span><span>Aplikasi Android mulai <b>$2,222 USD</b></span>
-          <span class="wide">Cuidado <b>$499/bulan</b></span>
+          <span>Reel <b>$25 USD</b></span><span>Página <b>$150 USD</b></span>
+          <span>Toko mulai <b>$450 USD</b></span><span>Aplikasi Android mulai <b>$2,222 USD</b></span>
+          <span class="wide">Cuidado <b>$25 USD/bulan</b></span>
         </div>
       </div>
       <form class="card contact-card" id="contactForm" novalidate style="display:grid">
@@ -1028,12 +1032,12 @@ header,.tabbar{background-color:#0b0b0d}
       <h3 style="text-align:center">Pertanyaan umum</h3>
       <div class="faq">
         <details class="q"><summary>Apakah Anda bekerja dengan bisnis di luar Kota Meksiko?</summary><p>Ya. Kami melayani seluruh Meksiko: seluruh proses online dan via WhatsApp, dari pemesanan sampai penyerahan halaman, toko, atau konten Anda.</p></details>
-        <details class="q"><summary>Bagaimana saya membayar layanan saya?</summary><p>Puedes pagar directo en esta página con el botón «Beli sekarang» de los servicios con precio fijo y los paquetes mensuales (Mercado Pago: tarjeta, transferencia u OXXO), o pedir por WhatsApp y te enviamos el enlace. Las páginas y plataformas a la medida se cotizan primero con el formulario o por WhatsApp. Pekerjaan dimulai saat pembayaran Anda kami verifikasi. La Halaman Express se paga 50% para empezar ($1,495) y 50% a la entrega, y se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.</p></details>
-        <details class="q"><summary>Apa perbedaan antara Halaman Express dan halaman Simple?</summary><p>La Halaman Express ($2,990) es una página profesional con tus servicios, precios y botón a WhatsApp: perfecta para empezar a recibir clientes. Jika butuh toko dengan keranjang dan pembayaran, itu Toko Online ($8,990–11,990). Dalam diagnosis kami beri tahu yang cocok.</p></details>
+        <details class="q"><summary>Bagaimana saya membayar layanan saya?</summary><p>Puedes pagar directo en esta página con el botón «Beli sekarang» de los servicios con precio fijo y los paquetes mensuales (Mercado Pago: tarjeta, transferencia u OXXO), o pedir por WhatsApp y te enviamos el enlace. Las páginas y plataformas a la medida se cotizan primero con el formulario o por WhatsApp. Pekerjaan dimulai saat pembayaran Anda kami verifikasi. La Halaman Express se paga 50% para empezar ($75 USD) y 50% a la entrega, y se entrega después del segundo pago. Los paquetes mensuales se pagan 100% por adelantado.</p></details>
+        <details class="q"><summary>Apa perbedaan antara Halaman Express dan halaman Simple?</summary><p>La Halaman Express ($150 USD) es una página profesional con tus servicios, precios y botón a WhatsApp: perfecta para empezar a recibir clientes. Jika butuh toko dengan keranjang dan pembayaran, itu Toko Online ($450–600 USD). Dalam diagnosis kami beri tahu yang cocok.</p></details>
         <details class="q"><summary>Apakah toko online menerima pembayaran kartu?</summary><p>Ya. Kami mengintegrasikan semua cara pembayaran agar pelanggan Anda membayar online tanpa meninggalkan halaman Anda, dan Anda menerima pemberitahuan setiap pesanan.</p></details>
         <details class="q"><summary>Apakah saya perlu menyiapkan foto dan teks?</summary><p>No necesariamente. Si ya tienes material, lo aprovechamos; si no, te guiamos en qué necesitamos y cómo conseguirlo. Para Reels trabajamos con tus fotos y video.</p></details>
         <details class="q"><summary>Apakah harga kalkulator adalah harga final?</summary><p>Itu estimasi dengan harga terbit kami. Saat pesanan Anda kami terima via WhatsApp, kami konfirmasi harga final dan waktu proyek Anda sebelum mulai, tanpa kejutan.</p></details>
-        <details class="q"><summary>Bisakah saya mulai dengan yang kecil?</summary><p>Claro. Muchos clientes empiezan con el diagnóstico ($499) o un Reel percobaan ($499) para ver cómo trabajamos, y después crecen a su página, tienda o paquete mensual.</p></details>
+        <details class="q"><summary>Bisakah saya mulai dengan yang kecil?</summary><p>Claro. Muchos clientes empiezan con el diagnóstico ($25 USD) o un Reel percobaan ($25 USD) para ver cómo trabajamos, y después crecen a su página, tienda o paquete mensual.</p></details>
       </div>
     </div>
   </div>
@@ -1142,76 +1146,88 @@ header,.tabbar{background-color:#0b0b0d}
 
   /* ===== Catálogo ===== */
   var SERVICES = {
-    "diagnostico":    {name:"Diagnosis digital", price:499, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-57bf7b10-565b-425c-8e0e-d2f6ddfc0ca2"},
+    "diagnostico":    {name:"Diagnosis digital", price:25, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-57bf7b10-565b-425c-8e0e-d2f6ddfc0ca2"},
       desc:"Kami periksa kehadiran online Anda dan beri tahu apa yang menghambat Anda dan apa yang sebaiknya dilakukan pertama.",
       includes:["Tinjauan profil dan konten Anda","Apa yang menghambat penjualan Anda","Rekomendasi perbaikan yang konkret"]},
-    "reel-prueba":    {name:"Reel percobaan", price:499, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-2c987aa0-27e4-4770-8dea-34540d3109d3"},
+    "reel-prueba":    {name:"Reel percobaan", price:25, group:"fixed", pay:{amount:499, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-2c987aa0-27e4-4770-8dea-34540d3109d3"},
       desc:"Reel yang dibuat dari foto dan video Anda, siap terbit untuk melihat seperti apa merek Anda dalam video.",
       includes:["1 Reel dengan foto dan video Anda","Penyuntingan, musik, dan teks termasuk","Pengiriman dalam 48 h setelah pembayaran"]},
-    "reel-suelto":    {name:"Reel satuan", price:650, group:"fixed", pay:{amount:650, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-9ae9e917-9007-471f-835d-0aadda9164d1"}, qty:{label:"Berapa Reel?", unit:"Reel(es)", max:30},
+    "reel-suelto":    {name:"Reel satuan", price:33, group:"fixed", pay:{amount:650, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-9ae9e917-9007-471f-835d-0aadda9164d1"}, qty:{label:"Berapa Reel?", unit:"Reel(es)", max:30},
       desc:"Reel lengkap setiap kali Anda membutuhkannya, tanpa paket bulanan.",
       includes:["1 Reel untuk produk, layanan, atau promosi Anda","Penyuntingan, musik, dan teks termasuk"]},
-    "pagina-express": {name:"Halaman Express", price:2990, group:"fixed", pay:{amount:1495, anticipo:true, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003"},
-      desc:"Una página profesional con tus servicios, precios y botón directo a tu WhatsApp. Se paga 50% para empezar ($1,495) y 50% a la entrega.",
+    "pagina-express": {name:"Halaman Express", price:150, group:"fixed", pay:{amount:1495, anticipo:true, url:"https://www.mercadopago.com.mx/checkout/v1/redirect?pref_id=1163855608-4d36fec1-04f8-4d85-8719-07b949769003"},
+      desc:"Una página profesional con tus servicios, precios y botón directo a tu WhatsApp. Se paga 50% para empezar ($75 USD) y 50% a la entrega.",
       includes:["Halaman sederhana dengan layanan dan harga Anda","Tombol langsung ke WhatsApp Anda","Tautan media sosial dan peta Anda","50% di awal dan 50% saat penyerahan; halaman Anda diserahkan setelah pembayaran kedua"]},
-    "cotizar-nicho":  {name:"Halaman untuk bisnis saya", price:2990, group:"quote", desde:true,
+    "cotizar-nicho":  {name:"Halaman untuk bisnis saya", price:150, group:"quote", desde:true,
       desc:"", includes:[]},
-    "presencia":      {name:"Paket Kehadiran", price:2990, group:"monthly", monthly:true, pay:{amount:2990, url:"https://mpago.la/1rep26c"}, qty:{label:"Berapa bulan?", unit:"bulan", max:12},
+    "presencia":      {name:"Paket Kehadiran", price:150, group:"monthly", monthly:true, pay:{amount:2990, url:"https://mpago.la/1rep26c"}, qty:{label:"Berapa bulan?", unit:"bulan", max:12},
       desc:"Kehadiran Anda terurus bulan demi bulan agar Anda tidak pernah terlihat tidak aktif.",
       includes:["Pembuatan Reels dan unggahan secara berkala","Rencana konten untuk media sosial Anda"]},
-    "ventas":         {name:"Paket Penjualan", price:4990, group:"monthly", monthly:true, hot:true, pay:{amount:4990, url:"https://mpago.la/1kpACjS"}, qty:{label:"Berapa bulan?", unit:"bulan", max:12},
+    "ventas":         {name:"Paket Penjualan", price:250, group:"monthly", monthly:true, hot:true, pay:{amount:4990, url:"https://mpago.la/1kpACjS"}, qty:{label:"Berapa bulan?", unit:"bulan", max:12},
       desc:"Konten lebih banyak daripada paket Kehadiran, dengan fokus mengubah pengikut menjadi pelanggan.",
       includes:["Semua isi paket Kehadiran","Volume konten lebih besar","Fokus pada penjualan"]},
-    "total":          {name:"Paket Total", price:7990, group:"monthly", monthly:true, pay:{amount:7990, url:"https://mpago.la/2BBQvrT"}, qty:{label:"Berapa bulan?", unit:"bulan", max:12},
+    "total":          {name:"Paket Total", price:400, group:"monthly", monthly:true, pay:{amount:7990, url:"https://mpago.la/2BBQvrT"}, qty:{label:"Berapa bulan?", unit:"bulan", max:12},
       desc:"Kehadiran lengkap Anda online: konten, halaman, dan media sosial dalam satu paket.",
       includes:["Semua isi paket Penjualan","Pembuatan dan desain halaman","Strategi konten","Pengelolaan media sosial Anda secara berkala"]},
-    "simple":         {name:"Halaman Simple", price:20000, group:"custom", desde:true,
+    "simple":         {name:"Halaman Simple", price:1000, group:"custom", desde:true,
       desc:"Situs lengkap dengan beberapa bagian untuk menampilkan bisnis Anda di level profesional.",
       includes:["Beberapa bagian khusus untuk Anda","Layanan, portofolio, dan kontak","Anda muncul di Google di kota Anda"]},
-    "completa":       {name:"Halaman Lengkap", price:40000, group:"custom", desde:true,
+    "completa":       {name:"Halaman Lengkap", price:2000, group:"custom", desde:true,
       desc:"Katalog, reservasi online, dan formulir canggih untuk bisnis yang sudah berjualan.",
       includes:["Reservasi online dengan uang muka","Katalog layanan lengkap","Konfirmasi otomatis"]},
-    "plataforma":     {name:"Platform / Toko online", price:80000, group:"custom", desde:true,
+    "plataforma":     {name:"Platform / Toko online", price:4000, group:"custom", desde:true,
       desc:"Toko online dengan keranjang, integrasi semua cara pembayaran, dan panel administrasi.",
       includes:["Keranjang belanja lengkap","Kartu, Mercado Pago, transfer, dan OXXO","Panel produk dan pesanan"]},
-    "fanpage":        {name:"Fanpage Facebook / Instagram", price:2990, group:"custom",
+    "fanpage":        {name:"Fanpage Facebook / Instagram", price:150, group:"custom",
       desc:"Halaman bisnis Anda didesain profesional: sampul, deskripsi, dan tombol kontak agar pelanggan langsung menghubungi.",
       includes:["Sampul dan foto profil profesional","Deskripsi bisnis yang jelas","Tombol kontak dan WhatsApp"]},
-    "landing-entrega":{name:"Landing dengan pengiriman Uber/DiDi", price:4990, group:"custom",
+    "landing-entrega":{name:"Landing dengan pengiriman Uber/DiDi", price:250, group:"custom",
       desc:"Katalog dengan pesanan WhatsApp dan pengiriman ke rumah yang sudah diatur.",
       includes:["Katalog dengan harga dan pesanan WhatsApp","Pengiriman Uber atau DiDi diatur","Kami ajari memanggil kurir dengan satu tombol"]},
-    "tienda-premium": {name:"Toko premium Mercado Libre", price:8990, group:"custom",
+    "tienda-premium": {name:"Toko premium Mercado Libre", price:450, group:"custom",
       desc:"Etalase premium untuk penjual Mercado Libre: katalog, beli via Mercado Libre, pesanan khusus via WhatsApp.",
       includes:["Katalog premium dengan produk Anda","Tombol beli ke Mercado Libre","Pesanan khusus via WhatsApp"]},
-    "sincronizacion-ml":{name:"Sinkronisasi Mercado Libre", price:19990, group:"custom",
+    "sincronizacion-ml":{name:"Sinkronisasi Mercado Libre", price:1000, group:"custom",
       desc:"Toko Anda dan Mercado Libre tersinkron: harga, foto, dan stok terupdate otomatis.",
       includes:["Harga dan stok otomatis","Produk baru muncul sendiri","Panel pesanan tunggal"]},
-    "mantenimiento":  {name:"Pemeliharaan situs (bulanan)", price:499, group:"custom",
+    "mantenimiento":  {name:"Pemeliharaan situs (bulanan)", price:25, group:"custom",
       desc:"Situs Anda selalu online dan terawat: HTTPS, ubah harga dan foto, bantuan WhatsApp.",
       includes:["Situs online dengan HTTPS","Perubahan harga dan foto","Bantuan via WhatsApp"]},
-    "automatizacion-ia":{name:"Otomatisasi pesan dengan AI", price:4990, group:"custom", desde:true,
-      desc:"Asisten kecerdasan buatan di WhatsApp Anda sendiri: menjawab harga, katalog, dan jam buka sesuai aturan Anda, siang dan malam. Yang tidak ia ketahui, diteruskan ke Anda. Pemasangan mulai $4,990 MXN + layanan $999 MXN/bulan. Kami uji dulu dengan produk asli Anda sebelum pembayaran penuh.",
+    "automatizacion-ia":{name:"Otomatisasi pesan dengan AI", price:250, group:"custom", desde:true,
+      desc:"Asisten kecerdasan buatan di WhatsApp Anda sendiri: menjawab harga, katalog, dan jam buka sesuai aturan Anda, siang dan malam. Yang tidak ia ketahui, diteruskan ke Anda. Pemasangan mulai $250 USD + layanan $50 USD/bulan. Kami uji dulu dengan produk asli Anda sebelum pembayaran penuh.",
       includes:["Menjawab di nomor WhatsApp Anda, 24/7","Harga, katalog, dan pesanan sesuai aturan Anda","Pertanyaan rumit langsung ke Anda, tanpa mengarang"]},
-    "enterprise":     {name:"Enterprise khusus", price:1000000, group:"custom", desde:true,
+    "enterprise":     {name:"Enterprise khusus", price:50000, group:"custom", desde:true,
       desc:"Sistem khusus untuk perusahaan: operasi, pelanggan, dan penjualan dalam satu platform.",
       includes:["Platform yang dirancang untuk perusahaan Anda","Penjualan, pelanggan, dan operasi bersama","Pendampingan saat memulai"]}
   };
   var EXTRAS = {
-    "diagnostico": {name:"Diagnosis digital", price:499},
-    "reel-prueba": {name:"Reel percobaan", price:499},
-    "reel-suelto": {name:"Reel satuan tambahan", price:650}
+    "diagnostico": {name:"Diagnosis digital", price:25},
+    "reel-prueba": {name:"Reel percobaan", price:25},
+    "reel-suelto": {name:"Reel satuan tambahan", price:33}
   };
 
+  /* Stripe USD payment links: fill when created in Stripe (do not invent URLs).
+     Needed: diagnostico $25, reel-prueba $25, reel-suelto $33,
+     pagina-express uang muka $75, presencia $150/bulan, ventas $250/bulan, total $400/bulan. */
+  var STRIPE_LINKS = {};
+  function stripeUSD(s){ return s.pay && s.pay.anticipo ? Math.round(s.price/2) : s.price; }
+  function stripeBtnHTML(key,s){
+    if(!s.pay) return "";
+    var usd = stripeUSD(s);
+    var label = "Stripe · " + fmt(usd) + " USD" + (s.monthly ? "/bulan" : "") + (s.pay.anticipo ? " uang muka" : "");
+    var href = STRIPE_LINKS[key] || waLink("Hola, SOFIA STUDIO. Saya ingin membayar dengan Stripe dalam USD: " + s.name + " (" + fmt(usd) + " USD). Bisakah kirim tautan pembayarannya?");
+    return '<a class="btn btn-stripe" href="' + href + '" target="_blank" rel="noopener">' + label + '</a>';
+  }
   function cardHTML(key){
     var s = SERVICES[key];
-    var price = (s.desde ? "<small>mulai</small> " : "") + fmt(s.price) + " <small>MXN" + (s.monthly ? " / bulan" : "") + "</small>";
+    var price = (s.desde ? "<small>mulai</small> " : "") + fmt(s.price) + " <small>USD" + (s.monthly ? " / bulan" : "") + "</small>";
     var waText = s.group === "custom"
-      ? "Halo, SOFIA STUDIO. Saya ingin meminta penawaran: " + s.name + " (mulai " + fmt(s.price) + " MXN). Bisnis saya: "
-      : "Halo, SOFIA STUDIO. Saya ingin reservasi: " + s.name + " (" + fmt(s.price) + " MXN" + (s.monthly ? " / bulan" : "") + "). Mi negocio es: ";
-    var buyLabel = s.pay ? "Beli sekarang · " + fmt(s.pay.amount) + (s.monthly ? "/bulan" : "") + (s.pay.anticipo ? " uang muka" : "") : "";
+      ? "Halo, SOFIA STUDIO. Saya ingin meminta penawaran: " + s.name + " (mulai " + fmt(s.price) + " USD). Bisnis saya: "
+      : "Halo, SOFIA STUDIO. Saya ingin reservasi: " + s.name + " (" + fmt(s.price) + " USD" + (s.monthly ? " / bulan" : "") + "). Mi negocio es: ";
+    var buyLabel = s.pay ? "Beli sekarang · " + fmt(s.pay.amount) + " MXN" + (s.monthly ? "/bulan" : "") + (s.pay.anticipo ? " uang muka" : "") : "";
     var primary = s.group === "custom"
       ? '<button type="button" class="btn btn-dark" data-pick="' + key + '">Minta penawaran dengan formulir</button>'
-      : '<a class="btn btn-buy" href="' + s.pay.url + '" target="_blank" rel="noopener">' + buyLabel + '</a>' +
+      : '<a class="btn btn-buy" href="' + s.pay.url + '" target="_blank" rel="noopener">' + buyLabel + '</a>' + stripeBtnHTML(key,s) +
         '<button type="button" class="btn ' + (s.hot ? "btn-ghost" : "btn-outline") + '" data-pick="' + key + '">Pesan dengan formulir</button>';
     return '<article class="scard' + (s.hot ? " hot" : "") + '">' +
       (s.hot ? '<span class="badge">Paling dipilih</span>' : "") +
@@ -1249,9 +1265,9 @@ header,.tabbar{background-color:#0b0b0d}
   document.getElementById("nicheList").innerHTML = NICHES.map(function(n){
     return '<details class="niche"><summary>' + n.title + '</summary><div class="nbody"><p>' + n.text + "</p>" +
       '<div class="levels-mini">' +
-      "<div><span>Level 1 · Halaman sederhana dengan WhatsApp</span><b>$2,990 MXN</b></div>" +
-      "<div><span>Level 2 · Toko dengan katalog dan pesanan WhatsApp</span><b>mulai $8,990 MXN</b></div>" +
-      "<div><span>Level 3 · Toko dengan keranjang, pembayaran dan pengantaran</span><b>$11,990 MXN</b></div></div>" +
+      "<div><span>Level 1 · Halaman sederhana dengan WhatsApp</span><b>$150 USD</b></div>" +
+      "<div><span>Level 2 · Toko dengan katalog dan pesanan WhatsApp</span><b>mulai $450 USD</b></div>" +
+      "<div><span>Level 3 · Toko dengan keranjang, pembayaran dan pengantaran</span><b>$600 USD</b></div></div>" +
       '<div class="nact"><button type="button" class="btn btn-dark" data-pick="cotizar-nicho" data-business="' + n.business + '">Minta penawaran dengan formulir</button>' +
       '<a class="btn btn-wa" href="' + waLink("Halo, SOFIA STUDIO. Saya punya bisnis " + n.title.toLowerCase() + " dan saya ingin meminta penawaran untuk halaman saya.") + '" target="_blank" rel="noopener">' + WA_ICON + "WhatsApp</a>" +
       '<a class="btn btn-outline" href="' + n.demo + '" target="_blank" rel="noopener">Lihat contoh nyata</a></div>' +
@@ -1263,7 +1279,7 @@ header,.tabbar{background-color:#0b0b0d}
   Object.keys(SERVICES).forEach(function(k){
     var s = SERVICES[k], o = document.createElement("option");
     o.value = k;
-    o.textContent = s.name + " — " + (s.desde ? "mulai " : "") + fmt(s.price) + (s.monthly ? " / bulan" : "") + " MXN";
+    o.textContent = s.name + " — " + (s.desde ? "mulai " : "") + fmt(s.price) + (s.monthly ? " / bulan" : "") + " USD";
     sel.appendChild(o);
   });
   sel.value = "pagina-express";
@@ -1297,17 +1313,17 @@ header,.tabbar{background-color:#0b0b0d}
     document.getElementById("sumLines").innerHTML = r.lines.map(function(l){
       return "<div><span>" + l.label + "</span><b>" + fmt(l.amount) + "</b></div>";
     }).join("");
-    document.getElementById("sumTotal").textContent = (s.desde ? "mulai " : "") + fmt(r.total) + " MXN";
+    document.getElementById("sumTotal").textContent = (s.desde ? "mulai " : "") + fmt(r.total) + " USD";
     document.getElementById("sumNote").textContent =
-      "Harga dalam peso Meksiko (MXN)." +
+      "Harga dalam dolar AS (USD) (USD)." +
       (s.monthly ? " Paket bulanan: total menunjukkan bulan yang dipilih." : "") +
-      (sel.value === "pagina-express" ? " Halaman Express: Anda membayar $1,495 untuk memulai dan $1,495 saat penyerahan." : "") +
+      (sel.value === "pagina-express" ? " Halaman Express: Anda membayar $75 USD untuk memulai dan $75 USD saat penyerahan." : "") +
       " Ini estimasi: harga final dikonfirmasi via WhatsApp sesuai proyek Anda.";
     var extrasOn = document.querySelectorAll(".extra:checked").length;
-    var buyBtn = document.getElementById("buyNowBtn"), buyNote = document.getElementById("buyNowNote");
+    var buyBtn = document.getElementById("buyNowBtn"), buyNote = document.getElementById("buyNowNote"), stripeBtn = document.getElementById("stripeBtn");
     var waBtn = document.getElementById("waOrderBtn");
     waBtn.href = waLink("Halo, SOFIA STUDIO. Saya ingin " + (isQuote(s) ? "cotizar" : "reservar") + ": " + s.name +
-      " (" + (s.desde ? "mulai " : "") + fmt(r.total) + " MXN). Bisnis saya: ");
+      " (" + (s.desde ? "mulai " : "") + fmt(r.total) + " USD). Bisnis saya: ");
     var checkoutTitle = document.getElementById("checkoutTitle");
     var secureLine = document.getElementById("secureLine");
     if (s.pay && r.qty === 1 && extrasOn === 0){
@@ -1315,12 +1331,16 @@ header,.tabbar{background-color:#0b0b0d}
       secureLine.textContent = "Pekerjaan dimulai saat pembayaran Anda kami verifikasi.";
       buyBtn.hidden = false;
       buyBtn.href = s.pay.url;
-      buyBtn.textContent = "Beli sekarang · " + fmt(s.pay.amount) + (s.monthly ? "/bulan" : "") + (s.pay.anticipo ? " uang muka" : "");
+      stripeBtn.hidden = false;
+      stripeBtn.href = STRIPE_LINKS[sel.value] || waLink("Hola, SOFIA STUDIO. Saya ingin membayar dengan Stripe dalam USD: " + s.name + " (" + fmt(stripeUSD(s)) + " USD). Bisakah kirim tautan pembayarannya?");
+      stripeBtn.textContent = "Stripe · " + fmt(stripeUSD(s)) + " USD" + (s.monthly ? "/bulan" : "") + (s.pay.anticipo ? " uang muka" : "");
+      buyBtn.textContent = "Beli sekarang · " + fmt(s.pay.amount) + " MXN" + (s.monthly ? "/bulan" : "") + (s.pay.anticipo ? " uang muka" : "");
       buyNote.textContent = s.pay.anticipo
-        ? "Hari ini Anda hanya membayar uang muka 50% (" + fmt(s.pay.amount) + ") dengan Mercado Pago; sisanya, saat halaman Anda diserahkan."
-        : "Anda membayar " + fmt(s.pay.amount) + (s.monthly ? " per bulan" : "") + " online dengan Mercado Pago: kartu, transfer, atau OXXO.";
+        ? "Hari ini Anda hanya membayar uang muka 50% (" + fmt(s.pay.amount) + " MXN) dengan Mercado Pago; sisanya, saat halaman Anda diserahkan."
+        : "Anda membayar " + fmt(s.pay.amount) + " MXN" + (s.monthly ? " per bulan" : "") + " online dengan Mercado Pago: kartu, transfer, atau OXXO.";
     } else {
       buyBtn.hidden = true;
+      stripeBtn.hidden = true;
       checkoutTitle.textContent = isQuote(s) ? "Minta penawaran proyek ini" : "Pesan layanan ini";
       secureLine.textContent = isQuote(s)
         ? "Tanpa pembayaran di muka: kami konfirmasi dulu harga pastinya."
@@ -1355,7 +1375,7 @@ header,.tabbar{background-color:#0b0b0d}
       "Layanan: " + s.name + (s.qty ? " × " + r.qty + " " + s.qty.unit : "")
     ];
     r.lines.slice(1).forEach(function(l){ lines.push("Tambahan: " + l.label.replace("+ ","") + " (" + fmt(l.amount) + ")"); });
-    lines.push("Estimasi halaman: " + (s.desde ? "mulai " : "") + fmt(r.total) + " MXN");
+    lines.push("Estimasi halaman: " + (s.desde ? "mulai " : "") + fmt(r.total) + " USD");
     var msg = document.getElementById("mensaje").value.trim();
     if (msg) lines.push("", "Proyek saya: " + msg);
     window.open(waLink(lines.join("\n")), "_blank");
