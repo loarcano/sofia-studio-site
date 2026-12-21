@@ -30,6 +30,7 @@ const SERVICES = [
   { id:'fanpage', name:'Diseño de Fanpage Facebook/Instagram (50% anticipo)', total:2990, due:1495, payUrl:null },
   { id:'app-completa', name:'Aplicación completa para sitio existente ($15,000–$20,000 USD)', total:0, due:0, payUrl:null, quote:true },
   { id:'enterprise', name:'Enterprise / plataforma grande (desde $1,000,000)', total:1000000, due:500000, payUrl:null, quote:true },
+  { id:'automatizacion-ia', name:'Automatización de mensajes con IA en WhatsApp (instalación desde $4,990 + $999/mes)', total:4990, due:2495, payUrl:null, quote:true },
   { id:'otro', name:'Otro proyecto (precio a cotizar)', total:0, due:0, payUrl:null, quote:true },
 ];
 // What the client wants — agent marks every form that applies; studio prices the exact combination.
