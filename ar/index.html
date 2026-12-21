@@ -462,6 +462,32 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .hero-cta .btn,.home-cta .btn,.scard .actions .btn{border-radius:0}
 .burger{border-radius:0}
 @media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
+/* ===== Antislop plus: telefono vivo, demo gratis, hechos (Alex, 20 Dec 2026) ===== */
+.phone{position:relative}
+.phone .item{position:relative}
+.phone .phone-screen .item{padding-right:46px}
+.phone .item::after{content:"✓";position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(0);width:20px;height:20px;border-radius:50%;background:#1faa55;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:plusCheck 6s infinite}
+.phone .item:nth-child(2)::after{animation-delay:.6s}
+.phone .item:nth-child(3)::after{animation-delay:1.4s}
+.phone .item:nth-child(4)::after{animation-delay:2.2s}
+@keyframes plusCheck{0%,8%{transform:translateY(-50%) scale(0)}14%,78%{transform:translateY(-50%) scale(1)}88%,100%{transform:translateY(-50%) scale(0)}}
+.phone .order{animation:plusPulse 6s infinite}
+@keyframes plusPulse{0%,52%{transform:scale(1)}58%{transform:scale(1.05)}64%,100%{transform:scale(1)}}
+.plus-toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);background:#12351f;color:#d8ffe2;border:1px solid #1faa55;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;animation:plusToast 6s infinite;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@keyframes plusToast{0%,62%{opacity:0;transform:translate(-50%,16px)}70%,88%{opacity:1;transform:translate(-50%,0)}96%,100%{opacity:0;transform:translate(-50%,10px)}}
+.plus-total{display:flex;justify-content:space-between;padding:9px 14px;font-size:13px;color:#5b4a1e;border-top:1px dashed #d8c690}
+.plus-total b{color:#241a04}
+.plus-demo{margin-top:16px;border:1.5px solid #c9a24b;border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(201,162,75,.16),rgba(201,162,75,.04))}
+.plus-demo .tag2{display:inline-block;background:#c9a24b;color:#171204;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.plus-demo h3{margin:10px 0 6px;font-size:21px;line-height:1.2;color:#f5ecd7}
+.plus-demo p{margin:0 0 12px;color:#cfc4ae;font-size:14.5px;line-height:1.45}
+.plus-demo a{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 16px;font-size:15.5px}
+.plus-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,162,75,.35);border:1px solid rgba(201,162,75,.35);border-radius:16px;overflow:hidden;margin:22px 0 4px}
+.plus-facts div{background:#14110a;padding:16px 14px;text-align:center}
+.plus-facts b{display:block;font-size:27px;color:#e8c877;line-height:1}
+.plus-facts span{display:block;margin-top:6px;font-size:12.5px;color:#cfc4ae;line-height:1.35}
+@media(min-width:760px){.plus-facts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast{animation:none}.phone .item::after{transform:translateY(-50%) scale(1)}}
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -513,7 +539,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
         <div class="rule" aria-hidden="true"></div>
         <p class="eyebrow">عرض حقيقي · المسه بنفسك</p>
         <h1>المس وشاهد كيف سيبدو <em>موقعك</em></h1>
-        <p class="sub">هكذا يطلب عميلك: قائمة بالأسعار وسلة وطلب مباشر إلى واتساب. دون إعلانات مدفوعة. شاهد مثالًا حقيقيًا قبل دفع أي بيزو.</p>
+        <p class="sub">هكذا يطلب عميلك: قائمة بالأسعار وسلة وطلب مباشر إلى واتساب الخاص بك، دون دفع إعلان عن كل طلب. الصفحة وحدها لا تجلب العملاء: يأتون من Google وشبكاتك والتوصيات — ونحن نساعدك في ذلك. شاهد مثالًا حقيقيًا قبل أن تدفع بيزو واحدًا.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="/demos/taqueria/">افتح العرض الحقيقي</a>
           <a class="btn btn-wa" href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">اطلب موقعي عبر واتساب</a>
@@ -522,6 +548,12 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <span>Página <b>$2,990</b></span><span>متجر ابتداءً من <b>$8,990</b></span>
           <span>Reel تجريبي <b>$499</b></span><span>تطبيق Android ابتداءً من <b>$2,222 USD</b></span>
         </div>
+        <div class="plus-demo">
+          <span class="tag2">دون دفع أي شيء</span>
+          <h3>عرض مجاني لعملك</h3>
+          <p>أجهّز لك نموذجًا باسمك وأسعارك وواتساب الخاص بك — وأعرضه عليك قبل أن تدفع بيزو واحدًا. إذا لم يعجبك، لا تدفع.</p>
+          <a href="https://wa.me/527701050555?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20SOFIA%20STUDIO.%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D8%AC%D8%A7%D9%86%D9%8A%20%D9%84%D8%B9%D9%85%D9%84%D9%8A." target="_blank" rel="noopener">أريد العرض المجاني</a>
+        </div>
       </div>
       <div>
         <div class="phone"><div class="phone-screen">
@@ -529,19 +561,26 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
           <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
           <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-          <div class="order">اطلب عبر WhatsApp</div>
+          <div class="plus-total"><span>إجمالي الطلب</span><b>$205</b></div><div class="order">اطلب عبر WhatsApp</div><div class="plus-toast">✓ تم إرسال الطلب إلى واتساب الخاص بك</div>
         </div></div>
         <p class="demo-note">مثال متجر لمحل تاكو — افتح العرض الكامل وجرّبه كعميل.</p>
       </div>
     </div>
   </div>
 
+  <div class="wrap"><div class="plus-facts">
+    <div><b>10</b><span>لغات في الموقع، عميلك يقرأ بلغته</span></div>
+    <div><b>6</b><span>عروض حقيقية للمس، لا رسومات</span></div>
+    <div><b>2</b><span>من أعمالنا الخاصة تبيع اليوم على الإنترنت</span></div>
+    <div><b>WhatsApp</b><span>رد مباشر، دون نماذج لا تنتهي</span></div>
+  </div></div>
+
   <div class="wrap home-sec">
     <p class="eyebrow">دليل لا وعود</p>
     <h2>عملان لنا يبيعان بالفعل على الإنترنت. <em>عملك يمكن أن يكون الثالث.</em></h2>
     <p class="lead">لا نعرض رسومات: افتح هذه المواقع الحقيقية بالأسعار والدفع والطلبات العاملة اليوم.</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">مشروع حقيقي · ورشة في Iztapalapa</span><h3>FORJA BULAT</h3><p><span class="num">110 منتجات</span> من الحديد بالصور والأسعار، تُباع في كل المكسيك عبر Mercado Libre.</p><span class="go">افتح forjabulat.com ←</span></a>
+      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">مشروع حقيقي · شراء محمي في Mercado Libre</span><h3>FORJA BULAT</h3><p><span class="num">110 منتجات</span> منتجًا معدنيًا بالصورة والسعر. ورشة خاصة في Iztapalapa، شراء محمي في Mercado Libre، شحن إلى كل المكسيك.</p><span class="go">افتح forjabulat.com ←</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">مشروع حقيقي · مدرسة عبر الإنترنت</span><h3>اللغةs con Sofía</h3><p>دورات A1 للأطفال بـ <span class="num">6 لغات</span>، مع امتحانات وشهادات ودفع عبر الإنترنت.</p><span class="go">افتح idiomasconsofia.com ←</span></a>
     </div>
   </div>
@@ -552,8 +591,8 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div class="ladder">
       <div class="price"><h3>صفحة Express</h3><div class="amount">$2,990</div><p>Tu vitrina profesional en Google.</p><ul><li>الخدمات والأسعار</li><li>زر مباشر إلى WhatsApp الخاص بك</li><li>50٪ للبدء و50٪ عند التسليم</li></ul></div>
       <div class="price main"><h3>متجر إلكتروني</h3><div class="amount">$8,990–11,990</div><p>كتالوج وسلة ودفع عبر الإنترنت.</p><ul><li>الدفع عبر Mercado Pago</li><li>الطلبات إلى واتسابك</li><li>توصيل للمنزل حسب عملك</li></ul></div>
-      <div class="price"><h3>عناية شهرية</h3><div class="amount">$499/شهر</div><p>صفحتك حية دون أن تراقبها.</p><ul><li>الخادم والنطاق تحت العناية</li><li>تغييرات صغيرة مشمولة</li><li>دعم واتساب</li></ul></div>
-      <div class="price"><h3>App Android</h3><div class="amount">ابتداءً من $2,222 USD</div><p>عملك في هاتف عميلك.</p><ul><li>تطبيق بسيط للطلبات أو الكتالوج أو الحجوزات</li><li>النسخة الكاملة حسب الوظائف: $15,000–20,000 USD</li><li>الصيانة منفصلة</li></ul></div>
+      <div class="price"><h3>عناية شهرية</h3><div class="amount">$499/شهر</div><p>صفحتك حية دون أن تراقبها.</p><ul><li>استضافة على خادمنا مع HTTPS</li><li>تغييرات صغيرة في النص والصور والأسعار</li><li>دعم عبر واتساب ونسخ احتياطية</li><li>منفصل: النطاق أو الأقسام أو الوظائف الجديدة</li><li>إذا لم تدفع، نوقف مؤقتًا بعد تنبيهك؛ نسختك محفوظة</li></ul></div>
+      <div class="price"><h3>App Android</h3><div class="amount">ابتداءً من $2,222 USD</div><p>عملك في هاتف عميلك. Android فقط، دون وعود كاذبة.</p><ul><li>ابتداءً من $2,222 USD: تطبيق بسيط لعمل واحد — كتالوج أو طلبات أو حجوزات</li><li>الكامل $15,000–20,000 USD: حسابات العملاء والدفع عبر الإنترنت ولوحة تحكم وفروع أو أدوار متعددة</li><li>الصيانة منفصلة، حسب الوظائف</li></ul></div>
     </div>
     <p class="lead">تريد التجربة فقط؟ Reel تجريبي 499$ أو تشخيص 499$.</p>
   </div>
@@ -935,11 +974,11 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px">
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">تطبيق Android بسيط</h3>
-        <p style="color:#a49c8d;margin:0">ابتداءً من <b style="color:#f4efe6">$2,222 USD</b> · في المكسيك، والسعر حسب حساب مشروعك.</p>
+        <p style="color:#a49c8d;margin:0">ابتداءً من <b style="color:#f4efe6">$2,222 USD</b> · عمل واحد: كتالوج أو طلبات أو حجوزات، زر إلى واتساب الخاص بك. Android فقط.</p>
       </div>
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">تطبيق Android كامل</h3>
-        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> حسب الوظائف. تُسعَّر المرافقة والصيانة بشكل منفصل، شهريًا.</p>
+        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> حسب الوظائف: حسابات العملاء والدفع عبر الإنترنت ولوحة تحكم وفروع أو أدوار متعددة. الصيانة منفصلة، شهريًا.</p>
       </div>
     </div>
     <div class="row" style="margin-top:22px">
