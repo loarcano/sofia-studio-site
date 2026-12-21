@@ -152,3 +152,9 @@
 - New strings translated in all 9 dictionaries (46 strings), rebuilt 10 languages via i18n/build.py. Screenshot checks/antislop-live-390.png checked.
 - GitHub commits: index 31103c30bd01, en c15b28ecee79, ru fde353fab4a5, zh 19a12fbfa843, pt 8593ea77d2cf, fr da518fb58557, de 50ba778e041b, ar 0746ea9cb55d, id c2c5da411140, th 827a12195de3, source-es 39817056e599, dictionaries 75323a8c8a49..b1e1a2fddc4d. Railway deployment ed59411f-d1dd-4588-8f67-8bf807df6854 SUCCESS.
 - Live verified: home 200 96,022 bytes md5 identical to local, new hero + App chip present, $80,000 absent, 8 Comprar ahora; /en/ /ru/ 200; /demos/taqueria/ 200; /socios/ 200; /api/telnyx/count 200.
+
+## Hero phone mockup class collision fix — 20 Dec 2026 23:38 CST
+- Alex on real phone saw empty oval under 4 price chips: phone mockup inner div used class "screen", colliding with site screens rule .screen{display:none}; standalone sample had no such rule so local screenshot looked fine.
+- Renamed to .phone-screen in i18n/source-es.html, rebuilt all 10 languages via i18n/build.py. Screenshot checks/phonefix-390.png verified: phone with Taqueria menu visible.
+- GitHub commits: index 913cb874b7fb, en 22ce1c7a5b2d, ru a58302fc780c, zh fc6f6a52a29e, pt d7be28cbf00a, fr 48b2803fcf87, de c4fe4594776e, ar 7e3d28291634, id 2d1d7ff4f501, th bf390456b902, source-es 56221132edc3. Railway deployment 5c3c95f4-d9a9-46e0-a968-dfbee35403a1 SUCCESS.
+- Live verified: home/en/ru 200 with phone-screen marker, home md5 identical to local, old class absent, /socios/ 200.
