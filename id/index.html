@@ -462,6 +462,32 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .hero-cta .btn,.home-cta .btn,.scard .actions .btn{border-radius:0}
 .burger{border-radius:0}
 @media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
+/* ===== Antislop plus: telefono vivo, demo gratis, hechos (Alex, 20 Dec 2026) ===== */
+.phone{position:relative}
+.phone .item{position:relative}
+.phone .phone-screen .item{padding-right:46px}
+.phone .item::after{content:"✓";position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(0);width:20px;height:20px;border-radius:50%;background:#1faa55;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:plusCheck 6s infinite}
+.phone .item:nth-child(2)::after{animation-delay:.6s}
+.phone .item:nth-child(3)::after{animation-delay:1.4s}
+.phone .item:nth-child(4)::after{animation-delay:2.2s}
+@keyframes plusCheck{0%,8%{transform:translateY(-50%) scale(0)}14%,78%{transform:translateY(-50%) scale(1)}88%,100%{transform:translateY(-50%) scale(0)}}
+.phone .order{animation:plusPulse 6s infinite}
+@keyframes plusPulse{0%,52%{transform:scale(1)}58%{transform:scale(1.05)}64%,100%{transform:scale(1)}}
+.plus-toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);background:#12351f;color:#d8ffe2;border:1px solid #1faa55;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;animation:plusToast 6s infinite;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@keyframes plusToast{0%,62%{opacity:0;transform:translate(-50%,16px)}70%,88%{opacity:1;transform:translate(-50%,0)}96%,100%{opacity:0;transform:translate(-50%,10px)}}
+.plus-total{display:flex;justify-content:space-between;padding:9px 14px;font-size:13px;color:#5b4a1e;border-top:1px dashed #d8c690}
+.plus-total b{color:#241a04}
+.plus-demo{margin-top:16px;border:1.5px solid #c9a24b;border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(201,162,75,.16),rgba(201,162,75,.04))}
+.plus-demo .tag2{display:inline-block;background:#c9a24b;color:#171204;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.plus-demo h3{margin:10px 0 6px;font-size:21px;line-height:1.2;color:#f5ecd7}
+.plus-demo p{margin:0 0 12px;color:#cfc4ae;font-size:14.5px;line-height:1.45}
+.plus-demo a{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 16px;font-size:15.5px}
+.plus-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,162,75,.35);border:1px solid rgba(201,162,75,.35);border-radius:16px;overflow:hidden;margin:22px 0 4px}
+.plus-facts div{background:#14110a;padding:16px 14px;text-align:center}
+.plus-facts b{display:block;font-size:27px;color:#e8c877;line-height:1}
+.plus-facts span{display:block;margin-top:6px;font-size:12.5px;color:#cfc4ae;line-height:1.35}
+@media(min-width:760px){.plus-facts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast{animation:none}.phone .item::after{transform:translateY(-50%) scale(1)}}
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -513,7 +539,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
         <div class="rule" aria-hidden="true"></div>
         <p class="eyebrow">Demo nyata · sentuh sendiri</p>
         <h1>Sentuh dan lihat bagaimana <em>milikmu</em> terlihat</h1>
-        <p class="sub">Begini pelangganmu memesan: menu dengan harga, keranjang dan pesanan langsung ke WhatsApp kamu. Tanpa iklan berbayar. Lihat contoh nyata sebelum membayar sepeso pun.</p>
+        <p class="sub">Begini pelanggan Anda memesan: menu dengan harga, keranjang dan pesanan langsung ke WhatsApp Anda, tanpa membayar iklan untuk setiap pesanan. Halaman saja tidak membawa pelanggan: mereka datang dari Google, jaringan Anda dan rekomendasi — dan kami membantu itu. Lihat contoh nyata sebelum membayar sepeso pun.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="/demos/taqueria/">Buka demo nyata</a>
           <a class="btn btn-wa" href="https://wa.me/527701050555?text=Halo%2C%20SOFIA%20STUDIO.%20Saya%20ingin%20informasi%20untuk%20bisnis%20saya." target="_blank" rel="noopener">Pesan milikku via WhatsApp</a>
@@ -522,6 +548,12 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <span>Página <b>$2,990</b></span><span>Toko mulai <b>$8,990</b></span>
           <span>Reel percobaan <b>$499</b></span><span>Aplikasi Android mulai <b>$2,222 USD</b></span>
         </div>
+        <div class="plus-demo">
+          <span class="tag2">Tanpa membayar apa pun</span>
+          <h3>Demo gratis bisnis Anda</h3>
+          <p>Saya buat contoh dengan nama Anda, harga Anda dan WhatsApp Anda — dan saya tunjukkan sebelum Anda membayar sepeso pun. Jika tidak suka, Anda tidak membayar.</p>
+          <a href="https://wa.me/527701050555?text=Halo%2C%20SOFIA%20STUDIO.%20Saya%20mau%20demo%20gratis%20untuk%20bisnis%20saya." target="_blank" rel="noopener">Saya mau demo gratis saya</a>
+        </div>
       </div>
       <div>
         <div class="phone"><div class="phone-screen">
@@ -529,19 +561,26 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
           <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
           <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-          <div class="order">Pesan via WhatsApp</div>
+          <div class="plus-total"><span>Total pesanan</span><b>$205</b></div><div class="order">Pesan via WhatsApp</div><div class="plus-toast">✓ Pesanan terkirim ke WhatsApp Anda</div>
         </div></div>
         <p class="demo-note">Contoh toko untuk taqueria — buka demo lengkap dan coba sebagai pelanggan.</p>
       </div>
     </div>
   </div>
 
+  <div class="wrap"><div class="plus-facts">
+    <div><b>10</b><span>bahasa di situs, pelanggan Anda membaca dalam bahasanya</span></div>
+    <div><b>6</b><span>demo nyata untuk disentuh, bukan gambar</span></div>
+    <div><b>2</b><span>bisnis kami sendiri menjual hari ini di internet</span></div>
+    <div><b>WhatsApp</b><span>balasan langsung, tanpa formulir tanpa akhir</span></div>
+  </div></div>
+
   <div class="wrap home-sec">
     <p class="eyebrow">Bukti, bukan janji</p>
     <h2>Dua bisnis kami sudah berjualan online. <em>Milikmu bisa jadi yang ketiga.</em></h2>
     <p class="lead">Kami tidak menunjukkan gambar: buka situs nyata ini, harga, pembayaran dan pesanan berjalan hari ini.</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">Proyek nyata · bengkel di Iztapalapa</span><h3>FORJA BULAT</h3><p><span class="num">110 produk</span> besi dengan foto dan harga, dijual ke seluruh Meksiko lewat Mercado Libre.</p><span class="go">Buka forjabulat.com →</span></a>
+      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">Proyek nyata · pembelian terlindungi di Mercado Libre</span><h3>FORJA BULAT</h3><p><span class="num">110 produk</span> produk besi dengan foto dan harga. Bengkel sendiri di Iztapalapa, pembelian terlindungi di Mercado Libre, pengiriman ke seluruh Meksiko.</p><span class="go">Buka forjabulat.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">Proyek nyata · sekolah online</span><h3>Bahasas con Sofía</h3><p>Kursus A1 untuk anak dalam <span class="num">6 bahasa</span>, dengan ujian, sertifikat dan pembayaran online.</p><span class="go">Buka idiomasconsofia.com →</span></a>
     </div>
   </div>
@@ -552,8 +591,8 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div class="ladder">
       <div class="price"><h3>Halaman Express</h3><div class="amount">$2,990</div><p>Tu vitrina profesional en Google.</p><ul><li>Layanan dan harga</li><li>Tombol langsung ke WhatsApp Anda</li><li>50% untuk mulai, 50% saat serah terima</li></ul></div>
       <div class="price main"><h3>Toko online</h3><div class="amount">$8,990–11,990</div><p>Katalog, keranjang dan pembayaran online.</p><ul><li>Pembayaran dengan Mercado Pago</li><li>Pesanan ke WhatsApp kamu</li><li>Pengantaran ke rumah sesuai bisnismu</li></ul></div>
-      <div class="price"><h3>Perawatan bulanan</h3><div class="amount">$499/bulan</div><p>Halamanmu hidup tanpa kamu awasi.</p><ul><li>Server dan domain terawat</li><li>Perubahan kecil termasuk</li><li>Dukungan WhatsApp</li></ul></div>
-      <div class="price"><h3>App Android</h3><div class="amount">mulai $2,222 USD</div><p>Bisnismu di ponsel pelanggan.</p><ul><li>Aplikasi sederhana untuk pesanan, katalog atau reservasi</li><li>Versi lengkap sesuai fitur: $15,000–20,000 USD</li><li>Pemeliharaan terpisah</li></ul></div>
+      <div class="price"><h3>Perawatan bulanan</h3><div class="amount">$499/bulan</div><p>Halamanmu hidup tanpa kamu awasi.</p><ul><li>Hosting di server kami dengan HTTPS</li><li>Perubahan kecil teks, foto dan harga</li><li>Dukungan WhatsApp dan cadangan</li><li>Terpisah: domain, bagian atau fungsi baru</li><li>Jika Anda tidak membayar, kami jeda setelah memberi tahu; salinan Anda disimpan</li></ul></div>
+      <div class="price"><h3>App Android</h3><div class="amount">mulai $2,222 USD</div><p>Bisnis Anda di telepon pelanggan Anda. Hanya Android, tanpa janji palsu.</p><ul><li>Mulai $2,222 USD: aplikasi sederhana satu bisnis — katalog, pesanan atau reservasi</li><li>Lengkap $15,000–20,000 USD: akun pelanggan, pembayaran online, panel dan beberapa cabang atau peran</li><li>Pemeliharaan terpisah, tergantung fungsi</li></ul></div>
     </div>
     <p class="lead">Hanya ingin mencoba? Reel uji $499 atau diagnosis $499.</p>
   </div>
@@ -935,11 +974,11 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px">
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">Aplikasi Android sederhana</h3>
-        <p style="color:#a49c8d;margin:0">Mulai <b style="color:#f4efe6">$2,222 USD</b> · di Meksiko, harga sesuai perhitungan proyek Anda.</p>
+        <p style="color:#a49c8d;margin:0">Mulai <b style="color:#f4efe6">$2,222 USD</b> · satu bisnis: katalog, pesanan atau reservasi, tombol ke WhatsApp Anda. Hanya Android.</p>
       </div>
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">Aplikasi Android lengkap</h3>
-        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> tergantung fitur. Pendampingan dan pemeliharaan dihitung terpisah, per bulan.</p>
+        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> tergantung fungsi: akun pelanggan, pembayaran online, panel, beberapa cabang atau peran. Pemeliharaan terpisah, bulanan.</p>
       </div>
     </div>
     <div class="row" style="margin-top:22px">
