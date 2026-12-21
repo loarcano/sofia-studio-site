@@ -177,3 +177,8 @@
 - 3 new strings translated all 9 dictionaries, rebuilt 10 languages.
 - GitHub commits: index 9e6048d2115b, en e5e22ca24cbb, ru f041f6b69b27, zh 655dd951bb83, pt 2e473257ebcd, fr 919faeb33b7d, de 2266d5246f65, ar c0d735276169, id a8843e928f1a, th 0f46ccb7dfe2, source-es 225135e41337, dictionaries b013bf2b6e7a..66708ed5ec87, sofia-hero-hq.jpg 573f80fc24f1. Railway deployment f2500c99-1591-43b1-a5fd-d90d7a0b6546 SUCCESS.
 - Live verified as stranger: / 200 109,608 bytes md5 identical to local index.html, variant A markers, 8 Comprar ahora; /en/ /ru/ 200 with translated headline; /demos/taqueria/ 200; /socios/ 200; /api/telnyx/count 200; /sofia-hero-hq.jpg 200 491,176 bytes md5 identical, 2048x1152.
+
+## Hero kicker removed — 21 Dec 2026 00:34 CST
+- Alex: remove first line "HOLA, SOY SOFÍA · TODO MÉXICO, EN LÍNEA" above variant-A headline (the "Hola, soy Sofía" section below remains). Removed .va-kicker element + CSS from i18n/source-es.html, rebuilt all 10 languages.
+- GitHub commits: source-es 30abff69c991, index 8802bd0e5ba9, en c85ebf1a3c13, ru e1579b11ccf9, zh 3504dd59b255, pt 88239a41165d, fr b09949005c23, de 025b6bfc0a7a, ar b8ceebe013eb, id f6261d616189, th b8e0b96d196c. Railway deployment 39e2c188-d67c-4c50-bc67-894788817d27 SUCCESS.
+- Live verified: / 200 109,390 bytes md5 identical to local, /en/ 200 108,790 md5 identical, kicker absent in both, headline + $2,990 + $2,222 USD present, /socios/ 200. Screenshot checks/no-kicker-390.png checked by eye.
