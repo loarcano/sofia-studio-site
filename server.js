@@ -121,6 +121,20 @@ async function telnyxApi(req,res,url){
     catch(e){ console.error('telnyx webhook store failed:',e.message); }
     return json(res,200,{ok:true});
   }
+  if(p==='/api/telnyx/count' && req.method==='GET'){
+    // Public lightweight counter for cheap polling: counts only, never
+    // message contents, phone numbers or any other event data.
+    let total=0, incoming=0, lastIncomingAt=null;
+    try{ for(const line of fs.readFileSync(TELNYX_EVENTS_FILE,'utf8').split('\n')){
+      if(!line.trim()) continue;
+      total++;
+      try{ const e=JSON.parse(line);
+        const msgs=e&&e.body&&e.body.data&&e.body.data.payload&&e.body.data.payload.messages;
+        if(Array.isArray(msgs)&&msgs.length){ incoming++; lastIncomingAt=e.receivedAt||null; }
+      }catch{}
+    } }catch{}
+    return json(res,200,{ok:true,total,incoming,lastIncomingAt});
+  }
   if(p==='/api/telnyx/events' && req.method==='GET'){
     const me=readSession(req);
     if(!me) return json(res,401,{error:'Sesión no iniciada'});
