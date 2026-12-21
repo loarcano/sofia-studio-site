@@ -462,6 +462,32 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .hero-cta .btn,.home-cta .btn,.scard .actions .btn{border-radius:0}
 .burger{border-radius:0}
 @media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
+/* ===== Antislop plus: telefono vivo, demo gratis, hechos (Alex, 20 Dec 2026) ===== */
+.phone{position:relative}
+.phone .item{position:relative}
+.phone .phone-screen .item{padding-right:46px}
+.phone .item::after{content:"✓";position:absolute;right:8px;top:50%;transform:translateY(-50%) scale(0);width:20px;height:20px;border-radius:50%;background:#1faa55;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:plusCheck 6s infinite}
+.phone .item:nth-child(2)::after{animation-delay:.6s}
+.phone .item:nth-child(3)::after{animation-delay:1.4s}
+.phone .item:nth-child(4)::after{animation-delay:2.2s}
+@keyframes plusCheck{0%,8%{transform:translateY(-50%) scale(0)}14%,78%{transform:translateY(-50%) scale(1)}88%,100%{transform:translateY(-50%) scale(0)}}
+.phone .order{animation:plusPulse 6s infinite}
+@keyframes plusPulse{0%,52%{transform:scale(1)}58%{transform:scale(1.05)}64%,100%{transform:scale(1)}}
+.plus-toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,16px);background:#12351f;color:#d8ffe2;border:1px solid #1faa55;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;white-space:nowrap;opacity:0;animation:plusToast 6s infinite;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+@keyframes plusToast{0%,62%{opacity:0;transform:translate(-50%,16px)}70%,88%{opacity:1;transform:translate(-50%,0)}96%,100%{opacity:0;transform:translate(-50%,10px)}}
+.plus-total{display:flex;justify-content:space-between;padding:9px 14px;font-size:13px;color:#5b4a1e;border-top:1px dashed #d8c690}
+.plus-total b{color:#241a04}
+.plus-demo{margin-top:16px;border:1.5px solid #c9a24b;border-radius:16px;padding:16px;background:linear-gradient(160deg,rgba(201,162,75,.16),rgba(201,162,75,.04))}
+.plus-demo .tag2{display:inline-block;background:#c9a24b;color:#171204;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 10px}
+.plus-demo h3{margin:10px 0 6px;font-size:21px;line-height:1.2;color:#f5ecd7}
+.plus-demo p{margin:0 0 12px;color:#cfc4ae;font-size:14.5px;line-height:1.45}
+.plus-demo a{display:block;text-align:center;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;border-radius:12px;padding:13px 16px;font-size:15.5px}
+.plus-facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,162,75,.35);border:1px solid rgba(201,162,75,.35);border-radius:16px;overflow:hidden;margin:22px 0 4px}
+.plus-facts div{background:#14110a;padding:16px 14px;text-align:center}
+.plus-facts b{display:block;font-size:27px;color:#e8c877;line-height:1}
+.plus-facts span{display:block;margin-top:6px;font-size:12.5px;color:#cfc4ae;line-height:1.35}
+@media(min-width:760px){.plus-facts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast{animation:none}.phone .item::after{transform:translateY(-50%) scale(1)}}
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -513,7 +539,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
         <div class="rule" aria-hidden="true"></div>
         <p class="eyebrow">Demo real · toque você mesmo</p>
         <h1>Toque e veja como <em>o seu</em> ficaria</h1>
-        <p class="sub">É assim que seu cliente pede: cardápio com preços, carrinho e pedido direto no seu WhatsApp. Sem publicidade paga. Veja um exemplo real antes de pagar um peso.</p>
+        <p class="sub">É assim que o seu cliente pede: cardápio com preços, carrinho e pedido direto no seu WhatsApp, sem pagar um anúncio por cada pedido. A página sozinha não traz clientes: eles vêm do Google, das suas redes e de recomendações — e nós ajudamos nisso. Veja um exemplo real antes de pagar um peso.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="/demos/taqueria/">Abrir a demo real</a>
           <a class="btn btn-wa" href="https://wa.me/527701050555?text=Ol%C3%A1%2C%20SOFIA%20STUDIO.%20Quero%20informa%C3%A7%C3%B5es%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Pedir a minha no WhatsApp</a>
@@ -522,6 +548,12 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <span>Página <b>$2,990</b></span><span>Loja a partir de <b>$8,990</b></span>
           <span>Reel de teste <b>$499</b></span><span>App Android a partir de <b>$2,222 USD</b></span>
         </div>
+        <div class="plus-demo">
+          <span class="tag2">Sem pagar nada</span>
+          <h3>Demo grátis do seu negócio</h3>
+          <p>Monto uma amostra com o seu nome, os seus preços e o seu WhatsApp — e mostro antes de você pagar um peso. Se não gostar, não paga.</p>
+          <a href="https://wa.me/527701050555?text=Ol%C3%A1%2C%20SOFIA%20STUDIO.%20Quero%20minha%20demo%20gr%C3%A1tis%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero minha demo grátis</a>
+        </div>
       </div>
       <div>
         <div class="phone"><div class="phone-screen">
@@ -529,19 +561,26 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
           <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
           <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
           <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-          <div class="order">Pedir pelo WhatsApp</div>
+          <div class="plus-total"><span>Total do pedido</span><b>$205</b></div><div class="order">Pedir pelo WhatsApp</div><div class="plus-toast">✓ Pedido enviado ao seu WhatsApp</div>
         </div></div>
         <p class="demo-note">Exemplo de loja para taqueria — abra a demo completa e teste como cliente.</p>
       </div>
     </div>
   </div>
 
+  <div class="wrap"><div class="plus-facts">
+    <div><b>10</b><span>idiomas no site, o seu cliente lê no dele</span></div>
+    <div><b>6</b><span>demos reais para tocar, não desenhos</span></div>
+    <div><b>2</b><span>negócios próprios vendendo hoje na internet</span></div>
+    <div><b>WhatsApp</b><span>resposta direta, sem formulários eternos</span></div>
+  </div></div>
+
   <div class="wrap home-sec">
     <p class="eyebrow">Prova, não promessas</p>
     <h2>Dois negócios nossos já vendem na internet. <em>O seu pode ser o terceiro.</em></h2>
     <p class="lead">Não mostramos desenhos: abra estes sites reais, com preços, pagamentos e pedidos funcionando hoje.</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">Projeto real · oficina em Iztapalapa</span><h3>FORJA BULAT</h3><p><span class="num">110 produtos</span> de serralheria com foto e preço, vendendo em todo o México pelo Mercado Libre.</p><span class="go">Abrir forjabulat.com →</span></a>
+      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">Projeto real · compra protegida no Mercado Libre</span><h3>FORJA BULAT</h3><p><span class="num">110 produtos</span> produtos de serralheria com foto e preço. Oficina própria em Iztapalapa, compra protegida no Mercado Libre, envio para todo o México.</p><span class="go">Abrir forjabulat.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">Projeto real · escola online</span><h3>Idiomas con Sofía</h3><p>Cursos A1 para crianças em <span class="num">6 idiomas</span>, com exames, certificados e pagamentos online.</p><span class="go">Abrir idiomasconsofia.com →</span></a>
     </div>
   </div>
@@ -552,8 +591,8 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div class="ladder">
       <div class="price"><h3>Página Express</h3><div class="amount">$2,990</div><p>Tu vitrina profesional en Google.</p><ul><li>Serviços e preços</li><li>Botão direto para o seu WhatsApp</li><li>50% para começar, 50% na entrega</li></ul></div>
       <div class="price main"><h3>Loja on-line</h3><div class="amount">$8,990–11,990</div><p>Catálogo, carrinho e pagamento online.</p><ul><li>Pagamento com Mercado Pago</li><li>Pedidos no seu WhatsApp</li><li>Entrega em domicílio conforme seu negócio</li></ul></div>
-      <div class="price"><h3>Cuidado mensal</h3><div class="amount">$499/mês</div><p>Sua página viva sem você ficar de olho.</p><ul><li>Servidor e domínio cuidados</li><li>Pequenas alterações incluídas</li><li>Suporte no WhatsApp</li></ul></div>
-      <div class="price"><h3>App Android</h3><div class="amount">a partir de $2,222 USD</div><p>Seu negócio no telefone do cliente.</p><ul><li>App simples para pedidos, catálogo ou reservas</li><li>Versão completa conforme funções: $15,000–20,000 USD</li><li>Manutenção à parte</li></ul></div>
+      <div class="price"><h3>Cuidado mensal</h3><div class="amount">$499/mês</div><p>Sua página viva sem você ficar de olho.</p><ul><li>Hospedagem no nosso servidor com HTTPS</li><li>Pequenas mudanças de texto, fotos e preços</li><li>Suporte por WhatsApp e cópias de segurança</li><li>À parte: domínio, novas seções ou funções</li><li>Se não pagar, pausamos após avisar; a sua cópia fica guardada</li></ul></div>
+      <div class="price"><h3>App Android</h3><div class="amount">a partir de $2,222 USD</div><p>O seu negócio no telefone do seu cliente. Só Android, sem promessas falsas.</p><ul><li>A partir de $2,222 USD: app simples de um negócio — catálogo, pedidos ou reservas</li><li>Completa $15,000–20,000 USD: contas de clientes, pagamentos online, painel e várias filiais ou papéis</li><li>Manutenção à parte, segundo as funções</li></ul></div>
     </div>
     <p class="lead">Só quer testar? Reel de teste $499 ou diagnóstico $499.</p>
   </div>
@@ -935,11 +974,11 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px">
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">App Android simples</h3>
-        <p style="color:#a49c8d;margin:0">A partir de <b style="color:#f4efe6">$2,222 USD</b> · no México, preço conforme o cálculo do seu projeto.</p>
+        <p style="color:#a49c8d;margin:0">A partir de <b style="color:#f4efe6">$2,222 USD</b> · um negócio: catálogo, pedidos ou reservas, botão para o seu WhatsApp. Só Android.</p>
       </div>
       <div style="background:#101013;border:1px solid #26241f;border-radius:0;padding:22px">
         <h3 style="color:#c6a15b;margin:0 0 8px">App Android completo</h3>
-        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> conforme as funções. O acompanhamento e a manutenção são orçados à parte, mensalmente.</p>
+        <p style="color:#a49c8d;margin:0"><b style="color:#f4efe6">$15,000–20,000 USD</b> segundo as funções: contas de clientes, pagamentos online, painel, várias filiais ou papéis. Manutenção à parte, mensal.</p>
       </div>
     </div>
     <div class="row" style="margin-top:22px">
