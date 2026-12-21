@@ -95,7 +95,6 @@
  "Pago seguro con Mercado Pago.": "ชำระเงินอย่างปลอดภัยผ่าน Mercado Pago",
  "El trabajo empieza cuando verificamos tu pago.": "งานจะเริ่มเมื่อเราตรวจสอบการชำระเงินของคุณแล้ว",
  "Cómo se paga:": "วิธีชำระเงิน:",
- "directo aquí con el botón «Comprar ahora» de Mercado Pago, o te enviamos el enlace por WhatsApp si prefieres pedir primero. El trabajo empieza cuando verificamos tu pago. La": "ชำระได้ทันทีที่นี่ด้วยปุ่ม «ซื้อตอนนี้» ของ Mercado Pago หรือเราส่งลิงก์ให้ทาง WhatsApp หากคุณอยากสั่งก่อน งานจะเริ่มเมื่อเราตรวจสอบการชำระเงินของคุณแล้ว ส่วน",
  "Página Express": "หน้าเว็บ Express",
  "Mira cómo se vería el tuyo": "ดูว่าของคุณจะออกมาเป็นอย่างไร",
  "Toca cualquier ejemplo y explóralo como lo haría tu cliente: servicios, precios, reservas, carrito y pagos. Se abre en una pestaña nueva.": "แตะตัวอย่างใดก็ได้แล้วสำรวจเหมือนที่คุณลูกค้าของคุณจะทำ: บริการ ราคา การจอง ตะกร้าสินค้า และการชำระเงิน จะเปิดในแท็บใหม่",
@@ -416,7 +415,6 @@
  "Nivel 2 · Tienda con catálogo y pedidos por WhatsApp": "ระดับ 2 · ร้านพร้อมแค็ตตาล็อกและสั่งทาง WhatsApp",
  "Nivel 3 · Tienda con carrito, pagos y entrega": "ระดับ 3 · ร้านพร้อมตะกร้า ชำระเงิน และจัดส่ง",
  "Si necesitas tienda con carrito y pagos, es la Tienda en línea ($8,990–11,990). En el diagnóstico te decimos cuál te conviene.": "ถ้าต้องการร้านพร้อมตะกร้าและชำระเงิน คือร้านออนไลน์ ($8,990–11,990) ในการวินิจฉัยเราจะบอกว่าแบบไหนเหมาะ",
- "Así pide tu cliente: menú con precios, carrito y pedido directo a tu WhatsApp, sin pagar un anuncio por cada pedido. La página sola no trae clientes: llegan de Google, tus redes y recomendaciones — y te ayudamos con eso. Mira un ejemplo real antes de pagar un peso.": "ลูกค้าของคุณสั่งแบบนี้: เมนูพร้อมราคา ตะกร้า และคำสั่งซื้อตรงไปยัง WhatsApp ของคุณ โดยไม่ต้องจ่ายค่าโฆษณาทุกคำสั่งซื้อ หน้าเว็บอย่างเดียวไม่ได้นำลูกค้ามา: ลูกค้ามาจาก Google โซเชียลของคุณ และคำแนะนำ — และเราช่วยเรื่องนั้น ดูตัวอย่างจริงก่อนจ่ายแม้แต่เปโซเดียว",
  "Sin pagar nada": "ไม่ต้องจ่ายอะไรเลย",
  "Demo gratis de tu negocio": "เดโมฟรีของธุรกิจของคุณ",
  "Te armo una muestra con tu nombre, tus precios y tu WhatsApp — y te la muestro antes de que pagues un peso. Si no te gusta, no pagas.": "ฉันทำตัวอย่างด้วยชื่อของคุณ ราคาของคุณ และ WhatsApp ของคุณ — และแสดงให้ดูก่อนที่คุณจะจ่ายแม้แต่เปโซเดียว ถ้าไม่ชอบ คุณไม่ต้องจ่าย",
@@ -464,5 +462,8 @@
  "Ejemplo de fotógrafo — abre la demo completa y aparta tu fecha.": "ตัวอย่างช่างภาพ — เปิดเดโมเต็มและจองวันของคุณ",
  "Hola, soy Sofía · todo México, en línea": "สวัสดีค่ะ ดิฉันชื่อ Sofía · ทั่วเม็กซิโก ออนไลน์",
  "Página o tienda con carrito y pagos, lista para vender por WhatsApp. Sin vueltas y con precio claro desde el inicio.": "หน้าเว็บหรือร้านค้าพร้อมตะกร้าและการชำระเงิน พร้อมขายผ่าน WhatsApp ไม่ซับซ้อน และราคาชัดเจนตั้งแต่เริ่ม",
- "Cuidado mensual $499/mes · Mira un ejemplo real antes de pagar": "ดูแลรายเดือน $499/เดือน · ดูตัวอย่างจริงก่อนจ่าย"
+ "Cuidado mensual $499/mes · Mira un ejemplo real antes de pagar": "ดูแลรายเดือน $499/เดือน · ดูตัวอย่างจริงก่อนจ่าย",
+ "Así pide tu cliente: menú con precios, carrito y pedido directo a tu WhatsApp, sin pagar un anuncio por cada pedido. La página sola no trae clientes: llegan de Google, tus redes y recomendaciones — y te ayudamos con eso.": "ลูกค้าของคุณสั่งแบบนี้: เมนูพร้อมราคา ตะกร้า และคำสั่งซื้อตรงไปยัง WhatsApp ของคุณ โดยไม่ต้องจ่ายค่าโฆษณาทุกคำสั่งซื้อ หน้าเว็บอย่างเดียวไม่ได้นำลูกค้ามา: ลูกค้ามาจาก Google โซเชียลของคุณ และคำแนะนำ — และเราช่วยเรื่องนั้น",
+ "directo aquí con el botón «Comprar ahora» de Mercado Pago, o te enviamos el enlace por WhatsApp si prefieres pedir primero. La": "ชำระได้ทันทีที่นี่ด้วยปุ่ม «ซื้อตอนนี้» ของ Mercado Pago หรือเราส่งลิงก์ให้ทาง WhatsApp หากคุณอยากสั่งก่อน ส่วน",
+ "entrega del Reel de prueba tras el pago": "ส่งมอบ Reel ทดลองหลังชำระเงิน"
 }
