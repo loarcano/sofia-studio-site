@@ -1209,7 +1209,15 @@ header,.tabbar{background-color:#0b0b0d}
   /* Stripe USD payment links: fill when created in Stripe (do not invent URLs).
      Needed: diagnostico $25, reel-prueba $25, reel-suelto $33,
      pagina-express دفعة مقدمة $75, presencia $150/شهر, ventas $250/شهر, total $400/شهر. */
-  var STRIPE_LINKS = {};
+  var STRIPE_LINKS = {
+    "diagnostico": "https://buy.stripe.com/00wfZi9Gs5fF8iXaYK7Zu00",
+    "reel-prueba": "https://buy.stripe.com/7sY5kE05S23tdDh5Eq7Zu01",
+    "reel-suelto": "https://buy.stripe.com/28EcN6cSEgYn7eTgj47Zu02",
+    "pagina-express": "https://buy.stripe.com/28E14o4m8dMb1Uz6Iu7Zu03",
+    "presencia": "https://buy.stripe.com/5kQdRaaKw7nNar5gj47Zu04",
+    "ventas": "https://buy.stripe.com/4gM28s4m8eQfeHl9UG7Zu05",
+    "total": "https://buy.stripe.com/fZubJ2aKw5fFgPtd6S7Zu06"
+  };
   function stripeUSD(s){ return s.pay && s.pay.anticipo ? Math.round(s.price/2) : s.price; }
   function stripeBtnHTML(key,s){
     if(!s.pay) return "";
