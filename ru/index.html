@@ -55,7 +55,7 @@ a{color:inherit}
 .lead{color:var(--mut);font-size:1.06rem;max-width:640px}
 
 /* ===== Cabecera ===== */
-header{position:sticky;top:0;z-index:70;background:rgba(28,18,30,.96);color:#fff}
+header{position:sticky;top:0;z-index:70;background:#1c121e;color:#fff}
 .nav{display:flex;align-items:center;gap:22px;min-height:66px}
 .logo{text-decoration:none;display:flex;align-items:center;gap:11px;margin-right:auto;background:none;border:0;color:#fff;cursor:pointer;font:inherit;padding:6px 0;text-align:left}
 .logo .mark{width:40px;height:40px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-family:"Playfair Display",Georgia,serif;color:var(--gold2);font-size:1.15rem;flex:none}
@@ -304,7 +304,7 @@ footer{background:var(--ink);color:#c9bccf;padding:42px 0 calc(42px + var(--safe
 }
 body{background:#0d0c0a;color:#f2ede1}
 h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700}
-header{background:rgba(13,12,10,.97);border-bottom:1px solid #2e2a20}
+header{background:#0d0c0a;border-bottom:1px solid #2e2a20}
 .logo small{color:#b8b0a0}
 .nav nav button{color:#f2ede1}
 .nav nav button[aria-current="page"]{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e}
@@ -370,7 +370,7 @@ footer{background:#0d0c0a;color:#b8b0a0;border-top:1px solid #2e2a20}
 .foot nav button{color:#b8b0a0}
 .foot .fine{border-top-color:#2e2a20}
 @media (max-width:900px){
-  .tabbar{background:rgba(13,12,10,.97);border-top:1px solid #2e2a20}
+  .tabbar{background:#0d0c0a;border-top:1px solid #2e2a20}
   .tabbar button{color:#b8b0a0}
   .tabbar button[aria-current="page"],.tabbar button[aria-current="page"]:focus{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#14120e}
 }
@@ -382,7 +382,7 @@ footer{background:#0d0c0a;color:#b8b0a0;border-top:1px solid #2e2a20}
 :root{--ink:#f4efe6;--plum:#101013;--burg:#c6a15b;--burg2:#c6a15b;--gold:#c6a15b;--gold2:#c6a15b;--paper:#0b0b0d;--white:#101013;--mut:#a49c8d;--line:#26241f;--r:2px;--shadow:none}
 body{background:#0b0b0d;color:#f4efe6;font-weight:400;letter-spacing:.01em}
 h1,h2,h3,.serif,.hero .brand,.scard .amount,.path .n,.step .n,.sofia-hero .hola{font-family:Georgia,'Times New Roman',serif;font-weight:400}
-header{background:rgba(11,11,13,.97);border-bottom:1px solid #26241f}
+header{background:#0b0b0d;border-bottom:1px solid #26241f}
 .logo .mark{border-radius:0;border-color:#c6a15b;color:#c6a15b}
 .logo b{letter-spacing:.35em;font-weight:600}.logo small{color:#a49c8d}
 .nav nav button{color:#a49c8d;font-weight:500;border-radius:0}
@@ -458,7 +458,7 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .foot .fine{border-top-color:#26241f}
 .wa-float{box-shadow:none}
 .home-cta{padding:100px 0 40px}
-@media (max-width:900px){.tabbar{background:rgba(11,11,13,.97);border-top:1px solid #26241f}.tabbar button{color:#a49c8d;border-radius:0}.tabbar button[aria-current="page"],.tabbar button[aria-current="page"]:focus{background:none;color:#c6a15b;box-shadow:inset 0 1px 0 #c6a15b}}
+@media (max-width:900px){.tabbar{background:#0b0b0d;border-top:1px solid #26241f}.tabbar button{color:#a49c8d;border-radius:0}.tabbar button[aria-current="page"],.tabbar button[aria-current="page"]:focus{background:none;color:#c6a15b;box-shadow:inset 0 1px 0 #c6a15b}}
 .hero-cta .btn,.home-cta .btn,.scard .actions .btn{border-radius:0}
 .burger{border-radius:0}
 @media (max-width:860px){.hero{padding:64px 0 70px}.order{padding:36px 22px}.screen-head{padding-top:56px}.home-sec{padding:64px 0 8px}}
@@ -487,7 +487,26 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .plus-facts b{display:block;font-size:27px;color:#e8c877;line-height:1}
 .plus-facts span{display:block;margin-top:6px;font-size:12.5px;color:#cfc4ae;line-height:1.35}
 @media(min-width:760px){.plus-facts{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast{animation:none}.phone .item::after{transform:translateY(-50%) scale(1)}}
+/* ===== Rotacion de nichos en el telefono, 2s por nicho (Alex, 21 Dec 2026) ===== */
+.phone .phone-screen{position:relative;height:348px}
+.niche-slide{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .45s ease,transform .45s ease,visibility .45s}
+.niche-slide.active{opacity:1;visibility:visible;transform:none}
+.niche-slide .item{flex:1;align-items:center}
+.niche-slide a.order{display:block;text-decoration:none}
+.phone .item::after{animation:none;transform:translateY(-50%) scale(0)}
+.niche-slide.active .item::after{animation:plusCheck2 2s forwards}
+.niche-slide.active .item:nth-child(3)::after{animation-delay:.35s}
+.niche-slide.active .item:nth-child(4)::after{animation-delay:.7s}
+@keyframes plusCheck2{0%{transform:translateY(-50%) scale(0)}18%,100%{transform:translateY(-50%) scale(1)}}
+.phone .order{animation:none}
+.niche-slide.active .order{animation:plusPulse2 2s forwards}
+@keyframes plusPulse2{0%,55%{transform:scale(1)}68%{transform:scale(1.05)}82%,100%{transform:scale(1)}}
+.plus-toast{animation:none}
+.niche-slide.active .plus-toast{animation:plusToast2 2s forwards}
+@keyframes plusToast2{0%,62%{opacity:0;transform:translate(-50%,16px)}76%,94%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+.demo-note{transition:opacity .3s ease;min-height:2.6em}
+@media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast,.niche-slide{animation:none;transition:none}.phone .item::after{transform:translateY(-50%) scale(1)}.plus-toast{opacity:0}}
+header,.tabbar{background-color:#0b0b0d}
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -556,14 +575,47 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
         </div>
       </div>
       <div>
-        <div class="phone"><div class="phone-screen">
-          <div class="bar">Taquería <span>Los Primos</span></div>
-          <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
-          <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
-          <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-          <div class="plus-total"><span>Итого заказ</span><b>$205</b></div><div class="order">Заказать через WhatsApp</div><div class="plus-toast">✓ Заказ отправлен в твой WhatsApp</div>
+        <div class="phone" id="nichePhone"><div class="phone-screen">
+          <div class="niche-slide active" data-demo="/demos/taqueria/" data-note="Пример магазина для такерии — открой полное демо и попробуй как клиент.">
+            <div class="bar">Taquería <span>Los Primos</span></div>
+            <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
+            <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
+            <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
+            <div class="plus-total"><span>Итого заказ</span><b>$205</b></div><a class="order" href="/demos/taqueria/">Заказать через WhatsApp</a><div class="plus-toast">✓ Заказ отправлен в твой WhatsApp</div>
+          </div>
+          <div class="niche-slide" data-demo="/demos/tienda/" data-note="Пример онлайн-магазина — открой полное демо и купи как клиент.">
+            <div class="bar">Магазин <span>Luna &amp; Barro</span></div>
+            <div class="item"><span>Высокая глиняная ваза</span><b>$649</b></div>
+            <div class="item"><span>Свеча копал и янтарь</span><b>$289</b></div>
+            <div class="item"><span>Джутовая сумка Mercado</span><b>$349</b></div>
+            <div class="plus-total"><span>Итого корзина</span><b>$1,287</b></div><a class="order" href="/demos/tienda/">Купить онлайн</a><div class="plus-toast">✓ Заказ отправлен в твой WhatsApp</div>
+          </div>
+          <div class="niche-slide" data-demo="/demos/clinica-dental/" data-note="Пример стоматологической клиники — открой полное демо и запишись как пациент.">
+            <div class="bar">Клиника <span>Sonrisa Viva</span></div>
+            <div class="item"><span>Осмотр + чистка</span><b>$599</b></div>
+            <div class="item"><span>Отбеливание зубов</span><b>$2,499</b></div>
+            <div class="item"><span>Ортодонтия (брекеты)</span><b>$599/мес</b></div>
+            <div class="plus-total"><span>Твой первый визит</span><b>$599</b></div><a class="order" href="/demos/clinica-dental/">Записаться через WhatsApp</a><div class="plus-toast">✓ Запись запрошена через WhatsApp</div>
+          </div>
+          <div class="niche-slide" data-demo="/demos/fotografo/" data-note="Пример фотографа — открой полное демо и забронируй дату.">
+            <div class="bar">Valentina Ríos <span>Фотография</span></div>
+            <div class="item"><span>Esencial · портрет</span><b>$3,900</b></div>
+            <div class="item"><span>Signature · 15 лет</span><b>$8,900</b></div>
+            <div class="item"><span>Свадьба полностью</span><b>$18,900</b></div>
+            <div class="plus-total"><span>Бронь за 30%</span><b>$1,170</b></div><a class="order" href="/demos/fotografo/">Забронировать дату</a><div class="plus-toast">✓ Дата забронирована через WhatsApp</div>
+          </div>
         </div></div>
-        <p class="demo-note">Пример магазина для такерии — открой полное демо и попробуй как клиент.</p>
+        <p class="demo-note" id="nicheNote">Пример магазина для такерии — открой полное демо и попробуй как клиент.</p>
+        <script>
+        (function(){var phone=document.getElementById('nichePhone');if(!phone)return;
+        var slides=[].slice.call(phone.querySelectorAll('.niche-slide'));var note=document.getElementById('nicheNote');
+        var cta=document.querySelector('.hero-cta .btn-gold');var cur=0;
+        if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+        setInterval(function(){slides[cur].classList.remove('active');cur=(cur+1)%slides.length;
+        var sl=slides[cur];sl.classList.add('active');
+        if(note&&sl.getAttribute('data-note'))note.textContent=sl.getAttribute('data-note');
+        if(cta&&sl.getAttribute('data-demo'))cta.setAttribute('href',sl.getAttribute('data-demo'));},2000);})();
+        </script>
       </div>
     </div>
   </div>
