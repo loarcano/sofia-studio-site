@@ -507,6 +507,31 @@ footer{background:#0b0b0d;color:#a49c8d;border-top:1px solid #26241f}
 .demo-note{transition:opacity .3s ease;min-height:2.6em}
 @media (prefers-reduced-motion:reduce){.phone .item::after,.phone .order,.plus-toast,.niche-slide{animation:none;transition:none}.phone .item::after{transform:translateY(-50%) scale(1)}.plus-toast{opacity:0}}
 header,.tabbar{background-color:#0b0b0d}
+/* ===== Variante A: Sofia como primer pantalla (Alex, 21 Dec 2026) ===== */
+.variant-a{position:relative;min-height:calc(100svh - 66px);display:flex;background:#0b0b0d;color:#f4efe6;overflow:hidden;border-bottom:1px solid #26241f}
+.va-photo{position:absolute;inset:0}
+.va-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 18%}
+.va-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.42),transparent 28%,transparent 40%,rgba(11,11,13,.88) 70%,#0b0b0d)}
+.va-inner{position:relative;z-index:1;display:flex;align-items:flex-end;padding-top:28px;padding-bottom:30px}
+.va-bottom{max-width:720px;width:100%}
+.va-kicker{color:#e6c65c;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.variant-a h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.55rem,8vw,4.6rem);line-height:1.04;margin:10px 0 14px;max-width:12ch;text-shadow:0 3px 24px rgba(0,0,0,.65)}
+.variant-a h1 em{color:#e6c65c}
+.va-sub{color:#f0e8d8;font-size:1.02rem;line-height:1.5;margin:0 0 18px;max-width:560px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.va-prices{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(201,162,39,.72);border-radius:14px;overflow:hidden;background:rgba(11,11,13,.86);margin-bottom:14px}
+.va-prices div{padding:12px 10px;text-align:center}
+.va-prices div:nth-child(even){border-left:1px solid #37321f}
+.va-prices div:nth-child(n+3){border-top:1px solid #37321f}
+.va-prices b{display:block;color:#e6c65c;font-size:1.08rem;line-height:1.2}
+.va-prices span{font-size:.74rem;color:#ddd3bd}
+.va-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.va-main{display:block;text-align:center;background:linear-gradient(135deg,#e8cf8f,#c9a227);color:#241a04;font-weight:800;text-decoration:none;padding:16px;border-radius:14px;font-size:1.05rem}
+.va-wa{align-self:flex-start;display:inline-block;background:#1faa55;color:#fff;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:999px;font-size:.9rem}
+.va-note{color:#cfc7b8;font-size:.85rem;margin:12px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.hero h2{font-size:clamp(2.55rem,6vw,4.3rem);margin:20px 0 24px;max-width:14ch;line-height:1.08;font-family:Georgia,'Times New Roman',serif;font-weight:400}
+.hero h2 em{font-style:italic;color:#c6a15b}
+@media(max-width:759px){.variant-a{min-height:calc(100svh - 130px)}.va-photo{height:68%;bottom:auto}.va-shade{background:linear-gradient(180deg,rgba(11,11,13,.35),transparent 24%,rgba(11,11,13,.55) 52%,#0b0b0d 68%)}.va-inner{padding-bottom:22px}.variant-a h1{font-size:2.28rem;margin:8px 0 10px}.va-sub{font-size:.96rem;line-height:1.42;margin-bottom:14px}.va-prices{margin-bottom:11px}.va-prices div{padding:9px 8px}.va-main{padding:14px}.va-note{margin-top:9px}}
+@media(min-width:760px){.va-prices{grid-template-columns:repeat(4,1fr)}.va-prices div:nth-child(n+3){border-top:0}.va-prices div+div{border-left:1px solid #37321f}.va-actions{flex-direction:row;align-items:center}.va-main{padding-inline:30px}.va-wa{align-self:center}}
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -551,13 +576,33 @@ header,.tabbar{background-color:#0b0b0d}
 <main>
 <!-- ================= 1 · INICIO ================= -->
 <section class="screen" id="screen-inicio" aria-label="Главная">
+  <div class="variant-a">
+    <div class="va-photo"><img src="/sofia-hero-hq.jpg" alt="София создаёт сайт на своём компьютере" width="2048" height="1152" fetchpriority="high"></div>
+    <div class="va-shade" aria-hidden="true"></div>
+    <div class="wrap va-inner"><div class="va-bottom">
+      <p class="va-kicker">Здравствуйте, я София · вся Мексика, онлайн</p>
+      <h1>Я делаю твою страницу. <em>Ты получаешь заказы.</em></h1>
+      <p class="va-sub">Страница или магазин с корзиной и оплатой, готовые продавать через WhatsApp. Без лишних кругов и с понятной ценой с самого начала.</p>
+      <div class="va-prices">
+        <div><b>$2,990</b><span>Экспресс-страница</span></div>
+        <div><b>$8,990</b><span>Магазин от</span></div>
+        <div><b>$499</b><span>Пробный Reel</span></div>
+        <div><b>$2,222 USD</b><span>Приложение Android от</span></div>
+      </div>
+      <div class="va-actions">
+        <a class="va-main" href="https://wa.me/527701050555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20SOFIA%20STUDIO.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%B5%D0%BC%D0%BE%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Хочу моё бесплатное демо</a>
+        <a class="va-wa" href="https://wa.me/527701050555?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20SOFIA%20STUDIO.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B4%D0%BB%D1%8F%20%D0%BC%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener">Заказать мой по WhatsApp</a>
+      </div>
+      <p class="va-note">Обслуживание $499/мес · Посмотри настоящий пример перед оплатой</p>
+    </div></div>
+  </div>
   <div class="hero">
     <div class="wrap hero-grid">
       <div>
         <p class="brand">SOFIA <span class="gold">STUDIO</span></p>
         <div class="rule" aria-hidden="true"></div>
         <p class="eyebrow">Живое демо · потрогай сам</p>
-        <h1>Потрогай и посмотри, как будет выглядеть <em>твой</em></h1>
+        <h2>Потрогай и посмотри, как будет выглядеть <em>твой</em></h2>
         <p class="sub">Так заказывает твой клиент: меню с ценами, корзина и заказ прямо в твой WhatsApp, без платы за рекламу за каждый заказ. Сама страница клиентов не приводит: они приходят из Google, твоих соцсетей и рекомендаций — и мы с этим помогаем. Посмотри настоящий пример, прежде чем платить хоть песо.</p>
         <div class="hero-cta">
           <a class="btn btn-gold" href="/demos/taqueria/">Открыть живое демо</a>
