@@ -89,3 +89,66 @@
 
 ## Referral automation — 19 Dec 2026 night
 - Alex: partner referral links must work automatically. ?ref=CODE (sanitized [A-Za-z0-9_-]{1,32}) on home, all 10 languages and /demos/.../ pages is stored 90 days (localStorage sofia_ref + cookie). All WhatsApp buttons/forms append "Vengo recomendado por el socio CODE." automatically; demo links from main site carry ?ref=CODE; demo pages patch wa.me anchors and window.open. Prices/payments untouched (8 Comprar ahora).
+- GitHub commit e22cb8cc0cbf3b460c5a01112f9ae853da83c2f9, Railway deployment 54fda9f0-24ca-480f-bdb6-ef760f18193c SUCCESS. Live verified: home/en/ru + demos k21studios/taqueria with ?ref=SOCIO01 contain referral logic; node test of extracted logic: wa.me link ends "Vengo recomendado por el socio SOCIO01.", localStorage+cookie stored 90 days.
+
+## Socios cabinet — 20 Dec 2026
+- Alex: partner cabinet at https://sofiastudio.agency/socios/ . Site converted from nginx static to Node stdlib server (server.js, Dockerfile node:22-alpine) serving same static files (range requests, www 301, cache headers) + /api/socios/* API. DB JSON on Railway volume sofia-studio-site-volume (71a8339b-45d2-4172-a50f-46e98c9d7e5e) mounted /data, survives redeploys.
+- Agent login code+password (first agent SOCIO01), admin login ADMIN; passwords in Railway env ADMIN_PASSWORD/SOCIO01_PASSWORD/SESSION_SECRET, access note ~/workspace/your_files/sofia-studio/socios-acceso.md (not in repo). Agent registers client (business, WhatsApp, service) -> client locked to agent, duplicate WhatsApp across agents rejected 409; gets pay page /socios/pagar/?c=ID to forward, client pays from own phone. Services catalog with existing Mercado Pago links (diagnóstico/reel prueba/reel suelto/página express anticipo, Presencia/Ventas/Total subscriptions); services without a ready link show WhatsApp payment-link request. Commission 20% auto on each confirmed payment; admin confirms payments manually and marks commission paid; agent sees only own clients/totals, admin sees all agents/clients/payments/commissions and creates agents.
+- Full payment automation ready in code: if MP_ACCESS_TOKEN env is set in Railway, registration creates a dynamic Mercado Pago preference (external_reference=client id, notification_url /api/socios/mp-webhook) and webhook verifies approved payment via MP API and records it + commission automatically. Token currently only in Muse connector vault, NOT in Railway — Alex must paste production Access Token into Railway variable MP_ACCESS_TOKEN himself (never in chat/repo). Until then payments confirmed manually by admin after checking Mercado Pago.
+- Pushed GitHub loarcano/sofia-studio-site: server.js, Dockerfile, socios/index.html, socios/pagar/index.html. Railway deploy latestCommit SUCCESS. Live verified 20 Dec: home/socios/en/demo/sitemap 200, mp4 range 206, www 301, SOCIO01+ADMIN login live, empty client lists. Local full-path test: register, duplicate rejected, pay page with MP link, admin confirm $1,495 -> commission $299 pending.
+
+## Socios payment QR — 20 Dec 2026
+- Alex: payment by QR in agent cabinet. Registering a client now opens a large unique QR (also "Mostrar QR" per client row) encoding that client's personal pay page https://sofiastudio.agency/socios/pagar/?c=ID — unique per client/service/amount shown on the page; client scans with own phone and pays. Download PNG card (business, service, amount, QR, URL) + Share (Web Share file, fallback WhatsApp link) + copy link. Self-contained QR encoder (byte mode, ECC M) in socios/index.html, no external service.
+- Verified by decoding screenshot back to modules: payload exact URL, Reed-Solomon syndromes zero; local server register client + modal screenshot 430px checked.
+- GitHub commit 3edb6e630060f5e8c61a8c305a5df9c222ebf425 (socios/index.html). Railway deploy latestCommit + live check below.
+
+## Socios exact-price quotes + bank data + 50/70/100 — 20 Dec 2026
+- Alex: agent registration form marks every service form the client wants (página, tienda, integración Mercado Libre, entrega Uber/DiDi, pago en línea, pedidos WhatsApp, redes/Reels, app, otro) + exact description + what part the client pays now (50% / 70% / 100%). "Desde" services (tienda-pago desde $9,990, página-simple $20,000, página-completa $40,000, plataforma $80,000, app $2,222 USD, otro) and agent-ticked "precio exacto" go to status cotizacion: no QR yet, pay page says price being calculated; admin sets exact total in admin cabinet (due defaults to chosen percent, editable), status precio-listo, agent sees total/percent/due/remainder and QR+link appear on the exact amount. Fixed-price services keep immediate QR, due = total x chosen percent (ready Mercado Pago link only used when due matches its preset amount; other percents go via WhatsApp payment-link request until MP_ACCESS_TOKEN is set). Commission 20% on the actually paid part, as before.
+- Agent bank data in cabinet: holder name as in bank, bank, CLABE (18 digits validated), agent edits it himself; admin sees it in Socios table for commission transfer within 3 business days.
+- Document ~/workspace/your_files/sofia-studio/socio-guia.md updated to the new process (needs checklist, quote flow, 50/70/100, bank data, commission example $45,000 x 70% = $31,500 -> $6,300).
+- Local full-path test passed: bank save/bad CLABE rejected, quote client 70% (needs+description), pay page quoted without payUrl, confirm before price rejected 400, admin set $45,000 -> due $31,500/remainder $13,500, confirm payment -> commission $6,300, fixed Página Express 70% -> due $2,093/remainder $897, 50% keeps ready MP link, admin sees bank data, quote without description rejected.
+- GitHub commits 0c8561c (server.js), 065497a (socios/index.html), 6ce8754 (socios/pagar/index.html). Railway deployment a77f317c-4c6a-4a0d-a9dc-c4138b892123 SUCCESS. Live verified: home/socios/pagar/en/sitemap 200, www 301, 8 Comprar ahora intact, SOCIO01+ADMIN login live, 9 needs + 6 quote services in /me, prod client list still empty (no test data in prod).
+
+## Full services list everywhere — 20 Dec 2026
+- Alex: services described incompletely; full list is the VK catalogue (vk-katalog-uslug.png/-2.png, published personal VK wall752825756_21 16 Dec, same list sent to niece uslugi-detalno-usd.md). Missing vs that list: Fanpage design $2,990, Enterprise desde $1,000,000, full app $15,000–20,000 USD, plus landing-entrega/tienda-premium/sincronizacion/mantenimiento not in site catalog.
+- socio-guia.md: full detailed list grouped (únicos/páginas-tiendas-apps/redes mensuales), what is included, price, commission 20% amount per service; Idiomas con Sofía separate section ($129/mes, A1 $399, conditions confirmed before sale).
+- Socios cabinet server.js SERVICES now 20: added fanpage $2,990, app-completa quote USD, enterprise quote desde $1,000,000. Local login test: 20 services listed.
+- Site catalog source-es.html: added fanpage/landing-entrega/tienda-premium/sincronizacion-ml/mantenimiento cards (custom/quote group, no invented MP links), 25 new strings translated all 9 dictionaries, rebuilt 10 languages, 8 Comprar ahora intact.
+- Pushed GitHub via API (server.js 9be642f … th/index.html 35d83fa), Railway serviceInstanceDeploy latestCommit. Live verified: home 200 with all 5 new service ids, /ru/ premium store present, /socios/ 200.
+
+## Socios footer link — 20 Dec 2026
+- Alex: visible Socios link on site to attract new partners. Footer nav gold link "Socios · Gana 20% trayendo clientes" -> /socios/, translated all 10 languages (1 new i18n string), rebuilt.
+- Pushed GitHub via API (source-es 9ba41c7 … th/index d4be6f9), Railway serviceInstanceDeploy latestCommit. Live verified: home 200 with link, /en/ and /ru/ translated link, /socios/ 200, 8 Comprar ahora intact.
+
+## Socios security fixes — 20 Dec 2026
+- Alex approved applying audit fixes (~/workspace/proactivity/2026-12-20-socios-audit/auditoria-socios.md): duplicate client by phone last-10-digits (+52/no-prefix same, 409), pay percent never below service terms (100% services stay 100%), needs checkboxes cleaned to add-ons only (no priced services), login rate limit 10 fails/15 min per IP+code, MP webhook auto-records only exact MXN amount.
+- Local test passed: Ventas 50% forced to 100% $4,990 with MP link, duplicate +52 rejected 409, agent set-price/confirm 403, delete 404.
+- GitHub commit 19927e056d4bc61f8b8560e944c0d195a7520634 (server.js), Railway deployment 2bf1efcd-d58b-4634-9a0d-6032a3a30e82 SUCCESS. Live verified: home/socios 200, 8 Comprar ahora, ADMIN+SOCIO01 login 200, 20 services, clean needs list.
+
+## Socios admin-only client delete + clean cabinet — 20 Dec 2026
+- Alex: full deletion from our side only, agent cannot delete; hand agent a clean cabinet without test records.
+- POST /api/socios/clients/:id/delete: admin only (agent 403), client with verified payments returns 409 unless force:true (UI double-confirm, deletes payments/commissions too). Admin UI red "Eliminar cliente" button per row with confirm dialog; agent UI has no button.
+- Local test: agent delete 403, admin delete unpaid 200, paid without force 409, paid force 200.
+- GitHub commits 64dbeab (server.js), 67343c8 (socios/index.html), Railway serviceInstanceDeploy latestCommit. Live verified: /socios/ 200 with delete button code, ADMIN+SOCIO01 login 200, agent delete attempts 403 live, admin deleted test clients "Test" and "TEST VERIFICACION TOKEN", client list empty for admin and agent.
+
+## Telnyx WhatsApp webhook — 20 Dec 2026 ~18:42 CST
+- Alex approved webhook setup after Telnyx WhatsApp coexistence connected (+52 77 0105 0555, display name AGENCY in Telnyx, website sofiastudio.agency).
+- server.js: POST /api/telnyx/whatsapp-webhook appends {receivedAt, telnyx signature/timestamp headers, body} as JSON line to DATA_DIR/telnyx-whatsapp-events.jsonl (2MB cap, invalid JSON stored raw truncated, always 200); GET same path health {ok,service}; GET /api/telnyx/events admin-session only, last 100 events. Socios routing unchanged.
+- Local test passed (health, POST test, invalid JSON 200, events 401 unauthenticated, admin login reads events, home 200, pay-page invalid 404).
+- GitHub commit 71b5ba58e3201242501b9ba8f74becf6af050a20 (server.js via API), Railway deployment 2be69d21-1a7a-4972-bbe0-80c865ced425 SUCCESS.
+- Live verified: GET https://sofiastudio.agency/api/telnyx/whatsapp-webhook 200, POST sofia.test event 200 (stored on volume), home 200 89,983 bytes 8 Comprar ahora, /socios/ 200, pay-page invalid 404 JSON, events unauthenticated 401.
+- Remaining: set this webhook URL + event subscriptions in Telnyx portal, then real WhatsApp message test; signature verification not yet implemented (headers stored for later).
+
+## Telnyx count endpoint — 20 Dec 2026 ~19:03 CST
+- GET /api/telnyx/count public lightweight counter for cheap polling: {ok,total,incoming,lastIncomingAt} from DATA_DIR/telnyx-whatsapp-events.jsonl; incoming = events with non-empty body.data.payload.messages. No contents/numbers/secrets.
+- Local test passed (4 lines incl. invalid JSON -> total 4, incoming 1, lastIncomingAt correct; home 200; pay-page invalid 404).
+- GitHub commit 89e77c0be2ce64b2b7e57adb06d644b6bf695d90 (server.js via API, remote diff only count endpoint), Railway deployment 0b1231fe-ea00-4a69-90bc-eba04a63a6db SUCCESS.
+- Live verified: GET https://sofiastudio.agency/api/telnyx/count -> {"ok":true,"total":4,"incoming":0,"lastIncomingAt":null}; home 200 89,983 bytes 8 Comprar ahora; pay-page invalid 404.
+
+## Antislop hybrid B+C+A live — 20 Dec 2026 23:27 CST
+- Alex approved publishing hybrid sample (checks/antislop-hybrid.html) with App desde $2,222 USD, Android only honestly (no iOS promise; footer/app section iOS wording removed).
+- Inicio hero replaced with B (phone with Taqueria demo, Abrir la demo real, 4 price chips 2x2: Pagina $2,990 / Tienda desde $8,990 / Reel $499 / App Android desde $2,222 USD), proof section C (FORJA 110 productos + Idiomas 6 idiomas), price ladder (Express $2,990 50/50, Tienda $8,990-11,990, Cuidado $499/mes, App Android desde $2,222 USD, full $15,000-20,000 USD), contact A line "Yo hago tu pagina. Tu recibes los pedidos" + 4-variant strip + cuidado.
+- Removed from home/FAQ/niche levels: plataformas desde $80,000 and Simple desde $20,000 (niche levels now $8,990 / $11,990). Full services catalog in Pedir screen kept intact (incl. simple/completa/plataforma quote entries), 8 Comprar ahora + Mercado Pago links untouched, demos/Reels/calculator/referral/socios/Telnyx untouched.
+- New strings translated in all 9 dictionaries (46 strings), rebuilt 10 languages via i18n/build.py. Screenshot checks/antislop-live-390.png checked.
+- GitHub commits: index 31103c30bd01, en c15b28ecee79, ru fde353fab4a5, zh 19a12fbfa843, pt 8593ea77d2cf, fr da518fb58557, de 50ba778e041b, ar 0746ea9cb55d, id c2c5da411140, th 827a12195de3, source-es 39817056e599, dictionaries 75323a8c8a49..b1e1a2fddc4d. Railway deployment ed59411f-d1dd-4588-8f67-8bf807df6854 SUCCESS.
+- Live verified: home 200 96,022 bytes md5 identical to local, new hero + App chip present, $80,000 absent, 8 Comprar ahora; /en/ /ru/ 200; /demos/taqueria/ 200; /socios/ 200; /api/telnyx/count 200.
