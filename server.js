@@ -6,6 +6,8 @@ const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : pat
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_FILE = path.join(DATA_DIR, 'socios-db.json');
 const TELNYX_EVENTS_FILE = path.join(DATA_DIR, 'telnyx-whatsapp-events.jsonl');
+const AUDIO_DIR = path.join(DATA_DIR, 'whatsapp-audio');
+fs.mkdirSync(AUDIO_DIR, { recursive: true });
 const SECRET = process.env.SESSION_SECRET || 'dev-secret-change-me';
 const MP_TOKEN = process.env.MP_ACCESS_TOKEN || '';
 const BASE = 'https://sofiastudio.agency';
@@ -135,6 +137,20 @@ async function telnyxApi(req,res,url){
       }catch{}
     } }catch{}
     return json(res,200,{ok:true,total,incoming,lastIncomingAt});
+  }
+  if(p==='/api/telnyx/audio' && req.method==='POST'){
+    // Audio bridge for WhatsApp voice replies: admin uploads a freshly
+    // recorded mp3, gets a public /audio/<id>.mp3 link for Telnyx to fetch.
+    const me=readSession(req);
+    if(!me) return json(res,401,{error:'Sesión no iniciada'});
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
+    const chunks=[]; let size=0;
+    for await (const c of req){ size+=c.length; if(size>16*1024*1024) return json(res,413,{error:'Audio demasiado grande'}); chunks.push(c); }
+    const buf=Buffer.concat(chunks);
+    if(!buf.length) return json(res,400,{error:'Audio vacío'});
+    const name=crypto.randomUUID()+'.mp3';
+    fs.writeFileSync(path.join(AUDIO_DIR,name),buf);
+    return json(res,201,{ok:true,url:BASE+'/audio/'+name,bytes:buf.length});
   }
   if(p==='/api/telnyx/events' && req.method==='GET'){
     const me=readSession(req);
@@ -303,7 +319,7 @@ async function api(req,res,url){
 
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg',
  '.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.xml':'application/xml','.txt':'text/plain',
- '.json':'application/json','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2'};
+ '.json':'application/json','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.ogg':'audio/ogg','.m4a':'audio/mp4'};
 function serveFile(req,res,file){
   const st=fs.statSync(file); const type=MIME[path.extname(file).toLowerCase()]||'application/octet-stream';
   const cache = file.endsWith('index.html') ? 'no-cache, must-revalidate' : 'public, max-age=86400';
@@ -321,6 +337,13 @@ const server=http.createServer(async (req,res)=>{
     if(req.headers.host==='www.sofiastudio.agency'){
       res.writeHead(301,{Location:'https://sofiastudio.agency'+req.url}); return res.end(); }
     if(url.pathname.startsWith('/api/telnyx/')) return await telnyxApi(req,res,url);
+    if(url.pathname.startsWith('/audio/')){
+      const name=path.basename(decodeURIComponent(url.pathname));
+      if(!/^[0-9a-f-]{36}\.mp3$/.test(name)) { res.writeHead(404); return res.end(); }
+      const fp=path.join(AUDIO_DIR,name);
+      if(!fs.existsSync(fp)) { res.writeHead(404); return res.end(); }
+      return serveFile(req,res,fp);
+    }
     if(url.pathname.startsWith('/api/socios/')) return await api(req,res,url);
     let fp=path.normalize(path.join(ROOT,decodeURIComponent(url.pathname)));
     if(!fp.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
