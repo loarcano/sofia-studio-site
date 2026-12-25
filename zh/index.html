@@ -2,6 +2,29 @@
 <html lang="zh">
 <head>
 <meta charset="utf-8">
+<script>
+(function(){try{
+var KEY='sofia_lang_choice',SUPPORTED={es:1,en:1,ru:1,zh:1,pt:1,fr:1,de:1,ar:1,id:1,th:1};
+window.sofiaChooseLang=function(path){
+  try{var code=path==='/'?'es':path.replace(/\//g,'');
+  if(SUPPORTED[code])localStorage.setItem(KEY,code);}catch(e){}
+  location.href=path+location.search+location.hash;
+};
+if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+if(/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent||''))return;
+var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+var target=null;
+if(saved&&SUPPORTED[saved]){target=saved;}
+else{
+  var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<langs.length;i++){
+    var code=String(langs[i]||'').toLowerCase().split('-')[0];
+    if(SUPPORTED[code]){target=code;break;}
+  }
+}
+if(target&&target!=='es')location.replace('/'+target+'/'+location.search+location.hash);
+}catch(e){}})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="build" content="2026-12-14-4-screens-v7">
@@ -555,7 +578,7 @@ header,.tabbar{background-color:#0b0b0d}
       <button type="button" data-go="contacto">联系我们</button>
     </nav>
     <a class="btn btn-gold" href="https://wa.me/527701050555?text=%E4%BD%A0%E5%A5%BD%EF%BC%8CSOFIA%20STUDIO%E3%80%82%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E4%B8%BA%E6%88%91%E7%94%9F%E6%84%8F%E6%8F%90%E4%BE%9B%E7%9A%84%E6%9C%8D%E5%8A%A1%E3%80%82" target="_blank" rel="noopener">WhatsApp</a>
-    <select class="lang-switch" aria-label="语言" onchange="if(this.value)location.href=this.value"><option value="/">ES · Español</option><option value="/en/">EN · English</option><option value="/ru/">RU · Русский</option><option value="/zh/" selected>ZH · 中文</option><option value="/pt/">PT · Português</option><option value="/fr/">FR · Français</option><option value="/de/">DE · Deutsch</option><option value="/ar/">AR · العربية</option><option value="/id/">ID · Indonesia</option><option value="/th/">TH · ไทย</option></select>
+    <select class="lang-switch" aria-label="语言" onchange="if(this.value)(window.sofiaChooseLang?sofiaChooseLang(this.value):location.href=this.value)"><option value="/">ES · Español</option><option value="/en/">EN · English</option><option value="/ru/">RU · Русский</option><option value="/zh/" selected>ZH · 中文</option><option value="/pt/">PT · Português</option><option value="/fr/">FR · Français</option><option value="/de/">DE · Deutsch</option><option value="/ar/">AR · العربية</option><option value="/id/">ID · Indonesia</option><option value="/th/">TH · ไทย</option></select>
     <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span><span></span>
     </button>

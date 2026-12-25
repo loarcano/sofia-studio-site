@@ -46,6 +46,36 @@ SWITCHER_CSS = """
 """
 
 
+# Auto-language: on the root only, send the visitor to the version matching
+# their browser language (navigator.languages). A manual choice in the
+# language switcher is stored and always wins over auto-detection.
+# Query string and hash (#demos, ?ref=...) are preserved. Language pages
+# never redirect, so no loops; known bots stay on the root for SEO.
+AUTO_LANG_SCRIPT = """<script>
+(function(){try{
+var KEY='sofia_lang_choice',SUPPORTED={es:1,en:1,ru:1,zh:1,pt:1,fr:1,de:1,ar:1,id:1,th:1};
+window.sofiaChooseLang=function(path){
+  try{var code=path==='/'?'es':path.replace(/\\//g,'');
+  if(SUPPORTED[code])localStorage.setItem(KEY,code);}catch(e){}
+  location.href=path+location.search+location.hash;
+};
+if(location.pathname!=='/'&&location.pathname!=='/index.html')return;
+if(/bot|crawl|spider|slurp|bingpreview|facebookexternalhit|whatsapp|telegram/i.test(navigator.userAgent||''))return;
+var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+var target=null;
+if(saved&&SUPPORTED[saved]){target=saved;}
+else{
+  var langs=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''];
+  for(var i=0;i<langs.length;i++){
+    var code=String(langs[i]||'').toLowerCase().split('-')[0];
+    if(SUPPORTED[code]){target=code;break;}
+  }
+}
+if(target&&target!=='es')location.replace('/'+target+'/'+location.search+location.hash);
+}catch(e){}})();
+</script>"""
+
+
 def url_for(code):
     return BASE + "/" if code == "es" else f"{BASE}/{code}/"
 
@@ -68,7 +98,7 @@ def switcher(code, aria_label):
         opts.append(f'<option value="{path}"{sel}>{label}</option>')
     return (
         f'<select class="lang-switch" aria-label="{aria_label}" '
-        f'onchange="if(this.value)location.href=this.value">'
+        f'onchange="if(this.value)(window.sofiaChooseLang?sofiaChooseLang(this.value):location.href=this.value)">'
         + "".join(opts)
         + "</select>"
     )
@@ -122,6 +152,13 @@ def build(code, label, locale, source, dictionary):
     html = re.sub(
         r'(<meta name="description"[^>]*>)',
         r"\1\n" + hreflang_block(code, locale),
+        html,
+        count=1,
+    )
+    # Auto-language script right after charset, before first paint
+    html = re.sub(
+        r'(<meta charset="utf-8">)',
+        r"\1\n" + AUTO_LANG_SCRIPT,
         html,
         count=1,
     )
