@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Socios — SOFIA STUDIO</title>
 <style>
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}
 body{margin:0;background:#0b0b0d;color:#f4efe6;font-family:Georgia,serif}
 .wrap{max-width:900px;margin:0 auto;padding:24px 16px 60px}
 h1{font-weight:400}h1 b{color:#c6a15b;font-weight:400}
@@ -21,7 +22,16 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .qrbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .need{display:inline-block;border:1px solid #3a362c;padding:8px 12px;margin:4px 4px 4px 0;cursor:pointer;color:#f4efe6}
 .need input{width:auto;margin-right:6px}
-.badge{display:inline-block;border:1px solid #c6a15b;color:#c6a15b;padding:2px 8px;font-size:.82rem}
+.badge{display:inline-block;border:1px solid #c6a15b;color:#c6a15b;padding:2px 8px;font-size:.82rem;line-height:1.4;overflow-wrap:anywhere}
+input,select,textarea{min-width:0;max-width:100%}
+button{white-space:normal;overflow-wrap:break-word;line-height:1.35;min-height:44px}
+.usdt-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.usdt-grid .full{grid-column:1/-1}
+@media(max-width:560px){.usdt-grid{grid-template-columns:1fr}.card{padding:16px 14px}table{display:block;overflow-x:auto}}
+.usdt-link{word-break:break-all;overflow-wrap:anywhere;border:1px solid #3a362c;background:#0b0b0d;padding:12px;line-height:1.55;margin-top:12px}
+.usdt-order{border:1px solid #26241f;padding:14px;margin:12px 0;background:#0b0b0d;line-height:1.55;overflow-wrap:anywhere}
+.usdt-order .row{margin-top:10px}.usdt-order button{margin-top:0}
+.mono{font-family:monospace;font-size:.82rem;word-break:break-all;overflow-wrap:anywhere}
 </style></head><body><div class="wrap">
 <h1>SOFIA <b>STUDIO</b> · Socios</h1>
 <div id="login" class="card">
@@ -66,8 +76,21 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   <label>Contraseña inicial</label><input id="apw">
   <button onclick="addAgent()">Crear socio</button><p id="aerr" class="err"></p><p id="aok" class="ok"></p>
   <h2>Socios</h2><div id="agents"></div>
-  <h2>Pagos USDT (TRC-20) por revisar</h2>
-  <p class="mut">Solicitudes de la página oculta /pago/. Nada se confirma solo: verifica el TxID en la red Tron y en BingX antes de entregar material limpio.</p>
+  <h2>Enlaces de pago USDT (TRC-20) — un solo uso</h2>
+  <p class="mut">Solo administración. Crea un pedido por cada pago: el cliente recibe un enlace personal, el monto y el servicio quedan guardados en el servidor y no se pueden cambiar editando el enlace. Nada se confirma solo: verifica el TxID en la red Tron y en BingX, y solo entonces pulsa «Confirmar pago».</p>
+  <div class="usdt-grid">
+   <div><label>Cliente / nombre</label><input id="uClient" placeholder="Ej.: Arkhip"></div>
+   <div><label>Contacto (opcional)</label><input id="uContact" placeholder="Telegram, WhatsApp o email"></div>
+   <div class="full"><label>Servicio</label><input id="uService" placeholder="Ej.: 10 videos para productos"></div>
+   <div><label>Monto USDT</label><input id="uAmount" inputmode="decimal" placeholder="450"></div>
+   <div><label>Idioma de la página</label><select id="uLang"><option value="ru">Русский</option><option value="es">Español</option><option value="en">English</option></select></div>
+  </div>
+  <button onclick="createUsdtOrder()">Crear enlace de pago</button>
+  <p id="uErr" class="err"></p><div id="uCreated"></div>
+  <h2>Pedidos USDT</h2>
+  <div id="usdtOrders"><span class="mut">Cargando…</span></div>
+  <h2>Solicitudes TxID por revisar</h2>
+  <p class="mut">TxID enviados desde /pago/ (pedidos generados y enlaces manuales antiguos).</p>
   <div id="usdtPayments"><span class="mut">Cargando…</span></div>
  </div>
  <div class="card"><h2>Clientes</h2><div id="clients"></div></div>
@@ -225,15 +248,48 @@ async function load(){const me=await api('/api/socios/me');ME=me;SERVICES=me.ser
   $('svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${esc(s.name)}${s.quote?' — precio exacto por cotizar':' — total '+money(s.total)+', a pagar ahora '+money(s.due)}</option>`).join('');}
  if(me.role==='admin'){$('adminBox').style.display='block';loadUsdt();}
  await refresh();}
-async function loadUsdt(){try{const d=await api('/api/usdt/payments');
- $('usdtPayments').innerHTML=(d.addressConfigured?'':'<p class="err">Dirección USDT no configurada en el servidor (USDT_TRC20_ADDRESS): la página /pago/ no muestra ninguna dirección.</p>')
- +(d.payments.length?'<table><tr><th>Fecha / pedido</th><th>Monto</th><th>Cliente</th><th>TxID</th></tr>'
- +d.payments.map(p=>`<tr><td>${esc(new Date(p.createdAt).toLocaleString('es-MX'))}<br><span class="mut">${esc(p.order||'—')}${p.service?' · '+esc(p.service):''}</span></td>
- <td>${Number(p.amount).toLocaleString('en-US')} USDT<br><span class="mut">TRC-20 · por revisar</span></td>
- <td>${esc(p.name||'—')}<br><span class="mut">${esc(p.contact||'')}${p.comment?'<br>'+esc(p.comment):''}</span></td>
- <td style="word-break:break-all;font-family:monospace;font-size:.82rem">${esc(p.txid)}</td></tr>`).join('')+'</table>'
- :'<span class="mut">Todavía no hay solicitudes USDT.</span>');
- }catch(e){$('usdtPayments').innerHTML='<span class="err">'+esc(e.message)+'</span>';}}
+const USDT_STATUS={pending:'Esperando pago',txid_submitted:'TxID enviado — por revisar',paid:'Pagado confirmado',cancelled:'Cancelado'};
+async function loadUsdt(){
+ try{const [od,pd]=await Promise.all([api('/api/usdt/orders'),api('/api/usdt/payments')]);
+  const warn=od.addressConfigured?'':'<p class="err">Dirección USDT no configurada en el servidor (USDT_TRC20_ADDRESS): la página /pago/ no muestra ninguna dirección.</p>';
+  $('usdtOrders').innerHTML=warn+(od.orders.length?od.orders.map(o=>`<div class="usdt-order">
+   <b>${esc(o.client)}</b> · ${Number(o.amount).toLocaleString('en-US')} USDT · <span class="badge">${esc(USDT_STATUS[o.status]||o.status)}</span><br>
+   <span class="mut">${esc(o.code)} · ${esc(o.service)}${o.contact?' · '+esc(o.contact):''}<br>${esc(new Date(o.createdAt).toLocaleString('es-MX'))} · idioma ${esc(o.lang.toUpperCase())}</span>
+   ${o.txid?'<br>TxID: <span class="mono">'+esc(o.txid)+'</span>':''}
+   <div class="usdt-link">${esc(o.link)}</div>
+   <div class="row"><button class="ghost" onclick="copyText('${esc(o.link)}',this)">Copiar enlace</button>
+   ${o.status==='txid_submitted'?`<button onclick="usdtOrderAction('${o.id}','confirm')">Confirmar pago</button>`:''}
+   ${o.status==='pending'||o.status==='txid_submitted'?`<button class="ghost" style="color:#e07a6a;border-color:#e07a6a" onclick="usdtOrderAction('${o.id}','cancel')">Cancelar pedido</button>`:''}
+   </div></div>`).join(''):'<span class="mut">Todavía no hay pedidos USDT. Crea el primero con el formulario de arriba.</span>');
+  $('usdtPayments').innerHTML=pd.payments.length?pd.payments.map(p=>`<div class="usdt-order">
+   <b>${Number(p.amount).toLocaleString('en-US')} USDT</b> · <span class="badge">TRC-20 · por revisar</span><br>
+   <span class="mut">${esc(new Date(p.createdAt).toLocaleString('es-MX'))} · ${esc(p.order||'—')}${p.service?' · '+esc(p.service):''}</span><br>
+   ${esc(p.name||'—')} · <span class="mut">${esc(p.contact||'')}${p.comment?' · '+esc(p.comment):''}</span><br>
+   TxID: <span class="mono">${esc(p.txid)}</span></div>`).join('')
+   :'<span class="mut">Todavía no hay solicitudes TxID.</span>';
+ }catch(e){$('usdtOrders').innerHTML='<span class="err">'+esc(e.message)+'</span>';
+  $('usdtPayments').innerHTML='';}}
+function copyText(text,btn){navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copiado';})
+ .catch(()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+  ta.select();document.execCommand('copy');ta.remove();btn.textContent='Copiado';});}
+async function createUsdtOrder(){try{
+ const amount=Number(String($('uAmount').value).replace(',','.'));
+ const d=await api('/api/usdt/orders','POST',{client:$('uClient').value,contact:$('uContact').value,
+  service:$('uService').value,amount,lang:$('uLang').value});
+ $('uErr').textContent='';
+ $('uCreated').innerHTML='<p class="ok">Enlace creado para '+esc(d.order.client)+' — '+
+  Number(d.order.amount).toLocaleString('en-US')+' USDT. Envíalo al cliente:</p>'+
+  '<div class="usdt-link">'+esc(d.order.link)+'</div>'+
+  '<div class="row"><button class="ghost" onclick="copyText(\''+esc(d.order.link)+'\',this)">Copiar enlace</button></div>';
+ await loadUsdt();
+}catch(e){$('uErr').textContent=e.message}}
+async function usdtOrderAction(id,action){
+ const msg=action==='confirm'
+  ?'¿Ya verificaste el TxID en la red Tron y el ingreso en BingX? Al confirmar, el enlace queda pagado y deja de aceptar TxID.'
+  :'¿Cancelar este pedido? Su enlace dejará de aceptar pago/TxID.';
+ if(!confirm(msg))return;
+ try{await api('/api/usdt/orders/'+id+'/'+action,'POST',{});await loadUsdt();}
+ catch(e){alert(e.message)}}
 async function refresh(){const d=await api('/api/socios/clients');CLIENTS=d.clients;const t=d.totals;
  $('stats').innerHTML=[['Pagos verificados',money(t.paidTotal)],['Comisión ganada',money(t.commissionEarned)],
   ['Comisión por pagar',money(t.commissionPending)],['Comisión pagada',money(t.commissionPaid)]]

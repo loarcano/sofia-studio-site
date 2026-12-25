@@ -7,6 +7,7 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_FILE = path.join(DATA_DIR, 'socios-db.json');
 const TELNYX_EVENTS_FILE = path.join(DATA_DIR, 'telnyx-whatsapp-events.jsonl');
 const USDT_PAYMENTS_FILE = path.join(DATA_DIR, 'usdt-payments.jsonl');
+const USDT_ORDERS_FILE = path.join(DATA_DIR, 'usdt-orders.json');
 // Receiving address comes ONLY from the server env, verified by Alex in his
 // BingX app before enabling. No address is hard-coded in the site.
 const USDT_TRC20_ADDRESS = /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(String(process.env.USDT_TRC20_ADDRESS||'').trim())
@@ -170,21 +171,48 @@ async function telnyxApi(req,res,url){
   return json(res,404,{error:'No encontrado'});
 }
 
-// USDT (TRC-20) payment claims from the hidden /pago/ page. A claim is NOT
-// a confirmed payment: it is stored for manual verification on-chain and by
-// Alex. Nothing is auto-confirmed and no access/material is auto-released.
+// USDT (TRC-20) one-time payment orders + TxID claims from the hidden
+// /pago/ page. Amount/service for generated links live on the server (the
+// link carries only an unguessable token), so editing the URL cannot change
+// the price. A TxID claim is NOT a confirmed payment: an admin verifies it
+// on-chain / in BingX and confirms manually. Nothing is auto-confirmed.
 const usdtHits = new Map(); // ip -> submit timestamps (1 h window)
 function readUsdtPayments(){
   try{ return fs.readFileSync(USDT_PAYMENTS_FILE,'utf8').split('\n').filter(Boolean)
     .map(line=>{ try{return JSON.parse(line);}catch{return null;} }).filter(Boolean); }
   catch{ return []; }
 }
+function readUsdtOrders(){
+  try{ const d=JSON.parse(fs.readFileSync(USDT_ORDERS_FILE,'utf8'));
+    return Array.isArray(d)?d:[]; }catch{ return []; }
+}
+function saveUsdtOrders(orders){
+  const tmp=USDT_ORDERS_FILE+'.tmp';
+  fs.writeFileSync(tmp,JSON.stringify(orders,null,1));
+  fs.renameSync(tmp,USDT_ORDERS_FILE);
+}
 const cleanText = (v,max)=>String(v||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max);
+const usdtOrderLink = o => BASE+'/pago/?orden='+o.token;
+const pubUsdtOrder = o => ({...o, link:usdtOrderLink(o)});
+function requireAdmin(req,res){
+  const me=readSession(req);
+  if(!me){ json(res,401,{error:'Sesión no iniciada'}); return null; }
+  if(me.role!=='admin'){ json(res,403,{error:'Solo el administrador'}); return null; }
+  return me;
+}
 async function usdtApi(req,res,url){
   const p=url.pathname;
   if(p==='/api/usdt/config' && req.method==='GET')
     return json(res,200,{ok:true,network:'TRC-20 (Tron)',currency:'USDT',
       address: USDT_TRC20_ADDRESS || null});
+  if(p==='/api/usdt/order' && req.method==='GET'){
+    const token=String(url.searchParams.get('orden')||'');
+    const o=readUsdtOrders().find(x=>x.token===token);
+    if(!o) return json(res,404,{error:'order_not_found'});
+    // Public view: only what the payer needs. No client contact exposed.
+    return json(res,200,{ok:true,order:{code:o.code,client:o.client,service:o.service,
+      amount:o.amount,currency:'USDT',network:'TRC-20',lang:o.lang,status:o.status}});
+  }
   if(p==='/api/usdt/submit' && req.method==='POST'){
     const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim();
     const now=Date.now();
@@ -193,28 +221,99 @@ async function usdtApi(req,res,url){
     const b=await body(req);
     const txid=String(b.txid||'').trim().toLowerCase();
     if(!/^[0-9a-f]{64}$/.test(txid)) return json(res,400,{error:'txid_invalid'});
-    const amount=Number(b.amount);
-    if(!Number.isFinite(amount)||amount<=0||amount>1000000) return json(res,400,{error:'amount_invalid'});
     const contact=cleanText(b.contact,160);
     if(!contact) return json(res,400,{error:'contact_required'});
     if(readUsdtPayments().some(x=>x.txid===txid)) return json(res,409,{error:'txid_duplicate'});
+    // Generated one-time order: server amount/service/status win over the URL.
+    let order=null, orders=null;
+    const token=cleanText(b.orderToken,80);
+    if(token){
+      orders=readUsdtOrders();
+      order=orders.find(x=>x.token===token)||null;
+      if(!order) return json(res,404,{error:'order_not_found'});
+      if(order.status==='paid') return json(res,409,{error:'order_paid'});
+      if(order.status==='cancelled') return json(res,409,{error:'order_cancelled'});
+      if(order.status==='txid_submitted') return json(res,409,{error:'order_txid_submitted'});
+      if(order.status!=='pending') return json(res,409,{error:'order_closed'});
+    }
+    const amount=order?order.amount:Number(b.amount);
+    if(!Number.isFinite(amount)||amount<=0||amount>1000000) return json(res,400,{error:'amount_invalid'});
     const record={ id:crypto.randomUUID(), txid,
       amount:Math.round(amount*100)/100, currency:'USDT', network:'TRC-20',
-      order:cleanText(b.order,80), service:cleanText(b.service,200),
-      name:cleanText(b.name,120), contact, comment:cleanText(b.comment,500),
-      lang:['ru','es','en'].includes(b.lang)?b.lang:'ru',
+      order:order?order.code:cleanText(b.order,80),
+      orderId:order?order.id:null,
+      service:order?order.service:cleanText(b.service,200),
+      name:cleanText(b.name,120)||(order?order.client:''),
+      contact, comment:cleanText(b.comment,500),
+      lang:order?order.lang:(['ru','es','en'].includes(b.lang)?b.lang:'ru'),
       status:'pending_manual_review',
       ipHash:crypto.createHash('sha256').update(ip).digest('hex').slice(0,16),
       createdAt:new Date().toISOString() };
     try{ fs.appendFileSync(USDT_PAYMENTS_FILE,JSON.stringify(record)+'\n'); }
     catch(e){ console.error('usdt store failed:',e.message); return json(res,500,{error:'store_failed'}); }
+    if(order){
+      order.status='txid_submitted'; order.txid=txid; order.paymentId=record.id;
+      order.submittedAt=record.createdAt;
+      try{ saveUsdtOrders(orders); }
+      catch(e){ console.error('usdt order save failed:',e.message); }
+    }
     hits.push(now); usdtHits.set(ip,hits);
-    return json(res,201,{ok:true,id:record.id,status:record.status});
+    return json(res,201,{ok:true,id:record.id,status:record.status,
+      orderStatus:order?order.status:null});
+  }
+  if(p==='/api/usdt/orders' && req.method==='GET'){
+    if(!requireAdmin(req,res)) return;
+    return json(res,200,{ok:true,addressConfigured:!!USDT_TRC20_ADDRESS,
+      orders:readUsdtOrders().slice(-200).reverse().map(pubUsdtOrder)});
+  }
+  if(p==='/api/usdt/orders' && req.method==='POST'){
+    if(!requireAdmin(req,res)) return;
+    const b=await body(req);
+    const client=cleanText(b.client,120), service=cleanText(b.service,200);
+    const amount=Number(b.amount);
+    if(!client||!service) return json(res,400,{error:'Faltan cliente o servicio'});
+    if(!Number.isFinite(amount)||amount<=0||amount>1000000)
+      return json(res,400,{error:'Monto USDT no válido'});
+    const orders=readUsdtOrders();
+    const order={ id:crypto.randomUUID(),
+      code:'USDT-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+
+        crypto.randomBytes(3).toString('hex').toUpperCase(),
+      token:crypto.randomBytes(24).toString('base64url'),
+      client, contact:cleanText(b.contact,160), service,
+      amount:Math.round(amount*100)/100, currency:'USDT', network:'TRC-20',
+      lang:['ru','es','en'].includes(b.lang)?b.lang:'ru',
+      status:'pending', txid:null, paymentId:null,
+      createdAt:new Date().toISOString(), submittedAt:null,
+      confirmedAt:null, cancelledAt:null };
+    orders.push(order);
+    try{ saveUsdtOrders(orders); }
+    catch(e){ console.error('usdt order store failed:',e.message);
+      return json(res,500,{error:'store_failed'}); }
+    return json(res,201,{ok:true,order:pubUsdtOrder(order)});
+  }
+  const orderAction=p.match(/^\/api\/usdt\/orders\/([\w-]+)\/(confirm|cancel)$/);
+  if(orderAction && req.method==='POST'){
+    if(!requireAdmin(req,res)) return;
+    const orders=readUsdtOrders();
+    const order=orders.find(x=>x.id===orderAction[1]);
+    if(!order) return json(res,404,{error:'Pedido no encontrado'});
+    if(orderAction[2]==='confirm'){
+      if(order.status==='paid') return json(res,409,{error:'Este pedido ya está confirmado como pagado'});
+      if(order.status!=='txid_submitted')
+        return json(res,409,{error:'Primero el cliente debe enviar el TxID; confirma solo tras verificarlo en Tron/BingX'});
+      order.status='paid'; order.confirmedAt=new Date().toISOString();
+    }else{
+      if(order.status==='paid') return json(res,409,{error:'Un pedido pagado no se puede cancelar'});
+      if(order.status==='cancelled') return json(res,409,{error:'Este pedido ya está cancelado'});
+      order.status='cancelled'; order.cancelledAt=new Date().toISOString();
+    }
+    try{ saveUsdtOrders(orders); }
+    catch(e){ console.error('usdt order save failed:',e.message);
+      return json(res,500,{error:'store_failed'}); }
+    return json(res,200,{ok:true,order:pubUsdtOrder(order)});
   }
   if(p==='/api/usdt/payments' && req.method==='GET'){
-    const me=readSession(req);
-    if(!me) return json(res,401,{error:'Sesión no iniciada'});
-    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
+    if(!requireAdmin(req,res)) return;
     return json(res,200,{ok:true,addressConfigured:!!USDT_TRC20_ADDRESS,
       payments:readUsdtPayments().slice(-200).reverse()});
   }
