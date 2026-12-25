@@ -6,6 +6,11 @@ const DATA_DIR = process.env.DATA_DIR || (fs.existsSync('/data') ? '/data' : pat
 fs.mkdirSync(DATA_DIR, { recursive: true });
 const DB_FILE = path.join(DATA_DIR, 'socios-db.json');
 const TELNYX_EVENTS_FILE = path.join(DATA_DIR, 'telnyx-whatsapp-events.jsonl');
+const USDT_PAYMENTS_FILE = path.join(DATA_DIR, 'usdt-payments.jsonl');
+// Receiving address comes ONLY from the server env, verified by Alex in his
+// BingX app before enabling. No address is hard-coded in the site.
+const USDT_TRC20_ADDRESS = /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(String(process.env.USDT_TRC20_ADDRESS||'').trim())
+  ? String(process.env.USDT_TRC20_ADDRESS).trim() : '';
 const AUDIO_DIR = path.join(DATA_DIR, 'whatsapp-audio');
 fs.mkdirSync(AUDIO_DIR, { recursive: true });
 const SECRET = process.env.SESSION_SECRET || 'dev-secret-change-me';
@@ -161,6 +166,57 @@ async function telnyxApi(req,res,url){
       .map(line=>{ try{return JSON.parse(line);}catch{return null;} }).filter(Boolean); }
     catch{ events=[]; }
     return json(res,200,{ok:true,events});
+  }
+  return json(res,404,{error:'No encontrado'});
+}
+
+// USDT (TRC-20) payment claims from the hidden /pago/ page. A claim is NOT
+// a confirmed payment: it is stored for manual verification on-chain and by
+// Alex. Nothing is auto-confirmed and no access/material is auto-released.
+const usdtHits = new Map(); // ip -> submit timestamps (1 h window)
+function readUsdtPayments(){
+  try{ return fs.readFileSync(USDT_PAYMENTS_FILE,'utf8').split('\n').filter(Boolean)
+    .map(line=>{ try{return JSON.parse(line);}catch{return null;} }).filter(Boolean); }
+  catch{ return []; }
+}
+const cleanText = (v,max)=>String(v||'').replace(/[\u0000-\u001f\u007f]/g,' ').trim().slice(0,max);
+async function usdtApi(req,res,url){
+  const p=url.pathname;
+  if(p==='/api/usdt/config' && req.method==='GET')
+    return json(res,200,{ok:true,network:'TRC-20 (Tron)',currency:'USDT',
+      address: USDT_TRC20_ADDRESS || null});
+  if(p==='/api/usdt/submit' && req.method==='POST'){
+    const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim();
+    const now=Date.now();
+    const hits=(usdtHits.get(ip)||[]).filter(t=>now-t<60*60e3);
+    if(hits.length>=10) return json(res,429,{error:'rate_limited'});
+    const b=await body(req);
+    const txid=String(b.txid||'').trim().toLowerCase();
+    if(!/^[0-9a-f]{64}$/.test(txid)) return json(res,400,{error:'txid_invalid'});
+    const amount=Number(b.amount);
+    if(!Number.isFinite(amount)||amount<=0||amount>1000000) return json(res,400,{error:'amount_invalid'});
+    const contact=cleanText(b.contact,160);
+    if(!contact) return json(res,400,{error:'contact_required'});
+    if(readUsdtPayments().some(x=>x.txid===txid)) return json(res,409,{error:'txid_duplicate'});
+    const record={ id:crypto.randomUUID(), txid,
+      amount:Math.round(amount*100)/100, currency:'USDT', network:'TRC-20',
+      order:cleanText(b.order,80), service:cleanText(b.service,200),
+      name:cleanText(b.name,120), contact, comment:cleanText(b.comment,500),
+      lang:['ru','es','en'].includes(b.lang)?b.lang:'ru',
+      status:'pending_manual_review',
+      ipHash:crypto.createHash('sha256').update(ip).digest('hex').slice(0,16),
+      createdAt:new Date().toISOString() };
+    try{ fs.appendFileSync(USDT_PAYMENTS_FILE,JSON.stringify(record)+'\n'); }
+    catch(e){ console.error('usdt store failed:',e.message); return json(res,500,{error:'store_failed'}); }
+    hits.push(now); usdtHits.set(ip,hits);
+    return json(res,201,{ok:true,id:record.id,status:record.status});
+  }
+  if(p==='/api/usdt/payments' && req.method==='GET'){
+    const me=readSession(req);
+    if(!me) return json(res,401,{error:'Sesión no iniciada'});
+    if(me.role!=='admin') return json(res,403,{error:'Solo el administrador'});
+    return json(res,200,{ok:true,addressConfigured:!!USDT_TRC20_ADDRESS,
+      payments:readUsdtPayments().slice(-200).reverse()});
   }
   return json(res,404,{error:'No encontrado'});
 }
@@ -344,6 +400,7 @@ const server=http.createServer(async (req,res)=>{
       if(!fs.existsSync(fp)) { res.writeHead(404); return res.end(); }
       return serveFile(req,res,fp);
     }
+    if(url.pathname.startsWith('/api/usdt/')) return await usdtApi(req,res,url);
     if(url.pathname.startsWith('/api/socios/')) return await api(req,res,url);
     let fp=path.normalize(path.join(ROOT,decodeURIComponent(url.pathname)));
     if(!fp.startsWith(ROOT)) { res.writeHead(403); return res.end(); }

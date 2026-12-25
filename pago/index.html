@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SOFIA STUDIO — оплата USDT</title>
+<style>
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:#0b0b0d;color:#f4efe6;font-family:Georgia,'Times New Roman',serif}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding:28px clamp(16px,5vw,22px) 64px}
+.brand{letter-spacing:.3em;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}.brand b{color:#c6a15b;font-weight:400}
+.rule{height:1px;background:#c6a15b;margin:16px 0 22px}
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.langs button{background:none;border:1px solid #3a362c;color:#a49c8d;min-width:48px;min-height:44px;padding:9px 13px;font-family:inherit;line-height:1.2;cursor:pointer}
+.langs button.on{border-color:#c6a15b;color:#c6a15b}
+h1{font-weight:400;font-size:clamp(1.65rem,7vw,1.85rem);line-height:1.2;margin:6px 0 8px;overflow-wrap:break-word;text-wrap:balance}
+.lead{color:#a49c8d;line-height:1.55;margin:0 0 22px;overflow-wrap:break-word;text-wrap:pretty}
+.amount{border-top:1px solid #26241f;border-bottom:1px solid #26241f;padding:18px 0;margin-bottom:18px}
+.amount .label{color:#a49c8d;font-size:.9rem;line-height:1.45;letter-spacing:.08em;text-transform:uppercase;overflow-wrap:break-word}
+.amount .value{font-size:clamp(2rem,11vw,2.6rem);color:#c6a15b;line-height:1.15;margin-top:6px;overflow-wrap:anywhere}
+.meta{color:#a49c8d;line-height:1.6;margin:0 0 18px;overflow-wrap:anywhere}.meta b{color:#f4efe6;font-weight:400}
+.warn{border:1px solid #b3543f;background:#17100d;padding:16px clamp(14px,4.5vw,18px);line-height:1.55;margin-bottom:22px;overflow-wrap:break-word;text-wrap:pretty}
+.warn b{color:#e08a6a;font-weight:400}
+.qrwrap{margin:0 0 18px}#qr{display:block;width:min(100%,300px);max-width:100%;height:auto;margin:0 auto;background:#fff}
+.addrlabel{color:#a49c8d;font-size:.9rem;line-height:1.45;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;overflow-wrap:break-word}
+.addr{display:flex;flex-wrap:wrap;column-gap:0;row-gap:2px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(.9rem,4.4vw,1rem);line-height:1.55;border:1px solid #3a362c;background:#111013;padding:14px;overflow:hidden}
+.addr span{white-space:nowrap}
+.noaddr{border:1px solid #3a362c;background:#111013;padding:18px;line-height:1.55;color:#a49c8d;overflow-wrap:break-word}
+button.main{width:100%;min-height:54px;background:#c6a15b;color:#0b0b0d;border:0;padding:16px 18px;font-size:1.05rem;line-height:1.35;font-family:inherit;white-space:normal;overflow-wrap:break-word;cursor:pointer;margin-top:14px}
+button.main:disabled{background:#3a362c;color:#a49c8d;cursor:not-allowed}
+button.ghost{width:100%;min-height:52px;background:none;color:#c6a15b;border:1px solid #c6a15b;padding:14px 18px;font-size:1rem;line-height:1.35;font-family:inherit;white-space:normal;overflow-wrap:break-word;cursor:pointer;margin-top:12px}
+button.ghost:disabled{color:#6f695c;border-color:#3a362c;cursor:not-allowed}
+h2{font-weight:400;font-size:1.35rem;line-height:1.3;margin:34px 0 6px;overflow-wrap:break-word}
+label{display:block;margin:18px 0 7px;color:#a49c8d;font-size:.95rem;line-height:1.45;overflow-wrap:break-word}
+input,textarea{display:block;width:100%;min-width:0;max-width:100%;background:#111013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;padding:14px;font-size:1rem;line-height:1.4;font-family:inherit}
+textarea{resize:vertical}
+input[readonly]{color:#c6a15b;border-color:#6f5a2e;background:#14120e;cursor:not-allowed}
+input:focus,textarea:focus{outline:1px solid #c6a15b;outline-offset:0;border-color:#c6a15b}
+.hint{color:#a49c8d;font-size:.9rem;line-height:1.5;margin-top:7px;overflow-wrap:break-word;text-wrap:pretty}
+.err{color:#e08a8a;line-height:1.5;min-height:1.2em;margin:16px 0 0;overflow-wrap:break-word}
+.ok{border:1px solid #c6a15b;padding:18px;line-height:1.6;display:none;overflow-wrap:break-word}.ok b{color:#c6a15b;font-weight:400}
+.foot{color:#6f695c;font-size:.9rem;line-height:1.6;margin-top:36px;border-top:1px solid #26241f;padding-top:16px;overflow-wrap:anywhere}
+</style></head><body><div class="wrap">
+<div class="langs"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
+<div class="brand">SOFIA <b>STUDIO</b></div><div class="rule"></div>
+<h1 id="t-title"></h1><p class="lead" id="t-lead"></p>
+<div class="amount"><div class="label" id="t-amount-label"></div><div class="value" id="amount-value">—</div></div>
+<p class="meta" id="order-meta"></p>
+<div class="warn" id="t-warn"></div>
+<div id="pay-block">
+<div class="qrwrap"><canvas id="qr" width="600" height="600" aria-label="QR"></canvas></div>
+<div class="addrlabel" id="t-addr-label"></div>
+<div class="addr" id="address">…</div>
+<button type="button" class="ghost" id="copy-btn" disabled></button>
+</div>
+<div class="noaddr" id="no-address" style="display:none"></div>
+<h2 id="t-form-title"></h2><p class="lead" id="t-form-lead"></p>
+<form id="claim-form" novalidate>
+<label for="f-amount" id="t-f-amount"></label><input id="f-amount" inputmode="decimal" autocomplete="off">
+<div class="hint" id="t-f-amount-hint"></div>
+<label for="f-txid" id="t-f-txid"></label><input id="f-txid" autocomplete="off" spellcheck="false" placeholder="64 hex">
+<div class="hint" id="t-f-txid-hint"></div>
+<label for="f-name" id="t-f-name"></label><input id="f-name" autocomplete="name">
+<label for="f-contact" id="t-f-contact"></label><input id="f-contact" autocomplete="off">
+<label for="f-comment" id="t-f-comment"></label><textarea id="f-comment" rows="3"></textarea>
+<p class="err" id="form-err"></p>
+<button type="submit" class="main" id="submit-btn"></button>
+</form>
+<div class="ok" id="done"></div>
+<p class="foot" id="t-foot"></p>
+</div>
+<script>
+// QR encoder (byte mode, ECC M) — self-contained, no external service.
+const QR_ECC_PER_BLOCK=[-1,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26,26,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28,28];
+const QR_NUM_BLOCKS=[-1,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16,17,17,18,20,21,23,25,26,28,29,31,33,35,38,40,43,45,47,49,51];
+function qrRawModules(v){let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36;}return r;}
+function qrDataCodewords(v){return Math.floor(qrRawModules(v)/8)-QR_ECC_PER_BLOCK[v]*QR_NUM_BLOCKS[v];}
+function qrAlignPos(v){if(v===1)return[];const n=Math.floor(v/7)+2;const step=v===32?26:Math.ceil((v*4+4)/(n*2-2))*2;const r=[6];for(let p=v*4+10,i=0;i<n-1;i++,p-=step)r.splice(1,0,p);return r;}
+function qrRsDivisor(deg){const r=new Array(deg).fill(0);r[deg-1]=1;let root=1;
+ for(let i=0;i<deg;i++){for(let j=0;j<r.length;j++){r[j]=qrGfMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1];}root=qrGfMul(root,2);}return r;}
+function qrRsRemainder(data,div){const r=new Array(div.length).fill(0);
+ for(const b of data){const f=b^r.shift();r.push(0);div.forEach((c,i)=>r[i]^=qrGfMul(c,f));}return r;}
+function qrGfMul(x,y){let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);if(((y>>>i)&1)!==0)z^=x;}return z;}
+function qrEncode(text){
+ const bytes=[...new TextEncoder().encode(text)];let ver=1;
+ for(;ver<=40;ver++){const used=4+(ver<=9?8:16)+bytes.length*8;if(used<=qrDataCodewords(ver)*8)break;}
+ if(ver>40)throw new Error('QR: texto demasiado largo');
+ const bits=[];const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>>i)&1);};
+ push(4,4);push(bytes.length,ver<=9?8:16);bytes.forEach(b=>push(b,8));
+ const cap=qrDataCodewords(ver)*8;push(0,Math.min(4,cap-bits.length));
+ while(bits.length%8)bits.push(0);
+ for(let pad=0xEC;bits.length<cap;pad^=0xEC^0x11)push(pad,8);
+ const data=[];for(let i=0;i<bits.length;i+=8)data.push(parseInt(bits.slice(i,i+8).join(''),2));
+ const nb=QR_NUM_BLOCKS[ver],eccLen=QR_ECC_PER_BLOCK[ver],raw=Math.floor(qrRawModules(ver)/8);
+ const numShort=nb-raw%nb,shortLen=Math.floor(raw/nb),div=qrRsDivisor(eccLen),blocks=[];
+ for(let i=0,k=0;i<nb;i++){const len=shortLen-eccLen+(i<numShort?0:1);const blk=data.slice(k,k+len);k+=len;
+  const ecc=qrRsRemainder(blk,div);if(i<numShort)blk.push(0);blocks.push(blk.concat(ecc));}
+ const result=[];
+ for(let i=0;i<blocks[0].length;i++)blocks.forEach((b,j)=>{if(i!==shortLen-eccLen||j>=numShort)result.push(b[i]);});
+ const size=ver*4+17;
+ let modules=Array.from({length:size},()=>new Array(size).fill(null));
+ const set=(x,y,v)=>{if(0<=x&&x<size&&0<=y&&y<size)modules[y][x]=v;};
+ for(let i=0;i<size;i++){set(6,i,i%2===0);set(i,6,i%2===0);}
+ const finder=(cx,cy)=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+   const d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,d!==2&&d!==4);}};
+ finder(3,3);finder(size-4,3);finder(3,size-4);
+ const ap=qrAlignPos(ver);
+ for(const cy of ap)for(const cx of ap){if(modules[cy][cx]!==null)continue;
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1);}
+ const drawFormat=mask=>{const dataBits=mask;let rem=dataBits;
+  for(let i=0;i<10;i++)rem=(rem<<1)^((rem>>>9)*0x537);
+  const b=(dataBits<<10|rem)^0x5412;const bit=i=>((b>>>i)&1)!==0;
+  for(let i=0;i<=5;i++)set(8,i,bit(i));set(8,7,bit(6));set(8,8,bit(7));set(7,8,bit(8));
+  for(let i=9;i<15;i++)set(14-i,8,bit(i));
+  for(let i=0;i<8;i++)set(size-1-i,8,bit(i));
+  for(let i=8;i<15;i++)set(8,size-15+i,bit(i));set(8,size-8,true);};
+ drawFormat(0);
+ if(ver>=7){let rem=ver;for(let i=0;i<12;i++)rem=(rem<<1)^((rem>>>11)*0x1F25);
+  const b=ver<<12|rem;for(let i=0;i<18;i++){const bit=((b>>>i)&1)!==0;
+   set(size-11+i%3,Math.floor(i/3),bit);set(Math.floor(i/3),size-11+i%3,bit);}}
+ let i=0;
+ for(let right=size-1;right>=1;right-=2){if(right===6)right=5;
+  for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){
+   const x=right-j,y=((right+1)&2)===0?size-1-vert:vert;
+   if(modules[y][x]===null){let bit=false;
+    if(i<result.length*8)bit=((result[i>>>3]>>>(7-(i&7)))&1)!==0;
+    modules[y][x]=bit;i++;}}}
+ const maskBit=(mask,x,y)=>{switch(mask){
+   case 0:return (x+y)%2===0;case 1:return y%2===0;case 2:return x%3===0;
+   case 3:return (x+y)%3===0;case 4:return (Math.floor(x/3)+Math.floor(y/2))%2===0;
+   case 5:return x*y%2+x*y%3===0;case 6:return (x*y%2+x*y%3)%2===0;
+   case 7:return ((x+y)%2+x*y%3)%2===0;}};
+ // function modules mask: rebuild template to know which cells are data
+ const isFunc=(()=>{const t=Array.from({length:size},()=>new Array(size).fill(false));
+   // mark by re-deriving: cells set before data placement are function; approximate via finder/timing/format/alignment/version zones
+   for(let k=0;k<size;k++){t[6][k]=true;t[k][6]=true;}
+   const zone=(cx,cy,r)=>{for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+     const x=cx+dx,y=cy+dy;if(0<=x&&x<size&&0<=y&&y<size)t[y][x]=true;}};
+   zone(3,3,4);zone(size-4,3,4);zone(3,size-4,4);
+   for(const cy of ap)for(const cx of ap)if(!(cx<9&&cy<9)&&!(cx>size-10&&cy<9)&&!(cx<9&&cy>size-10))zone(cx,cy,2);
+   for(let k=0;k<9;k++){t[8][k]=true;t[k][8]=true;}
+   for(let k=0;k<8;k++){t[8][size-1-k]=true;t[size-1-k][8]=true;}
+   t[size-8][8]=true;
+   if(ver>=7)for(let k=0;k<6;k++)for(let j=0;j<3;j++){t[k][size-11+j]=true;t[size-11+j][k]=true;}
+   return t;})();
+ let best=null,bestPenalty=Infinity;
+ for(let mask=0;mask<8;mask++){
+  const m=modules.map(row=>row.slice());
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(!isFunc[y][x]&&maskBit(mask,x,y))m[y][x]=!m[y][x];
+  const saved=modules;modules=m;drawFormat(mask);const pen=qrPenalty(m);modules=saved;
+  if(pen<bestPenalty){bestPenalty=pen;best=m;}}
+ return best;
+}
+function qrPenalty(m){const size=m.length;let result=0;
+ const runHistory=new Array(7).fill(0);
+ const penaltyRuns=()=>{let n=runHistory[1];const core=n>0&&runHistory[2]===n&&runHistory[3]===n*3&&runHistory[4]===n&&runHistory[5]===n;
+  return (core&&runHistory[0]>=n*4&&runHistory[6]>=n?40:0)+(core&&runHistory[6]>=n*4&&runHistory[0]>=n?40:0);};
+ const addRun=(len)=>{if(runHistory[0]===0)len+=size;runHistory.pop();runHistory.unshift(len);};
+ for(let y=0;y<size;y++){let color=false,run=0;runHistory.fill(0);
+  for(let x=0;x<size;x++){if(m[y][x]===color){run++;if(run===5)result+=3;else if(run>5)result++;}
+   else{addRun(run);if(!color)result+=penaltyRuns();color=m[y][x];run=1;}}
+  result+=qrTerminateRuns(color,run,runHistory,size,penaltyRuns,addRun);}
+ for(let x=0;x<size;x++){let color=false,run=0;runHistory.fill(0);
+  for(let y=0;y<size;y++){if(m[y][x]===color){run++;if(run===5)result+=3;else if(run>5)result++;}
+   else{addRun(run);if(!color)result+=penaltyRuns();color=m[y][x];run=1;}}
+  result+=qrTerminateRuns(color,run,runHistory,size,penaltyRuns,addRun);}
+ for(let y=0;y<size-1;y++)for(let x=0;x<size-1;x++)
+  if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])result+=3;
+ let dark=0;m.forEach(r=>r.forEach(c=>{if(c)dark++;}));
+ const total=size*size,k=Math.ceil(Math.abs(dark*20-total*10)/total)-1;
+ result+=k*10;return result;}
+function qrTerminateRuns(color,run,runHistory,size,penaltyRuns,addRun){
+ let result=0;
+ if(color){addRun(run);run=0;}
+ run+=size;addRun(run);result+=penaltyRuns();
+ return result;}
+function qrDraw(canvas,text,px){const m=qrEncode(text),size=m.length,border=4;
+ const scale=Math.max(1,Math.floor(px/(size+border*2))),dim=(size+border*2)*scale;
+ canvas.width=dim;canvas.height=dim;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,dim,dim);ctx.fillStyle='#000';
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++)if(m[y][x])
+  ctx.fillRect((x+border)*scale,(y+border)*scale,scale,scale);
+ return canvas;}
+
+
+const I18N={
+ru:{title:'Оплата USDT',lead:'Оплатите заказ в USDT и отправьте нам TxID перевода ниже. Мы проверяем каждый платёж вручную.',amountLabel:'Сумма к оплате',order:'Заказ',service:'Услуга',warn:'<b>Только сеть TRC-20 (Tron).</b> Отправка в другой сети (ERC-20, BEP-20 и т.д.) приведёт к потере средств — вернуть такой перевод невозможно.',addrLabel:'Адрес кошелька · USDT TRC-20',copy:'Скопировать адрес',copied:'Адрес скопирован',noAddress:'Адрес кошелька скоро появится на этой странице. Пока напишите нам в том же чате, где вы получили эту ссылку, — мы подтвердим реквизиты лично. Не отправляйте деньги на адрес из других источников.',formTitle:'После оплаты',formLead:'Укажите TxID перевода и контакт, по которому мы напишем вам после проверки.',fAmount:'Сумма отправленного USDT',fAmountHint:'Укажите фактическую сумму перевода.',fAmountHintLocked:'Сумма задана в ссылке вашего заказа и не меняется.',fTxid:'TxID перевода (Tron)',fTxidHint:'64 символа: цифры и буквы a–f. Его видно в истории перевода вашего кошелька или биржи.',fName:'Ваше имя',fContact:'Контакт для ответа (Telegram, WhatsApp или email) *',fComment:'Комментарий (необязательно)',submit:'Отправить TxID на проверку',sending:'Отправляем…',done:'<b>Получили, проверяем вручную.</b><br>Как только платёж подтвердится, мы напишем вам по указанному контакту. Чистый материал без водяного знака отправим после подтверждения оплаты.',foot:'SOFIA STUDIO · sofiastudio.agency<br>Эта страница открывается только по личной ссылке из вашего заказа.',errTxid:'Проверьте TxID: нужно ровно 64 символа (0–9, a–f).',errAmount:'Укажите сумму больше нуля.',errContact:'Укажите контакт, чтобы мы могли ответить.',errDup:'Этот TxID уже был отправлен ранее. Если это ваш платёж — он уже на проверке, второй раз отправлять не нужно.',errRate:'Слишком много отправок. Подождите немного и попробуйте снова.',errNet:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.'},
+es:{title:'Pago con USDT',lead:'Paga tu pedido en USDT y envíanos abajo el TxID de la transferencia. Revisamos cada pago manualmente.',amountLabel:'Monto a pagar',order:'Pedido',service:'Servicio',warn:'<b>Solo red TRC-20 (Tron).</b> Enviar por otra red (ERC-20, BEP-20, etc.) significa perder los fondos: esa transferencia no se puede recuperar.',addrLabel:'Dirección de la cartera · USDT TRC-20',copy:'Copiar dirección',copied:'Dirección copiada',noAddress:'La dirección de la cartera aparecerá pronto en esta página. Mientras tanto escríbenos en el mismo chat donde recibiste este enlace y te confirmamos los datos personalmente. No envíes dinero a una dirección de otra fuente.',formTitle:'Después de pagar',formLead:'Indica el TxID de la transferencia y un contacto para escribirte tras la revisión.',fAmount:'Monto enviado en USDT',fAmountHint:'Indica el monto real de la transferencia.',fAmountHintLocked:'El monto viene fijado en el enlace de tu pedido y no se puede cambiar.',fTxid:'TxID de la transferencia (Tron)',fTxidHint:'64 caracteres: dígitos y letras a–f. Está en el historial de tu cartera o exchange.',fName:'Tu nombre',fContact:'Contacto para responderte (Telegram, WhatsApp o email) *',fComment:'Comentario (opcional)',submit:'Enviar TxID para revisión',sending:'Enviando…',done:'<b>Recibido, lo revisamos manualmente.</b><br>En cuanto el pago se confirme, te escribiremos al contacto indicado. El material limpio, sin marca de agua, se envía después de confirmar el pago.',foot:'SOFIA STUDIO · sofiastudio.agency<br>Esta página se abre solo con el enlace personal de tu pedido.',errTxid:'Revisa el TxID: deben ser exactamente 64 caracteres (0–9, a–f).',errAmount:'Indica un monto mayor que cero.',errContact:'Indica un contacto para poder responderte.',errDup:'Este TxID ya fue enviado antes. Si es tu pago, ya está en revisión; no hace falta enviarlo otra vez.',errRate:'Demasiados envíos. Espera un poco e inténtalo de nuevo.',errNet:'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.'},
+en:{title:'Pay with USDT',lead:'Pay for your order in USDT and send us the transfer TxID below. We verify every payment manually.',amountLabel:'Amount to pay',order:'Order',service:'Service',warn:'<b>TRC-20 (Tron) network only.</b> Sending on another network (ERC-20, BEP-20, etc.) means the funds are lost — such a transfer cannot be recovered.',addrLabel:'Wallet address · USDT TRC-20',copy:'Copy address',copied:'Address copied',noAddress:'The wallet address will appear on this page shortly. Meanwhile, message us in the same chat where you received this link and we will confirm the details personally. Do not send money to an address from any other source.',formTitle:'After paying',formLead:'Enter the transfer TxID and a contact where we can reach you after verification.',fAmount:'Amount sent in USDT',fAmountHint:'Enter the actual amount you sent.',fAmountHintLocked:'The amount is fixed in your order link and cannot be changed.',fTxid:'Transfer TxID (Tron)',fTxidHint:'64 characters: digits and letters a–f. You can find it in your wallet or exchange history.',fName:'Your name',fContact:'Contact for our reply (Telegram, WhatsApp or email) *',fComment:'Comment (optional)',submit:'Send TxID for verification',sending:'Sending…',done:'<b>Received — we are verifying it manually.</b><br>Once the payment is confirmed, we will message you at the contact you gave. The clean material without a watermark is sent after payment confirmation.',foot:'SOFIA STUDIO · sofiastudio.agency<br>This page opens only via the personal link from your order.',errTxid:'Check the TxID: exactly 64 characters (0–9, a–f).',errAmount:'Enter an amount greater than zero.',errContact:'Enter a contact so we can reply.',errDup:'This TxID was already submitted. If it is your payment, it is already being verified — no need to send it again.',errRate:'Too many submissions. Please wait a little and try again.',errNet:'Could not send. Check your connection and try again.'}};
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const clean=(v,max)=>String(v||'').replace(/[<>&"']/g,'').trim().slice(0,max);
+const order=clean(params.get('orden'),80),service=clean(params.get('servicio'),200);
+const montoRaw=parseFloat(String(params.get('monto')||'').replace(',','.'));
+const monto=Number.isFinite(montoRaw)&&montoRaw>0&&montoRaw<=1000000?Math.round(montoRaw*100)/100:null;
+let lang=['ru','es','en'].includes(params.get('lang'))?params.get('lang'):'ru';
+let walletAddress=null;
+function applyLang(){const t=I18N[lang];document.documentElement.lang=lang;
+document.querySelectorAll('.langs button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+$('t-title').textContent=t.title;$('t-lead').textContent=t.lead;$('t-amount-label').textContent=t.amountLabel;
+$('amount-value').textContent=monto?monto.toLocaleString('en-US',{minimumFractionDigits:monto%1?2:0,maximumFractionDigits:2})+' USDT':'USDT';
+const meta=[];if(order)meta.push(t.order+': <b></b>');if(service)meta.push(t.service+': <b></b>');
+$('order-meta').innerHTML=meta.join('<br>');const bolds=$('order-meta').querySelectorAll('b');let i=0;
+if(order)bolds[i++].textContent=order;if(service)bolds[i++].textContent=service;
+$('order-meta').style.display=meta.length?'block':'none';
+$('t-warn').innerHTML=t.warn;$('t-addr-label').textContent=t.addrLabel;$('copy-btn').textContent=t.copy;
+$('no-address').textContent=t.noAddress;$('t-form-title').textContent=t.formTitle;$('t-form-lead').textContent=t.formLead;
+$('t-f-amount').textContent=t.fAmount;$('t-f-amount-hint').textContent=monto?t.fAmountHintLocked:t.fAmountHint;
+$('t-f-txid').textContent=t.fTxid;$('t-f-txid-hint').textContent=t.fTxidHint;
+$('t-f-name').textContent=t.fName;$('t-f-contact').textContent=t.fContact;$('t-f-comment').textContent=t.fComment;
+$('submit-btn').textContent=t.submit;$('t-foot').innerHTML=t.foot;}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;
+const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u);applyLang();}));
+if(monto){$('f-amount').value=monto;$('f-amount').readOnly=true;$('f-amount').setAttribute('aria-readonly','true');}
+applyLang();
+fetch('/api/usdt/config').then(r=>r.json()).then(cfg=>{
+walletAddress=cfg&&cfg.address?cfg.address:null;
+if(walletAddress){const mid=Math.ceil(walletAddress.length/2);
+$('address').innerHTML='<span></span><span></span>';
+$('address').children[0].textContent=walletAddress.slice(0,mid);
+$('address').children[1].textContent=walletAddress.slice(mid);
+$('copy-btn').disabled=false;
+try{qrDraw($('qr'),walletAddress,600);}catch(e){$('qr').style.display='none';}}
+else{$('pay-block').style.display='none';$('no-address').style.display='block';$('copy-btn').disabled=true;}
+}).catch(()=>{$('pay-block').style.display='none';$('no-address').style.display='block';$('copy-btn').disabled=true;});
+$('copy-btn').addEventListener('click',async()=>{if(!walletAddress)return;
+try{await navigator.clipboard.writeText(walletAddress);}catch(e){
+const ta=document.createElement('textarea');ta.value=walletAddress;document.body.appendChild(ta);ta.select();
+document.execCommand('copy');ta.remove();}
+$('copy-btn').textContent=I18N[lang].copied;
+setTimeout(()=>{$('copy-btn').textContent=I18N[lang].copy;},2500);});
+$('claim-form').addEventListener('submit',async ev=>{ev.preventDefault();
+const t=I18N[lang],err=$('form-err');err.textContent='';
+const txid=$('f-txid').value.trim().toLowerCase();
+const amount=monto||parseFloat(String($('f-amount').value).replace(',','.'));
+const contact=$('f-contact').value.trim();
+if(!/^[0-9a-f]{64}$/.test(txid)){err.textContent=t.errTxid;$('f-txid').focus();return;}
+if(!Number.isFinite(amount)||amount<=0){err.textContent=t.errAmount;$('f-amount').focus();return;}
+if(!contact){err.textContent=t.errContact;$('f-contact').focus();return;}
+const btn=$('submit-btn');btn.disabled=true;btn.textContent=t.sending;
+try{const r=await fetch('/api/usdt/submit',{method:'POST',headers:{'Content-Type':'application/json'},
+body:JSON.stringify({txid,amount,order,service,lang,name:$('f-name').value.trim(),contact,comment:$('f-comment').value.trim()})});
+const d=await r.json().catch(()=>({}));
+if(!r.ok){err.textContent=d.error==='txid_duplicate'?t.errDup:d.error==='rate_limited'?t.errRate:
+d.error==='txid_invalid'?t.errTxid:d.error==='contact_required'?t.errContact:
+d.error==='amount_invalid'?t.errAmount:t.errNet;
+btn.disabled=false;btn.textContent=t.submit;return;}
+$('claim-form').style.display='none';const done=$('done');done.innerHTML=t.done;done.style.display='block';
+done.scrollIntoView({behavior:'smooth',block:'center'});
+}catch(e){err.textContent=t.errNet;btn.disabled=false;btn.textContent=t.submit;}});
+</script></body></html>

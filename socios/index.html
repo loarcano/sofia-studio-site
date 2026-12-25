@@ -66,6 +66,9 @@ a{color:#c6a15b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   <label>Contraseña inicial</label><input id="apw">
   <button onclick="addAgent()">Crear socio</button><p id="aerr" class="err"></p><p id="aok" class="ok"></p>
   <h2>Socios</h2><div id="agents"></div>
+  <h2>Pagos USDT (TRC-20) por revisar</h2>
+  <p class="mut">Solicitudes de la página oculta /pago/. Nada se confirma solo: verifica el TxID en la red Tron y en BingX antes de entregar material limpio.</p>
+  <div id="usdtPayments"><span class="mut">Cargando…</span></div>
  </div>
  <div class="card"><h2>Clientes</h2><div id="clients"></div></div>
  <div class="card"><h2>Cambiar contraseña</h2>
@@ -220,8 +223,17 @@ async function load(){const me=await api('/api/socios/me');ME=me;SERVICES=me.ser
    $('bok').textContent='Datos guardados. Tu comisión se transfiere a esta CLABE.';}
   $('needs').innerHTML=NEEDS.map(n=>`<label class="need"><input type="checkbox" class="needChk" value="${n.id}">${esc(n.name)}</label>`).join('');
   $('svc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${esc(s.name)}${s.quote?' — precio exacto por cotizar':' — total '+money(s.total)+', a pagar ahora '+money(s.due)}</option>`).join('');}
- if(me.role==='admin')$('adminBox').style.display='block';
+ if(me.role==='admin'){$('adminBox').style.display='block';loadUsdt();}
  await refresh();}
+async function loadUsdt(){try{const d=await api('/api/usdt/payments');
+ $('usdtPayments').innerHTML=(d.addressConfigured?'':'<p class="err">Dirección USDT no configurada en el servidor (USDT_TRC20_ADDRESS): la página /pago/ no muestra ninguna dirección.</p>')
+ +(d.payments.length?'<table><tr><th>Fecha / pedido</th><th>Monto</th><th>Cliente</th><th>TxID</th></tr>'
+ +d.payments.map(p=>`<tr><td>${esc(new Date(p.createdAt).toLocaleString('es-MX'))}<br><span class="mut">${esc(p.order||'—')}${p.service?' · '+esc(p.service):''}</span></td>
+ <td>${Number(p.amount).toLocaleString('en-US')} USDT<br><span class="mut">TRC-20 · por revisar</span></td>
+ <td>${esc(p.name||'—')}<br><span class="mut">${esc(p.contact||'')}${p.comment?'<br>'+esc(p.comment):''}</span></td>
+ <td style="word-break:break-all;font-family:monospace;font-size:.82rem">${esc(p.txid)}</td></tr>`).join('')+'</table>'
+ :'<span class="mut">Todavía no hay solicitudes USDT.</span>');
+ }catch(e){$('usdtPayments').innerHTML='<span class="err">'+esc(e.message)+'</span>';}}
 async function refresh(){const d=await api('/api/socios/clients');CLIENTS=d.clients;const t=d.totals;
  $('stats').innerHTML=[['Pagos verificados',money(t.paidTotal)],['Comisión ganada',money(t.commissionEarned)],
   ['Comisión por pagar',money(t.commissionPending)],['Comisión pagada',money(t.commissionPaid)]]
