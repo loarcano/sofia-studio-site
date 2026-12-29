@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /pago/
-Disallow: /socios/
 Sitemap: https://sofiastudio.agency/sitemap.xml
