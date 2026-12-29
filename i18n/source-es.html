@@ -515,6 +515,41 @@ header,.tabbar{background-color:#0b0b0d}
 .hero h2 em{font-style:italic;color:#c6a15b}
 @media(max-width:759px){.variant-a{min-height:calc(100svh - 130px)}.va-photo{height:68%;bottom:auto}.va-shade{background:linear-gradient(180deg,rgba(11,11,13,.35),transparent 24%,rgba(11,11,13,.55) 52%,#0b0b0d 68%)}.va-inner{padding-bottom:22px}.variant-a h1{font-size:2.28rem;margin:8px 0 10px}.va-sub{font-size:.96rem;line-height:1.42;margin-bottom:14px}.va-prices{margin-bottom:11px}.va-prices div{padding:9px 8px}.va-main{padding:14px}.va-note{margin-top:9px}}
 @media(min-width:760px){.va-prices{grid-template-columns:repeat(5,1fr)}.va-prices div:nth-child(n+3){border-top:0}.va-prices div+div{border-left:1px solid #37321f}.va-actions{flex-direction:row;align-items:center}.va-main{padding-inline:30px}.va-wa{align-self:center}}
+/* ===== Antislop hybrid B+C+A (Alex, 20 Dec 2026) — restored 29 Dec 2026: this block lived inside Demos next to the reel wheel and was lost when the wheel moved to the Video screen ===== */
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
+.hero .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:540px;margin-top:6px}
+.hero .facts span{border:1px solid #37321f;background:rgba(201,162,39,.07);border-radius:999px;padding:8px 10px;font-size:.86rem;text-align:center;color:#cfc7b8}
+.hero .facts b{color:#e6c65c}
+.phone{width:min(310px,86vw);margin:0 auto;border:2px solid #8a6d1f;border-radius:34px;padding:12px;background:#14120e;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.phone .phone-screen{background:#f7f0df;color:#241a04;border-radius:24px;overflow:hidden}
+.phone .bar{background:#1c1710;color:#f4efe6;padding:12px 16px;font-weight:800}
+.phone .bar span{color:#e6c65c}
+.phone .item{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid #e3d7bd}
+.phone .item b{color:#8a5a12;white-space:nowrap}
+.phone a.order{display:block;margin:14px;background:#1faa55;color:#fff;text-align:center;font-weight:800;padding:13px;border-radius:12px;border:0}
+.demo-note{text-align:center;color:#b8b0a0;font-size:.88rem;margin:14px 0 0}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.proof-card{display:block;text-decoration:none;color:inherit;background:#171512;border:1px solid #2e2a20;border-radius:16px;padding:22px}
+.proof-card.forja{border-left:4px solid #c47b4a}.proof-card.idiomas{border-left:4px solid #c9a227}
+.proof-card .tag{color:#c6a15b;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.proof-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.45rem;margin:10px 0 8px;color:#f4efe6}
+.proof-card p{color:#b8b0a0;margin:0}.proof-card .num{color:#e6c65c;font-weight:800}
+.proof-card .go{color:#e6c65c;font-weight:800;margin-top:16px;display:block}
+.ladder{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:28px}
+.ladder .price{border:1px solid #2e2a20;border-radius:18px;padding:26px;background:#121110}
+.ladder .price.main{border-color:#c9a227;background:linear-gradient(180deg,rgba(201,162,39,.12),#121110)}
+.ladder .price h3{margin:0 0 6px;color:#f4efe6}
+.ladder .amount{font-family:Georgia,serif;font-size:2rem;color:#e6c65c}
+.ladder .price p,.ladder .price li{color:#b8b0a0}
+.ladder .price ul{padding-left:18px;margin:14px 0 0}
+.contact-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px;max-width:520px}
+.contact-facts span{border:1px solid #37321f;background:rgba(201,162,39,.07);border-radius:999px;padding:8px 10px;font-size:.86rem;text-align:center;color:#cfc7b8}
+.contact-facts b{color:#e6c65c}
+.contact-facts .wide{grid-column:1/-1}
+.sofia-line{font-family:Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.1rem);color:#f4efe6;margin:8px 0 4px}
+.sofia-line em{color:#e6c65c}
+@media(max-width:860px){.hero-grid,.proof-grid,.ladder{grid-template-columns:1fr}.hero .facts{max-width:none}}
+.home-sec,.hero,.screen-head{scroll-margin-top:86px}
 </style>
 </head>
 <body>
