@@ -494,7 +494,7 @@ header,.tabbar{background-color:#0b0b0d}
 /* ===== Variante A: Sofia como primer pantalla (Alex, 21 Dec 2026) ===== */
 .variant-a{position:relative;min-height:calc(100svh - 66px);display:flex;background:#0b0b0d;color:#f4efe6;overflow:hidden;border-bottom:1px solid #26241f}
 .va-photo{position:absolute;inset:0}
-.va-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 18%}
+.va-photo picture{display:block;width:100%;height:100%}.va-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% 18%}
 .va-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,13,.42),transparent 28%,transparent 40%,rgba(11,11,13,.88) 70%,#0b0b0d)}
 .va-inner{position:relative;z-index:1;display:flex;align-items:flex-end;padding-top:28px;padding-bottom:30px}
 .va-bottom{max-width:720px;width:100%}
@@ -513,7 +513,7 @@ header,.tabbar{background-color:#0b0b0d}
 .va-note{color:#cfc7b8;font-size:.85rem;margin:12px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.8)}
 .hero h2{font-size:clamp(2.55rem,6vw,4.3rem);margin:20px 0 24px;max-width:14ch;line-height:1.08;font-family:Georgia,'Times New Roman',serif;font-weight:400}
 .hero h2 em{font-style:italic;color:#c6a15b}
-@media(max-width:759px){.variant-a{min-height:calc(100svh - 130px)}.va-photo{height:68%;bottom:auto}.va-shade{background:linear-gradient(180deg,rgba(11,11,13,.35),transparent 24%,rgba(11,11,13,.55) 52%,#0b0b0d 68%)}.va-inner{padding-bottom:22px}.variant-a h1{font-size:2.28rem;margin:8px 0 10px}.va-sub{font-size:.96rem;line-height:1.42;margin-bottom:14px}.va-prices{margin-bottom:11px}.va-prices div{padding:9px 8px}.va-main{padding:14px}.va-note{margin-top:9px}}
+@media(max-width:759px){.variant-a{min-height:calc(100svh - 130px)}.va-photo{height:68%;bottom:auto}.va-photo img{object-position:50% 12%}.va-shade{background:linear-gradient(180deg,rgba(11,11,13,.35),transparent 24%,rgba(11,11,13,.55) 52%,#0b0b0d 68%)}.va-inner{padding-bottom:22px}.variant-a h1{font-size:2.28rem;margin:8px 0 10px}.va-sub{font-size:.96rem;line-height:1.42;margin-bottom:14px}.va-prices{margin-bottom:11px}.va-prices div{padding:9px 8px}.va-main{padding:14px}.va-note{margin-top:9px}}
 @media(min-width:760px){.va-prices{grid-template-columns:repeat(5,1fr)}.va-prices div:nth-child(n+3){border-top:0}.va-prices div+div{border-left:1px solid #37321f}.va-actions{flex-direction:row;align-items:center}.va-main{padding-inline:30px}.va-wa{align-self:center}}
 /* ===== Antislop hybrid B+C+A (Alex, 20 Dec 2026) — restored 29 Dec 2026: this block lived inside Demos next to the reel wheel and was lost when the wheel moved to the Video screen ===== */
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
@@ -587,7 +587,7 @@ header,.tabbar{background-color:#0b0b0d}
 <!-- ================= 1 · INICIO ================= -->
 <section class="screen" id="screen-inicio" aria-label="Inicio">
   <div class="variant-a">
-    <div class="va-photo"><img src="/sofia-hero-hq-v2.jpg" alt="Sofía creando una página web en su computadora" width="2048" height="1152" fetchpriority="high"></div>
+    <div class="va-photo"><picture><source media="(max-width:759px)" srcset="/sofia-hero-desk-mobile-v3.jpg"><img src="/sofia-hero-desk-v3.jpg" alt="Sofía creando una página web en su computadora" width="2048" height="1152" fetchpriority="high"></picture></div>
     <div class="va-shade" aria-hidden="true"></div>
     <div class="wrap va-inner"><div class="va-bottom">
       <h1>Yo hago tu página. <em>Tú recibes los pedidos.</em></h1>
@@ -692,7 +692,7 @@ header,.tabbar{background-color:#0b0b0d}
 
   <div class="wrap sofia-hero">
     <p class="hola">Hola, soy Sofía</p>
-    <figure><img src="sofia-hero-v2.jpg" alt="Sofía creando una página web en su computadora" width="1600" height="900" loading="lazy"></figure>
+    <figure><img src="sofia-hero-desk-v3.jpg" alt="Sofía creando una página web en su computadora" width="2048" height="1152" loading="lazy"></figure>
   </div>
 
   <div class="wrap home-sec">
