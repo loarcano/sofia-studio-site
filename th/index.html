@@ -1514,5 +1514,132 @@ header,.tabbar{background-color:#0b0b0d}
   render();
 })();
 </script>
+<!-- ===== Panel flotante: Precios · Opiniones (aprobado por Alex, 29 dic 2026) ===== -->
+<style>
+.ss-fab{position:fixed;right:16px;bottom:calc(96px + var(--safe-b,0px));z-index:90;
+  background:linear-gradient(135deg,#e6c65c,#c9a227);color:#161006;border:1px solid #e6c65c;
+  border-radius:999px;padding:14px 20px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;
+  box-shadow:0 14px 34px rgba(201,162,39,.40);min-height:52px}
+.ss-fab:hover{filter:brightness(1.06)}
+.ss-fab:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ss-backdrop{position:fixed;inset:0;z-index:118;background:rgba(5,4,8,.55);
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.ss-backdrop.open{opacity:1;pointer-events:auto}
+.ss-panel{position:fixed;top:14px;bottom:14px;left:14px;right:14px;z-index:120;
+  max-width:860px;margin-inline:auto;
+  background:rgba(21,17,14,.98);color:#f4efe6;border:1px solid #c9a227;border-radius:24px;
+  box-shadow:0 28px 70px rgba(0,0,0,.65);padding:22px;box-sizing:border-box;overflow:auto;
+  opacity:0;pointer-events:none;transform:translateY(16px) scale(.985);transition:opacity .3s,transform .3s;
+  font-family:inherit}
+.ss-panel.open{opacity:1;pointer-events:auto;transform:none}
+.ss-panel h3{color:#e6c65c;margin:0 44px 14px 0;font-size:1.35rem}
+.ss-panel h4{color:#e6c65c;margin:22px 0 10px;font-size:1.1rem}
+.ss-panel p{margin:9px 0;line-height:1.5}
+.ss-panel .ss-muted{color:#b8b0a0;font-size:.92rem}
+.ss-panel hr{border:0;border-top:1px solid rgba(201,162,39,.35);margin:20px 0 4px}
+.ss-close{position:sticky;top:0;float:right;background:rgba(21,17,14,.9);color:#f4efe6;
+  border:1px solid rgba(244,239,230,.45);border-radius:999px;width:42px;height:42px;
+  font-size:1.05rem;cursor:pointer;z-index:2}
+.ss-close:focus-visible,.ss-btn:focus-visible{outline:3px solid #e6c65c;outline-offset:2px}
+.ss-btn{display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none;
+  border:0;border-radius:14px;padding:15px;font:inherit;font-weight:800;cursor:pointer;margin-top:12px;min-height:52px}
+.ss-btn-wa{background:#25d366;color:#0d2417}
+.ss-btn-gold{background:linear-gradient(135deg,#e6c65c,#c9a227);color:#161006}
+.ss-btn-ghost{background:transparent;color:#e6c65c;border:1px solid #c9a227}
+.ss-review{background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.35);
+  border-radius:16px;padding:14px 16px;margin:10px 0}
+.ss-review b{color:#e6c65c}
+.ss-pdf-wrap{display:none;flex-direction:column;height:100%}
+.ss-pdf-wrap.open{display:flex}
+.ss-pdf-frame{flex:1;width:100%;min-height:0;border:1px solid rgba(201,162,39,.45);
+  border-radius:16px;background:#fff}
+.ss-back{align-self:flex-start;background:transparent;color:#e6c65c;border:1px solid #c9a227;
+  border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:14px;min-height:46px}
+@media (max-width:900px){.ss-fab{bottom:calc(96px + var(--safe-b,0px))}}
+</style>
+
+<button class="ss-fab" id="ssFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ssPanel">✦ ราคา · รีวิว</button>
+<div class="ss-backdrop" id="ssBackdrop"></div>
+
+<section class="ss-panel" id="ssPanel" role="dialog" aria-modal="true" aria-labelledby="ssPanelTitle" hidden>
+  <div id="ssPanelMain">
+    <button class="ss-close" id="ssClose" type="button" aria-label="ปิด">✕</button>
+    <h3 id="ssPanelTitle">ราคา · SOFIA STUDIO</h3>
+    <p>📸 <b>ภาพถ่าย:</b> เริ่มที่ $2.50</p>
+    <p>🎬 <b>วิดีโอ:</b> เริ่มที่ $25</p>
+    <p>🌐 <b>เว็บไซต์:</b> เริ่มที่ $150</p>
+    <p>🛒 <b>ร้านค้าออนไลน์:</b> เริ่มที่ $450</p>
+    <p>📱 <b>แอป Android:</b> เริ่มที่ $2,222</p>
+    <button class="ss-btn ss-btn-ghost" id="ssOpenPdf" type="button">📄 รายการราคาภาพและวิดีโอ (PDF)</button>
+
+    <hr>
+    <h4>⭐ รีวิว</h4>
+    <div class="ss-review"><b>“ยอดเยี่ยม!”</b> — Dmitrii, UAE</div>
+    <p class="ss-muted">เราเพิ่มรีวิวใหม่จากลูกค้าอย่างต่อเนื่อง</p>
+
+    <a class="ss-btn ss-btn-wa" href="https://wa.me/527701050555?text=Hello%2C%20SOFIA%20STUDIO." target="_blank" rel="noopener">WhatsApp</a>
+    <a class="ss-btn ss-btn-gold" href="https://wa.me/527701050555?text=Hello%2C%20SOFIA%20STUDIO.%20Free%20demo." target="_blank" rel="noopener">ขอเดโมฟรี</a>
+  </div>
+
+  <div class="ss-pdf-wrap" id="ssPdfWrap">
+    <button class="ss-back" id="ssBack" type="button">← กลับไปที่ราคา</button>
+    <iframe class="ss-pdf-frame" id="ssPdfFrame" title="📄 รายการราคาภาพและวิดีโอ (PDF)"></iframe>
+    <p class="ss-muted">ไม่เห็นเอกสาร? <a href="/precios-foto-video.pdf" target="_blank" rel="noopener" style="color:#e6c65c">เปิดในแท็บใหม่</a>.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var fab = document.getElementById("ssFab");
+  var panel = document.getElementById("ssPanel");
+  var backdrop = document.getElementById("ssBackdrop");
+  var closeBtn = document.getElementById("ssClose");
+  var main = document.getElementById("ssPanelMain");
+  var pdfWrap = document.getElementById("ssPdfWrap");
+  var pdfFrame = document.getElementById("ssPdfFrame");
+  var pdfLoaded = false;
+
+  function openPanel(){
+    panel.hidden = false;
+    requestAnimationFrame(function(){
+      panel.classList.add("open");
+      backdrop.classList.add("open");
+    });
+    fab.setAttribute("aria-expanded","true");
+    document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function closePanel(){
+    panel.classList.remove("open");
+    backdrop.classList.remove("open");
+    fab.setAttribute("aria-expanded","false");
+    document.body.style.overflow = "";
+    setTimeout(function(){ panel.hidden = true; showMain(); }, 320);
+    fab.focus();
+  }
+  function showMain(){
+    pdfWrap.classList.remove("open");
+    main.style.display = "";
+    panel.scrollTop = 0;
+  }
+  function showPdf(){
+    if (!pdfLoaded){ pdfFrame.src = "/precios-foto-video.pdf"; pdfLoaded = true; }
+    main.style.display = "none";
+    pdfWrap.classList.add("open");
+    panel.scrollTop = 0;
+    document.getElementById("ssBack").focus();
+  }
+
+  fab.addEventListener("click", openPanel);
+  closeBtn.addEventListener("click", closePanel);
+  backdrop.addEventListener("click", closePanel);
+  document.getElementById("ssOpenPdf").addEventListener("click", showPdf);
+  document.getElementById("ssBack").addEventListener("click", showMain);
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Escape" && panel.classList.contains("open")) closePanel();
+  });
+})();
+</script>
+<!-- ===== /Panel flotante ===== -->
 </body>
 </html>
