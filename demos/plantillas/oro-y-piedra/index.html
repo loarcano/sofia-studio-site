@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oro & Piedra · Diseño №10 — SOFIA STUDIO</title>
+<meta name="description" content="Ejemplo de diseño de sitio para tienda en línea / joyería: Oro & Piedra. SOFIA STUDIO lo hace con tu logo, tus fotos y tus precios.">
+<style>
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans','Liberation Sans',sans-serif}
+.page{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;background:var(--bg);color:var(--ink)}
+.serif h1,.serif h2,.serif .logo,.serif .card h3{font-family:'DejaVu Serif','Liberation Serif',serif}
+.browser{height:30px;background:#e8e8ea;color:#555;display:flex;align-items:center;gap:6px;padding:0 14px;font-size:11px}
+.browser i{width:10px;height:10px;border-radius:50%;display:block}
+.browser .url{background:#fff;border-radius:12px;padding:3px 14px;margin-left:10px;color:#333}
+.tag{position:absolute;top:4px;right:12px;z-index:30;background:#111;color:#f5d67b;font-size:10px;letter-spacing:1.5px;padding:4px 10px;border-radius:20px;text-transform:uppercase}
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 34px}
+.logo{font-size:25px;font-weight:800;letter-spacing:.5px}
+.logo b{color:var(--acc)}
+.links{display:flex;gap:22px;font-size:13.5px;font-weight:600;opacity:.92}
+.navcta{background:var(--acc);color:#fff;padding:9px 18px;border-radius:24px;font-size:13px;font-weight:700}
+.hero{position:relative}
+.hero img.ph{width:100%;height:565px;object-fit:cover;display:block}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.72))}
+.hero .txt{position:absolute;left:34px;right:34px;bottom:26px;color:#fff}
+.kicker{font-size:11.5px;letter-spacing:3px;font-weight:800;color:var(--acc2)}
+h1{font-size:47px;line-height:1.06;margin:10px 0 12px;font-weight:800}
+.sub{font-size:16.5px;line-height:1.45;max-width:560px;opacity:.96}
+.btns{display:flex;gap:12px;margin-top:18px;align-items:center}
+.btn{white-space:nowrap;background:var(--acc);color:#fff;padding:13px 24px;border-radius:28px;font-weight:800;font-size:15px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.btn.ghost{background:rgba(255,255,255,.92);color:#222;box-shadow:none}
+.rating{min-width:118px;font-size:13.5px;font-weight:700}
+.stars{color:#f5b301;letter-spacing:2px}
+.split{display:flex;gap:0;padding:6px 34px 0;align-items:stretch}
+.split .txt{flex:1.05;padding:70px 26px 10px 0}
+.split .txt .sub{opacity:.85}
+.split img.ph{flex:1;width:46%;height:555px;object-fit:cover;border-radius:22px}
+.strip{display:flex;gap:10px;padding:16px 34px 4px}
+.strip div{flex:1;border:1.5px solid var(--acc);border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700;text-align:center}
+.cards{display:flex;gap:16px;padding:18px 34px 0}
+.card{flex:1;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.13)}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card .b{padding:13px 15px 15px}
+.card h3{font-size:16.5px;margin-bottom:4px}
+.card p{font-size:12.5px;opacity:.75;line-height:1.35;min-height:34px}
+.price{color:var(--acc);font-weight:900;font-size:18px;margin-top:7px}
+.cards .card:nth-child(2) img{object-position:20% 30%}
+.cards .card:nth-child(3) img{object-position:80% 70%}
+.gal img:nth-child(2){object-position:25% 40%}
+.gal img:nth-child(3){object-position:75% 60%}
+.collage{display:flex;gap:10px;margin-top:34px}
+.collage img{flex:1;width:24%;height:215px;object-fit:cover;border-radius:14px}
+.wa{position:absolute;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:20}
+.scroll{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;letter-spacing:2px;opacity:.65;font-weight:700}
+/* page 2 */
+.p2{padding:30px 34px}
+.p2 h2{font-size:31px;margin:4px 0 16px}
+.menu{display:flex;flex-wrap:wrap;gap:0 34px}
+.mi{width:calc(50% - 17px);padding:15px 0;border-bottom:1px dashed rgba(128,128,128,.45);display:flex;justify-content:space-between;gap:12px}
+.mi b{font-size:15px}.mi small{display:block;font-size:12px;opacity:.7;margin-top:2px;font-weight:400}
+.mi .pr{color:var(--acc);font-weight:900;white-space:nowrap}
+.gal{display:flex;gap:14px;margin:22px 0}
+.gal img{flex:1;width:31%;height:295px;object-fit:cover;border-radius:16px}
+.gal img.tall{height:295px}
+.row2{display:flex;gap:16px}
+.review{flex:1.25;background:var(--card);border-radius:18px;padding:20px 22px;box-shadow:0 10px 26px rgba(0,0,0,.10)}
+.review p{font-size:16px;line-height:1.5;font-style:italic;margin:8px 0}
+.review small{font-weight:700;opacity:.75}
+.steps{flex:1;background:var(--acc);color:#fff;border-radius:18px;padding:20px 22px}
+.steps h3{font-size:17px;margin-bottom:12px}
+.steps div{display:flex;gap:11px;align-items:center;margin:10px 0;font-size:14.5px;font-weight:600}
+.steps i{width:27px;height:27px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;flex:none}
+.foot{margin-top:22px;background:rgba(0,0,0,.06);border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.dark .foot{background:rgba(255,255,255,.08)}
+.foot .f1{font-size:14px;font-weight:700;line-height:1.5}
+.foot .btn{white-space:nowrap}
+/* cover */
+.cover{background:#100d0a;color:#f3ead9;padding:56px 52px}
+.cover .brand{letter-spacing:5px;font-size:14px;color:#c9a227;font-weight:800}
+.cover h1{font-size:56px;line-height:1.08;margin:22px 0 16px;font-family:'DejaVu Serif',serif}
+.cover p{font-size:17.5px;line-height:1.55;opacity:.88;max-width:600px}
+.cover .grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.cover .grid div{width:calc(50% - 6px);border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:13px 16px;font-size:15px}
+.cover .grid b{color:#c9a227;margin-right:8px}
+.cover .note{margin-top:26px;font-size:14px;opacity:.75;line-height:1.55}
+.final{background:#100d0a;color:#f3ead9;padding:64px 52px;text-align:left}
+.final h1{font-family:'DejaVu Serif',serif;font-size:50px;line-height:1.12;margin:18px 0}
+.final p{font-size:17.5px;line-height:1.6;opacity:.9;max-width:620px}
+.final .steps2{margin:34px 0;display:flex;gap:14px}
+.final .steps2 div{flex:1;border:1px solid rgba(201,162,39,.45);border-radius:16px;padding:18px;font-size:15px;line-height:1.5}
+.final .steps2 b{display:block;color:#c9a227;font-size:22px;margin-bottom:8px}
+.final .big{font-size:26px;font-weight:900;color:#c9a227;margin-top:10px}
+
+html{scroll-behavior:smooth}
+body{background:#100d0a}
+.page{width:100%;max-width:980px;height:auto;min-height:0;overflow:visible;margin:0 auto;page-break-after:auto}
+.browser,.scroll{display:none}
+.tag{top:10px}
+.hero img.ph{height:min(68vh,565px)}
+.split img.ph{height:min(62vh,555px)}
+.wa{text-decoration:none;position:fixed;right:18px;bottom:18px}
+a.btn,a.navcta{text-decoration:none;display:inline-block}
+.backbar{position:sticky;top:0;z-index:50;background:rgba(16,13,10,.96);color:#f3ead9;
+ display:flex;align-items:center;gap:14px;padding:10px 16px;font-family:'Noto Sans','Liberation Sans',sans-serif}
+.backbar a{color:#f3ead9;text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.backbar .bb-brand{letter-spacing:3px;font-size:12px;color:#c9a227;font-weight:800;flex:1;text-align:center}
+.backbar .bb-want{background:#c9a227;color:#171310;border-radius:22px;padding:9px 16px;font-weight:800}
+.endcta{max-width:980px;margin:0 auto;background:#100d0a;color:#f3ead9;text-align:center;padding:44px 22px 90px;
+ font-family:'Noto Sans','Liberation Sans',sans-serif}
+.endcta h2{font-family:'DejaVu Serif','Liberation Serif',serif;font-size:30px;margin-bottom:12px}
+.endcta p{opacity:.85;line-height:1.55;max-width:560px;margin:0 auto 22px}
+.endcta a{display:inline-block;background:#25d366;color:#fff;text-decoration:none;font-weight:800;
+ border-radius:28px;padding:14px 28px;font-size:16px}
+@media(max-width:720px){
+ nav{padding:14px 18px}.links{display:none}.logo{font-size:21px}
+ .hero img.ph{height:62vh}.hero .txt{left:18px;right:18px;bottom:18px}
+ h1{font-size:32px}.sub{font-size:15px}
+ .split{flex-direction:column;padding:6px 18px 0}
+ .split .txt{padding:34px 0 18px}.split img.ph{width:100%;height:340px}
+ .strip{flex-wrap:wrap;padding:14px 18px 2px}.strip div{flex:1 1 42%}
+ .cards{flex-direction:column;padding:16px 18px 0}.card img{height:200px}
+ .p2{padding:26px 18px}.p2 h2{font-size:25px}
+ .mi{width:100%}
+ .gal{flex-wrap:wrap}.gal img{width:calc(50% - 7px);height:190px}
+ .gal img:first-child{width:100%;height:240px}
+ .row2{flex-direction:column}
+ .foot{flex-direction:column;align-items:flex-start}
+ .btns{flex-wrap:wrap}
+ .tag{display:none}
+ .backbar .bb-brand{display:none}
+ .backbar{justify-content:space-between}
+}
+</style></head><body>
+<div class="backbar"><a href="../" data-keep data-i18n="back">← Diseños</a>
+<span class="bb-brand">SOFIA STUDIO · №10</span>
+<a class="bb-want" href="https://wa.me/527701050555?text=Hola%2C%20SOFIA%20STUDIO.%20Me%20gust%C3%B3%20el%20dise%C3%B1o%20%E2%84%9610%20%28Tienda%20en%20l%C3%ADnea%20/%20joyer%C3%ADa%20%E2%80%94%20Oro%20%26%20Piedra%29%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener" data-i18n="want">Quiero este diseño</a></div>
+<section class="page serif " style="--bg:#171310;--ink:#f3ead9;--acc:#c9a227;--acc2:#2a2118;--card:#221b14"><div class="browser"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">🔒 oroypiedra.mx</span></div><div class="tag">Plantilla 10 · Tienda en línea / joyería</div>
+    <nav><div class="logo">Oro <b>& Piedra</b></div>
+    <div class="links"><span>Collares</span><span>Anillos</span><span>Aretes</span></div><div class="navcta">Cuidado</div></nav><div class="split"><div class="txt"><div class="kicker">ORO 14K · HECHO A MANO EN MÉXICO</div><h1>Joyas para todos<br>los días, para siempre</h1>
+        <p class="sub">Oro sólido de 14k, certificado de autenticidad y envío asegurado a todo el país.</p><div class="btns"><div class="btn">Comprar ahora</div><div class="btn ghost">Ver bestsellers</div>
+    <div class="rating"><span class="stars">★★★★★</span><br>5.0 · 741 reseñas</div></div></div><img class="ph" src="../img/joyeria-1.jpg"></div>
+    <div class="strip"><div>Envío asegurado gratis</div><div>30 días de devolución</div><div>Meses sin intereses</div></div><div class="cards"><div class="card"><img src="../img/joyeria-1.jpg"><div class="b"><h3>Collar cadena fina</h3><p>Oro 14k, 45 cm</p>
+      <div class="price">$3,450</div></div></div><div class="card"><img src="../img/joyeria-2.jpg"><div class="b"><h3>Dijes sol y luna</h3><p>Oro 14k, cadena incluida</p>
+      <div class="price">$2,890</div></div></div><div class="card"><img src="../img/joyeria-4.jpg"><div class="b"><h3>Anillo sello</h3><p>Grabado gratis</p>
+      <div class="price">$4,120</div></div></div></div>
+    <div class="wa">✆</div><div class="scroll">DESLIZA PARA VER MÁS ↓</div></section>
+<section class="page serif " style="--bg:#171310;--ink:#f3ead9;--acc:#c9a227;--acc2:#2a2118;--card:#221b14"><div class="browser"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span class="url">🔒 oroypiedra.mx</span></div>
+    <div class="p2"><div class="kicker">ORO & PIEDRA · SIGUE DESLIZANDO</div>
+    <h2>Bestsellers</h2><div class="menu"><div class="mi"><div><b>Arracadas clásicas 15 mm</b><small>Oro 14k</small></div><div class="pr">$2,640</div></div><div class="mi"><div><b>Pulsera de eslabones</b><small>Cierre de seguridad</small></div><div class="pr">$5,980</div></div><div class="mi"><div><b>Collar perla y oro</b><small>Perla cultivada</small></div><div class="pr">$3,790</div></div><div class="mi"><div><b>Anillo de compromiso</b><small>Diamante certificado</small></div><div class="pr">desde $18,900</div></div><div class="mi"><div><b>Aretes gota</b><small>Oro 14k</small></div><div class="pr">$2,150</div></div><div class="mi"><div><b>Cadena cubana 50 cm</b><small>Oro 14k, 6 mm</small></div><div class="pr">$7,450</div></div></div>
+    <div class="gal"><img src="../img/joyeria-2.jpg"><img src="../img/joyeria-4.jpg"><img src="../img/joyeria-1.jpg"></div>
+    <div class="row2"><div class="review"><span class="stars">★★★★★</span><p>“El collar llegó en caja de regalo con su certificado. Brilla igual que en las fotos.”</p><small>Sofía R. · Monterrey</small></div>
+    <div class="steps"><h3>Así de fácil</h3><div><i>1</i>Elige tu pieza</div><div><i>2</i>Paga a meses</div><div><i>3</i>Envío asegurado 2–3 días</div></div></div>
+    <div class="foot"><div class="f1">Tienda en línea · Taller en Guadalajara · Lun–Vie 10:00–18:00</div><div class="btn">Comprar ahora</div></div></div>
+    <div class="wa">✆</div></section>
+<div class="endcta"><h2>¿Te gustó este diseño?</h2>
+<p>El tuyo se hace con tu logo, tus fotos, tus precios y tus textos — y queda listo para recibir clientes por WhatsApp. Primero te hacemos una demo gratis con marca de agua.</p>
+<a href="https://wa.me/527701050555?text=Hola%2C%20SOFIA%20STUDIO.%20Me%20gust%C3%B3%20el%20dise%C3%B1o%20%E2%84%9610%20%28Tienda%20en%20l%C3%ADnea%20/%20joyer%C3%ADa%20%E2%80%94%20Oro%20%26%20Piedra%29%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero este diseño · WhatsApp</a></div>
+<script>
+// Template buttons become real WhatsApp actions (no fake buttons).
+document.querySelectorAll('.btn,.navcta,.wa').forEach(function(el){
+  var a=document.createElement('a');
+  a.className=el.className; a.innerHTML=el.innerHTML;
+  a.href="https://wa.me/527701050555?text=Hola%2C%20SOFIA%20STUDIO.%20Me%20gust%C3%B3%20el%20dise%C3%B1o%20%E2%84%9610%20%28Tienda%20en%20l%C3%ADnea%20/%20joyer%C3%ADa%20%E2%80%94%20Oro%20%26%20Piedra%29%20y%20quiero%20uno%20as%C3%AD%20para%20mi%20negocio."; a.target='_blank'; a.rel='noopener';
+  el.replaceWith(a);
+});
+</script>
+
+<script>
+(function(){
+ var UI={"es": {"title": "10 diseños de sitios para tu negocio", "sub": "Toca un diseño y míralo completo, como si entraras al sitio. El tuyo se hace con tu logo, tus fotos, tus precios y tus textos.", "ver": "Ver diseño", "back": "← Diseños", "want": "Quiero este diseño", "niches": ["Restaurante / taquería", "Clínica dental", "Salón de belleza", "Taller mecánico", "Boutique de ropa", "Inmobiliaria", "Gimnasio", "Cafetería / panadería", "Hotel / tours", "Tienda en línea / joyería"]}, "en": {"title": "10 website designs for your business", "sub": "Tap a design and see it in full, as if you entered the site. Yours is made with your logo, your photos, your prices and your texts.", "ver": "View design", "back": "← Designs", "want": "I want this design", "niches": ["Restaurant / taco shop", "Dental clinic", "Beauty salon", "Auto repair shop", "Clothing boutique", "Real estate", "Gym", "Café / bakery", "Hotel / tours", "Online store / jewelry"]}, "ru": {"title": "10 дизайнов сайтов для вашего бизнеса", "sub": "Нажмите на дизайн и посмотрите его полностью, как будто зашли на сайт. Ваш сделаем с вашим логотипом, фото, ценами и текстами.", "ver": "Посмотреть", "back": "← Дизайны", "want": "Хочу этот дизайн", "niches": ["Ресторан / таquería", "Стоматология", "Салон красоты", "Автосервис", "Бутик одежды", "Недвижимость", "Спортзал", "Кофейня / пекарня", "Отель / туры", "Онлайн-магазин / ювелирка"]}, "zh": {"title": "10 款适合您生意的网站设计", "sub": "点开一个设计，像进入网站一样看完整效果。您的网站会用您的标志、照片、价格和文案制作。", "ver": "查看设计", "back": "← 设计", "want": "我想要这个设计", "niches": ["餐厅 / 塔可店", "牙科诊所", "美容沙龙", "汽车维修", "服装精品店", "房地产", "健身房", "咖啡馆 / 面包房", "酒店 / 旅行", "网店 / 珠宝"]}, "pt": {"title": "10 designs de sites para o seu negócio", "sub": "Toque em um design e veja completo, como se entrasse no site. O seu é feito com seu logo, suas fotos, seus preços e seus textos.", "ver": "Ver design", "back": "← Designs", "want": "Quero este design", "niches": ["Restaurante / taqueria", "Clínica dental", "Salão de beleza", "Oficina mecânica", "Boutique de roupas", "Imobiliária", "Academia", "Café / padaria", "Hotel / passeios", "Loja online / joalheria"]}, "fr": {"title": "10 designs de sites pour votre entreprise", "sub": "Touchez un design et voyez-le en entier, comme si vous entriez sur le site. Le vôtre sera fait avec votre logo, vos photos, vos prix et vos textes.", "ver": "Voir le design", "back": "← Designs", "want": "Je veux ce design", "niches": ["Restaurant / taqueria", "Clinique dentaire", "Salon de beauté", "Garage automobile", "Boutique de vêtements", "Immobilier", "Salle de sport", "Café / boulangerie", "Hôtel / excursions", "Boutique en ligne / bijoux"]}, "de": {"title": "10 Website-Designs für Ihr Geschäft", "sub": "Tippen Sie auf ein Design und sehen Sie es komplett, als würden Sie die Seite betreten. Ihres entsteht mit Ihrem Logo, Ihren Fotos, Preisen und Texten.", "ver": "Design ansehen", "back": "← Designs", "want": "Ich möchte dieses Design", "niches": ["Restaurant / Taqueria", "Zahnklinik", "Schönheitssalon", "Autowerkstatt", "Modeboutique", "Immobilien", "Fitnessstudio", "Café / Bäckerei", "Hotel / Touren", "Online-Shop / Schmuck"]}, "ar": {"title": "10 تصاميم مواقع لعملك", "sub": "اضغط على تصميم وشاهده كاملًا كما لو دخلت الموقع. موقعك يُصنع بشعارك وصورك وأسعارك ونصوصك.", "ver": "عرض التصميم", "back": "التصاميم →", "want": "أريد هذا التصميم", "niches": ["مطعم / تاكيريا", "عيادة أسنان", "صالون تجميل", "ورشة سيارات", "بوتيك ملابس", "عقارات", "صالة رياضية", "مقهى / مخبز", "فندق / جولات", "متجر إلكتروني / مجوهرات"]}, "id": {"title": "10 desain situs untuk bisnis Anda", "sub": "Ketuk sebuah desain dan lihat selengkapnya, seperti masuk ke situsnya. Punya Anda dibuat dengan logo, foto, harga, dan teks Anda.", "ver": "Lihat desain", "back": "← Desain", "want": "Saya mau desain ini", "niches": ["Restoran / taqueria", "Klinik gigi", "Salon kecantikan", "Bengkel mobil", "Butik pakaian", "Properti", "Gym", "Kafe / roti", "Hotel / tur", "Toko online / perhiasan"]}, "th": {"title": "10 ดีไซน์เว็บไซต์สำหรับธุรกิจของคุณ", "sub": "แตะดีไซน์เพื่อดูเต็มรูปแบบ เหมือนเข้าไปในเว็บไซต์จริง เว็บไซต์ของคุณจะทำด้วยโลโก้ รูปภาพ ราคา และข้อความของคุณ", "ver": "ดูดีไซน์", "back": "← ดีไซน์", "want": "ฉันต้องการดีไซน์นี้", "niches": ["ร้านอาหาร / ทาเกเรีย", "คลินิกทันตกรรม", "ร้านเสริมสวย", "อู่ซ่อมรถ", "บูติกเสื้อผ้า", "อสังหาริมทรัพย์", "ฟิตเนส", "คาเฟ่ / เบเกอรี่", "โรงแรม / ทัวร์", "ร้านค้าออนไลน์ / เครื่องประดับ"]}}, q=new URLSearchParams(location.search);
+ var lang=q.get('lang'); if(!UI[lang]) lang='es';
+ document.documentElement.lang=lang;
+ if(lang==='ar') document.documentElement.dir='rtl';
+ document.querySelectorAll('[data-i18n]').forEach(function(el){
+   var k=el.getAttribute('data-i18n'); if(UI[lang][k]) el.textContent=UI[lang][k];
+ });
+ document.querySelectorAll('[data-niche]').forEach(function(el){
+   var i=+el.getAttribute('data-niche'); el.textContent=UI[lang].niches[i];
+ });
+ var ref=q.get('ref');
+ document.querySelectorAll('a[data-keep]').forEach(function(a){
+   var u=new URL(a.getAttribute('href'),location.href);
+   u.searchParams.set('lang',lang);
+   if(ref) u.searchParams.set('ref',ref);
+   a.href=u.pathname+u.search;
+ });
+})();
+</script>
+
+</body></html>
