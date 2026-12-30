@@ -530,7 +530,7 @@ async function reviewsApi(req,res,url){
 
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg',
  '.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.xml':'application/xml','.txt':'text/plain',
- '.json':'application/json','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.ogg':'audio/ogg','.m4a':'audio/mp4','.pdf':'application/pdf'};
+ '.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.ogg':'audio/ogg','.m4a':'audio/mp4','.pdf':'application/pdf'};
 function serveFile(req,res,file){
   const st=fs.statSync(file); const type=MIME[path.extname(file).toLowerCase()]||'application/octet-stream';
   const cache = file.endsWith('index.html') ? 'no-cache, must-revalidate' : 'public, max-age=86400';
