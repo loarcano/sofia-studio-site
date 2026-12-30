@@ -249,7 +249,7 @@ form.card .btn-wa{width:100%;font-size:1.03rem;min-height:58px}
 .d-foto{background:linear-gradient(150deg,#3a3f4a,#14161c)}
 .d-clinica{background:linear-gradient(150deg,#2e7f86,#123c44)}
 .d-tienda{background:linear-gradient(150deg,#a52a52,#57152c)}
-.d-forja{background:linear-gradient(150deg,#8a5a22,#2b1a08)}
+.d-bridge{background:linear-gradient(150deg,#0e5a63,#1a1408)}
 .d-comida{background:linear-gradient(150deg,#c2451e,#5c1d0c)}
 .d-idiomas{background:linear-gradient(150deg,#5b4bb5,#241a5e)}
 .d-playeras{background:linear-gradient(150deg,#3a2c14,#0b0b0d)}
@@ -572,7 +572,7 @@ header,.tabbar{background-color:#0b0b0d}
 .demo-note{text-align:center;color:#b8b0a0;font-size:.88rem;margin:14px 0 0}
 .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .proof-card{display:block;text-decoration:none;color:inherit;background:#171512;border:1px solid #2e2a20;border-radius:16px;padding:22px}
-.proof-card.forja{border-left:4px solid #c47b4a}.proof-card.idiomas{border-left:4px solid #c9a227}
+.proof-card.bridge{border-left:4px solid #1fb6c9}.proof-card.idiomas{border-left:4px solid #c9a227}
 .proof-card .tag{color:#c6a15b;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
 .proof-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.45rem;margin:10px 0 8px;color:#f4efe6}
 .proof-card p{color:#b8b0a0;margin:0}.proof-card .num{color:#e6c65c;font-weight:800}
@@ -667,71 +667,10 @@ header,.tabbar{background-color:#0b0b0d}
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Demo nyata · sentuh sendiri</p>
-        <h2>Sentuh dan lihat bagaimana <em>milikmu</em> terlihat</h2>
-        <p class="sub">Begini pelanggan Anda memesan: menu dengan harga, keranjang dan pesanan langsung ke WhatsApp Anda, tanpa membayar iklan untuk setiap pesanan. Halaman saja tidak membawa pelanggan: mereka datang dari Google, jaringan Anda dan rekomendasi — dan kami membantu itu.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="/demos/taqueria/">Buka demo nyata</a>
-        </div>
-      </div>
-      <div>
-        <div class="phone" id="nichePhone"><div class="phone-screen">
-          <div class="niche-slide active" data-demo="/demos/taqueria/" data-note="Contoh toko untuk taqueria — buka demo lengkap dan coba sebagai pelanggan.">
-            <div class="bar">Taquería <span>Los Primos</span></div>
-            <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
-            <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
-            <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-            <div class="plus-total"><span>Total pesanan</span><b>$205</b></div><a class="order" href="/demos/taqueria/">Pesan via WhatsApp</a><div class="plus-toast">✓ Pesanan terkirim ke WhatsApp Anda</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/tienda/" data-note="Contoh toko online — buka demo lengkap dan belanja seperti pelanggan.">
-            <div class="bar">Toko <span>Luna &amp; Barro</span></div>
-            <div class="item"><span>Vas Tanah Liat Tinggi</span><b>$649</b></div>
-            <div class="item"><span>Lilin Kopal &amp; Amber</span><b>$289</b></div>
-            <div class="item"><span>Tas Goni Mercado</span><b>$349</b></div>
-            <div class="plus-total"><span>Total keranjang</span><b>$1,287</b></div><a class="order" href="/demos/tienda/">Beli online</a><div class="plus-toast">✓ Pesanan terkirim ke WhatsApp Anda</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/clinica-dental/" data-note="Contoh klinik gigi — buka demo lengkap dan jadwalkan seperti pasien.">
-            <div class="bar">Klinik <span>Sonrisa Viva</span></div>
-            <div class="item"><span>Pemeriksaan + pembersihan</span><b>$599</b></div>
-            <div class="item"><span>Pemutihan gigi</span><b>$2,499</b></div>
-            <div class="item"><span>Ortodonti (behel)</span><b>$599/bulan</b></div>
-            <div class="plus-total"><span>Kunjungan pertamamu</span><b>$599</b></div><a class="order" href="/demos/clinica-dental/">Jadwalkan via WhatsApp</a><div class="plus-toast">✓ Janji diminta via WhatsApp</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/fotografo/" data-note="Contoh fotografer — buka demo lengkap dan pesan tanggalmu.">
-            <div class="bar">Valentina Ríos <span>Fotografi</span></div>
-            <div class="item"><span>Esencial · potret</span><b>$3,900</b></div>
-            <div class="item"><span>Signature · ulang tahun 15</span><b>$8,900</b></div>
-            <div class="item"><span>Pernikahan lengkap</span><b>$18,900</b></div>
-            <div class="plus-total"><span>Pesan dengan 30%</span><b>$1,170</b></div><a class="order" href="/demos/fotografo/">Pesan tanggal saya</a><div class="plus-toast">✓ Tanggal dipesan via WhatsApp</div>
-          </div>
-        </div></div>
-        <p class="demo-note" id="nicheNote">Contoh toko untuk taqueria — buka demo lengkap dan coba sebagai pelanggan.</p>
-        <script>
-        (function(){var phone=document.getElementById('nichePhone');if(!phone)return;
-        var slides=[].slice.call(phone.querySelectorAll('.niche-slide'));var note=document.getElementById('nicheNote');
-        var cta=document.querySelector('.hero-cta .btn-gold');var cur=0;
-        if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        setInterval(function(){slides[cur].classList.remove('active');cur=(cur+1)%slides.length;
-        var sl=slides[cur];sl.classList.add('active');
-        if(note&&sl.getAttribute('data-note'))note.textContent=sl.getAttribute('data-note');
-        if(cta&&sl.getAttribute('data-demo'))cta.setAttribute('href',sl.getAttribute('data-demo'));},2000);})();
-        </script>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap"><div class="plus-facts">
-    <div><b>10</b><span>bahasa di situs, pelanggan Anda membaca dalam bahasanya</span></div>
-    <div><b>6</b><span>demo nyata untuk disentuh, bukan gambar</span></div>
-    <div><b>48 h</b><span>pengiriman Reel percobaan setelah pembayaran</span></div>
-    <div><b>WhatsApp</b><span>balasan langsung, tanpa formulir tanpa akhir</span></div>
-  </div></div>
-
-  <div class="wrap home-sec">
-    <p class="eyebrow">Bukti, bukan janji</p>
-    <h2>Dua bisnis kami sudah berjualan online. <em>Milikmu bisa jadi yang ketiga.</em></h2>
-    <p class="lead">Kami tidak menunjukkan gambar: buka situs nyata ini, harga, pembayaran dan pesanan berjalan hari ini.</p>
+        <h2>Dua proyek kami sudah berjalan online. <em>Proyek Anda bisa menjadi yang ketiga.</em></h2>
+    <p class="lead">Kami tidak menunjukkan gambar: buka proyek nyata ini, sudah berjalan hari ini.</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">Proyek nyata · pembelian terlindungi di Mercado Libre</span><h3>FORJA BULAT</h3><p><span class="num">110 produk</span> produk besi dengan foto dan harga. Bengkel sendiri di Iztapalapa, pembelian terlindungi di Mercado Libre, pengiriman ke seluruh Meksiko.</p><span class="go">Buka forjabulat.com →</span></a>
+      <a class="proof-card bridge" href="https://bridge-messenger.com" target="_blank" rel="noopener"><span class="tag">Proyek nyata · messenger dan jejaring sosial</span><h3>Bridge Messenger</h3><p>Pesan untuk keluarga dan bisnis: chat, panggilan, kanal, dan toko segera hadir, di ponsel dan komputer.</p><span class="go">Buka bridge-messenger.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">Proyek nyata · sekolah online</span><h3>Bahasas con Sofía</h3><p>Kursus A1 untuk anak dalam <span class="num">6 bahasa</span>, dengan ujian, sertifikat dan pembayaran online.</p><span class="go">Buka idiomasconsofia.com →</span></a>
     </div>
   </div>
@@ -1028,10 +967,10 @@ header,.tabbar{background-color:#0b0b0d}
         <span class="demo-body"><h3>Taquería Los Primos</h3><p>Contoh demo untuk taqueria: menu dengan foto dan harga, pesanan lewat WhatsApp dan antar ke rumah dengan DiDi atau Uber.</p>
         <span class="demo-go">Buka demo →</span></span>
       </a>
-      <a class="demo" href="https://forjabulat.com" target="_blank" rel="noopener">
-        <span class="demo-view d-forja"><small>Bengkel · Kasus nyata</small><span class="t">FORJA BULAT, besi tempa online</span><span class="pill">Katalog dan pesanan</span></span>
-        <span class="demo-body"><h3>FORJA BULAT</h3><p>Bengkel nyata yang berjualan online: katalog, keranjang, pesanan khusus, dan kontak via WhatsApp.</p>
-        <span class="demo-go">Buka demo →</span></span>
+      <a class="demo" href="https://bridge-messenger.com" target="_blank" rel="noopener">
+        <span class="demo-view d-bridge"><small>Messenger · Kasus nyata</small><span class="t">Bridge Messenger, keluarga dan bisnis</span><span class="pill">Chat dan panggilan</span></span>
+        <span class="demo-body"><h3>Bridge Messenger</h3><p>Messenger kami sendiri sudah berjalan: chat, panggilan, kanal, feed, dan toko segera hadir.</p>
+        <span class="demo-go">Buka Bridge →</span></span>
       </a>
       <a class="demo" href="https://idiomasconsofia.com" target="_blank" rel="noopener">
         <span class="demo-view d-idiomas"><small>Pendidikan · Langsung</small><span class="t">Bahasas con Sofía, sekolah online</span><span class="pill">Kursus dan pembayaran nyata</span></span>
@@ -1082,7 +1021,7 @@ header,.tabbar{background-color:#0b0b0d}
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-fotografo.mp4"></video><figcaption>№3 · Fotografer<small>Portofolio yang memesan</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-tienda.mp4"></video><figcaption>№4 · Toko online<small>Buka 24/7</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-viajes.mp4"></video><figcaption>№5 · Perjalanan · Misteri<small>Tempat yang hampir tidak pernah ditampilkan orang</small></figcaption></figure>
-      <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-forja.mp4"></video><figcaption>№6 · FORJA BULAT<small>Besi tempa khusus</small></figcaption></figure>
+      <figure class="vwork"><video controls preload="metadata" playsinline poster="/demos/demo-bridge.jpg" src="/demos/demo-bridge.mp4"></video><figcaption>№6 · Bridge Messenger<small>Pesan untuk keluarga dan bisnis</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-belleza.mp4"></video><figcaption>№7 · Salon kecantikan<small>Janji online</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-iren.mp4"></video><figcaption>№8 · Psikologi dan retret<small>Dinamis, dengan humor</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-idiomas.mp4"></video><figcaption>№9 · Sekolah bahasa<small>Shorts dan Reels untuk bisnis Anda</small></figcaption></figure>
@@ -1387,8 +1326,8 @@ header,.tabbar{background-color:#0b0b0d}
      text:"Menu dengan harga, pesanan antar, dan reservasi langsung ke dapur Anda, tanpa membayar komisi aplikasi.",
      demo:"/demos/comida/"},
     {title:"Bengkel dan furnitur", business:"Bengkel, furnitur, atau besi tempa",
-     text:"Katalog karya Anda, penawaran khusus dengan ukuran dan foto, dan pesanan online di seluruh Meksiko, seperti FORJA BULAT.",
-     demo:"https://forjabulat.com"}
+     text:"Katalog karya Anda, penawaran khusus dengan ukuran dan foto, dan pesanan online di seluruh Meksiko.",
+     demo:"/demos/plantillas/"}
   ];
   document.getElementById("nicheList").innerHTML = NICHES.map(function(n){
     return '<details class="niche"><summary>' + n.title + '</summary><div class="nbody"><p>' + n.text + "</p>" +

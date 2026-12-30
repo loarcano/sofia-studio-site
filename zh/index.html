@@ -249,7 +249,7 @@ form.card .btn-wa{width:100%;font-size:1.03rem;min-height:58px}
 .d-foto{background:linear-gradient(150deg,#3a3f4a,#14161c)}
 .d-clinica{background:linear-gradient(150deg,#2e7f86,#123c44)}
 .d-tienda{background:linear-gradient(150deg,#a52a52,#57152c)}
-.d-forja{background:linear-gradient(150deg,#8a5a22,#2b1a08)}
+.d-bridge{background:linear-gradient(150deg,#0e5a63,#1a1408)}
 .d-comida{background:linear-gradient(150deg,#c2451e,#5c1d0c)}
 .d-idiomas{background:linear-gradient(150deg,#5b4bb5,#241a5e)}
 .d-playeras{background:linear-gradient(150deg,#3a2c14,#0b0b0d)}
@@ -572,7 +572,7 @@ header,.tabbar{background-color:#0b0b0d}
 .demo-note{text-align:center;color:#b8b0a0;font-size:.88rem;margin:14px 0 0}
 .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .proof-card{display:block;text-decoration:none;color:inherit;background:#171512;border:1px solid #2e2a20;border-radius:16px;padding:22px}
-.proof-card.forja{border-left:4px solid #c47b4a}.proof-card.idiomas{border-left:4px solid #c9a227}
+.proof-card.bridge{border-left:4px solid #1fb6c9}.proof-card.idiomas{border-left:4px solid #c9a227}
 .proof-card .tag{color:#c6a15b;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
 .proof-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.45rem;margin:10px 0 8px;color:#f4efe6}
 .proof-card p{color:#b8b0a0;margin:0}.proof-card .num{color:#e6c65c;font-weight:800}
@@ -667,71 +667,10 @@ header,.tabbar{background-color:#0b0b0d}
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">真实演示 · 亲自触摸</p>
-        <h2>触摸看看<em>你的</em>会是什么样</h2>
-        <p class="sub">你的客户这样下单：带价格的菜单、购物车，订单直接发到你的 WhatsApp，无需为每个订单付广告费。网页本身不会带来客户：客户来自 Google、你的社交网络和推荐——我们会帮你做这些。</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="/demos/taqueria/">打开真实演示</a>
-        </div>
-      </div>
-      <div>
-        <div class="phone" id="nichePhone"><div class="phone-screen">
-          <div class="niche-slide active" data-demo="/demos/taqueria/" data-note="塔可店示例商店 — 打开完整演示，以客户身份试用。">
-            <div class="bar">Taquería <span>Los Primos</span></div>
-            <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
-            <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
-            <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-            <div class="plus-total"><span>订单总额</span><b>$205</b></div><a class="order" href="/demos/taqueria/">通过 WhatsApp 订购</a><div class="plus-toast">✓ 订单已发送到你的 WhatsApp</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/tienda/" data-note="在线商店示例 — 打开完整演示，像顾客一样购物。">
-            <div class="bar">商店 <span>Luna &amp; Barro</span></div>
-            <div class="item"><span>高陶土花瓶</span><b>$649</b></div>
-            <div class="item"><span>柯巴与琥珀蜡烛</span><b>$289</b></div>
-            <div class="item"><span>Mercado 黄麻袋</span><b>$349</b></div>
-            <div class="plus-total"><span>购物车总额</span><b>$1,287</b></div><a class="order" href="/demos/tienda/">在线购买</a><div class="plus-toast">✓ 订单已发送到你的 WhatsApp</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/clinica-dental/" data-note="牙科诊所示例 — 打开完整演示，像患者一样预约。">
-            <div class="bar">诊所 <span>Sonrisa Viva</span></div>
-            <div class="item"><span>检查 + 清洁</span><b>$599</b></div>
-            <div class="item"><span>牙齿美白</span><b>$2,499</b></div>
-            <div class="item"><span>正畸（牙套）</span><b>$599/月</b></div>
-            <div class="plus-total"><span>您的首次就诊</span><b>$599</b></div><a class="order" href="/demos/clinica-dental/">通过 WhatsApp 预约</a><div class="plus-toast">✓ 已通过 WhatsApp 申请预约</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/fotografo/" data-note="摄影师示例 — 打开完整演示并预订日期。">
-            <div class="bar">Valentina Ríos <span>摄影</span></div>
-            <div class="item"><span>Esencial · 肖像</span><b>$3,900</b></div>
-            <div class="item"><span>Signature · 十五岁生日</span><b>$8,900</b></div>
-            <div class="item"><span>完整婚礼</span><b>$18,900</b></div>
-            <div class="plus-total"><span>付30%预订</span><b>$1,170</b></div><a class="order" href="/demos/fotografo/">预订我的日期</a><div class="plus-toast">✓ 已通过 WhatsApp 预订日期</div>
-          </div>
-        </div></div>
-        <p class="demo-note" id="nicheNote">塔可店示例商店 — 打开完整演示，以客户身份试用。</p>
-        <script>
-        (function(){var phone=document.getElementById('nichePhone');if(!phone)return;
-        var slides=[].slice.call(phone.querySelectorAll('.niche-slide'));var note=document.getElementById('nicheNote');
-        var cta=document.querySelector('.hero-cta .btn-gold');var cur=0;
-        if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        setInterval(function(){slides[cur].classList.remove('active');cur=(cur+1)%slides.length;
-        var sl=slides[cur];sl.classList.add('active');
-        if(note&&sl.getAttribute('data-note'))note.textContent=sl.getAttribute('data-note');
-        if(cta&&sl.getAttribute('data-demo'))cta.setAttribute('href',sl.getAttribute('data-demo'));},2000);})();
-        </script>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap"><div class="plus-facts">
-    <div><b>10</b><span>种语言在网站上，你的客户用自己的语言阅读</span></div>
-    <div><b>6</b><span>个可触摸的真实演示，不是图片</span></div>
-    <div><b>48 h</b><span>付款后交付试用 Reel</span></div>
-    <div><b>WhatsApp</b><span>直接回复，没有无休止的表格</span></div>
-  </div></div>
-
-  <div class="wrap home-sec">
-    <p class="eyebrow">证明，不是承诺</p>
-    <h2>我们的两个业务已在网上销售。<em>你的可以成为第三个。</em></h2>
-    <p class="lead">我们不给你看图画：打开这些真实网站，价格、付款和订单今天都在运行。</p>
+        <h2>我们的两个项目已经在网上运行。<em>你的项目可以成为第三个。</em></h2>
+    <p class="lead">我们不展示效果图：打开这些真实项目，它们今天就在运行。</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">真实项目 · Mercado Libre 受保护购买</span><h3>FORJA BULAT</h3><p><span class="num">110 件产品</span> 件金属制品，带照片和价格。我们在 Iztapalapa 的自有作坊，Mercado Libre 受保护购买，配送全墨西哥。</p><span class="go">打开 forjabulat.com →</span></a>
+      <a class="proof-card bridge" href="https://bridge-messenger.com" target="_blank" rel="noopener"><span class="tag">真实项目 · 即时通讯与社交网络</span><h3>Bridge Messenger</h3><p>为家庭和业务而生的通讯：聊天、通话、频道和即将上线的商店，手机和电脑都能用。</p><span class="go">打开 bridge-messenger.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">真实项目 · 在线学校</span><h3>语言s con Sofía</h3><p>儿童 A1 课程， <span class="num">6 种语言</span>，含考试、证书和在线付款。</p><span class="go">打开 idiomasconsofia.com →</span></a>
     </div>
   </div>
@@ -1028,10 +967,10 @@ header,.tabbar{background-color:#0b0b0d}
         <span class="demo-body"><h3>Taquería Los Primos</h3><p>塔可店演示示例：带照片和价格的菜单、WhatsApp 下单，以及 DiDi 或 Uber 送货上门。</p>
         <span class="demo-go">打开演示 →</span></span>
       </a>
-      <a class="demo" href="https://forjabulat.com" target="_blank" rel="noopener">
-        <span class="demo-view d-forja"><small>工坊 · 真实案例</small><span class="t">FORJA BULAT，铁艺上线了</span><span class="pill">产品目录与订单</span></span>
-        <span class="demo-body"><h3>FORJA BULAT</h3><p>一家真实工坊在线销售：产品目录、购物车、定制订单和 WhatsApp 联系。</p>
-        <span class="demo-go">打开演示 →</span></span>
+      <a class="demo" href="https://bridge-messenger.com" target="_blank" rel="noopener">
+        <span class="demo-view d-bridge"><small>即时通讯 · 真实案例</small><span class="t">Bridge Messenger，家庭与业务</span><span class="pill">聊天与通话</span></span>
+        <span class="demo-body"><h3>Bridge Messenger</h3><p>我们自己的即时通讯应用已经上线：聊天、通话、频道、动态和即将上线的商店。</p>
+        <span class="demo-go">打开 Bridge →</span></span>
       </a>
       <a class="demo" href="https://idiomasconsofia.com" target="_blank" rel="noopener">
         <span class="demo-view d-idiomas"><small>教育 · 已上线</small><span class="t">语言s con Sofía，在线语言学校</span><span class="pill">真实的课程与付款</span></span>
@@ -1082,7 +1021,7 @@ header,.tabbar{background-color:#0b0b0d}
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-fotografo.mp4"></video><figcaption>№3 · 摄影师<small>能订下档期的作品集</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-tienda.mp4"></video><figcaption>№4 · 在线商店<small>24/7 营业</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-viajes.mp4"></video><figcaption>№5 · 旅行 · 神秘<small>几乎没人展示的地方</small></figcaption></figure>
-      <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-forja.mp4"></video><figcaption>№6 · FORJA BULAT<small>定制铁艺</small></figcaption></figure>
+      <figure class="vwork"><video controls preload="metadata" playsinline poster="/demos/demo-bridge.jpg" src="/demos/demo-bridge.mp4"></video><figcaption>№6 · Bridge Messenger<small>为家庭和业务而生的通讯</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-belleza.mp4"></video><figcaption>№7 · 美容沙龙<small>在线预约</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-iren.mp4"></video><figcaption>№8 · 心理与静修<small>动感，带幽默</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-idiomas.mp4"></video><figcaption>№9 · 语言学校<small>为您的生意制作 Shorts 和 Reels</small></figcaption></figure>
@@ -1387,8 +1326,8 @@ header,.tabbar{background-color:#0b0b0d}
      text:"带价格的菜单、外卖订单和预订直达您的厨房，无需支付应用佣金。",
      demo:"/demos/comida/"},
     {title:"工坊与家具", business:"工坊、家具或铁艺",
-     text:"您作品的产品目录、带尺寸和照片的定制报价，以及全墨西哥在线订单，就像 FORJA BULAT 一样。",
-     demo:"https://forjabulat.com"}
+     text:"您作品的产品目录、带尺寸和照片的定制报价，以及全墨西哥在线订单。",
+     demo:"/demos/plantillas/"}
   ];
   document.getElementById("nicheList").innerHTML = NICHES.map(function(n){
     return '<details class="niche"><summary>' + n.title + '</summary><div class="nbody"><p>' + n.text + "</p>" +

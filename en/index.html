@@ -249,7 +249,7 @@ form.card .btn-wa{width:100%;font-size:1.03rem;min-height:58px}
 .d-foto{background:linear-gradient(150deg,#3a3f4a,#14161c)}
 .d-clinica{background:linear-gradient(150deg,#2e7f86,#123c44)}
 .d-tienda{background:linear-gradient(150deg,#a52a52,#57152c)}
-.d-forja{background:linear-gradient(150deg,#8a5a22,#2b1a08)}
+.d-bridge{background:linear-gradient(150deg,#0e5a63,#1a1408)}
 .d-comida{background:linear-gradient(150deg,#c2451e,#5c1d0c)}
 .d-idiomas{background:linear-gradient(150deg,#5b4bb5,#241a5e)}
 .d-playeras{background:linear-gradient(150deg,#3a2c14,#0b0b0d)}
@@ -572,7 +572,7 @@ header,.tabbar{background-color:#0b0b0d}
 .demo-note{text-align:center;color:#b8b0a0;font-size:.88rem;margin:14px 0 0}
 .proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
 .proof-card{display:block;text-decoration:none;color:inherit;background:#171512;border:1px solid #2e2a20;border-radius:16px;padding:22px}
-.proof-card.forja{border-left:4px solid #c47b4a}.proof-card.idiomas{border-left:4px solid #c9a227}
+.proof-card.bridge{border-left:4px solid #1fb6c9}.proof-card.idiomas{border-left:4px solid #c9a227}
 .proof-card .tag{color:#c6a15b;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
 .proof-card h3{font-family:Georgia,serif;font-weight:400;font-size:1.45rem;margin:10px 0 8px;color:#f4efe6}
 .proof-card p{color:#b8b0a0;margin:0}.proof-card .num{color:#e6c65c;font-weight:800}
@@ -667,71 +667,10 @@ header,.tabbar{background-color:#0b0b0d}
     <div class="wrap hero-grid">
       <div>
         <p class="eyebrow">Real demo · touch it yourself</p>
-        <h2>Touch and see how <em>yours</em> would look</h2>
-        <p class="sub">This is how your customer orders: menu with prices, cart and order straight to your WhatsApp, without paying for an ad for every order. The page alone does not bring customers: they come from Google, your social networks and recommendations — and we help you with that.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="/demos/taqueria/">Open the real demo</a>
-        </div>
-      </div>
-      <div>
-        <div class="phone" id="nichePhone"><div class="phone-screen">
-          <div class="niche-slide active" data-demo="/demos/taqueria/" data-note="Sample shop for a taquería — open the full demo and try it as a customer.">
-            <div class="bar">Taquería <span>Los Primos</span></div>
-            <div class="item"><span>Tacos al pastor (5)</span><b>$95</b></div>
-            <div class="item"><span>Quesadilla de suadero</span><b>$65</b></div>
-            <div class="item"><span>Agua de horchata 1L</span><b>$45</b></div>
-            <div class="plus-total"><span>Order total</span><b>$205</b></div><a class="order" href="/demos/taqueria/">Order via WhatsApp</a><div class="plus-toast">✓ Order sent to your WhatsApp</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/tienda/" data-note="Sample online shop — open the full demo and shop as a customer.">
-            <div class="bar">Shop <span>Luna &amp; Barro</span></div>
-            <div class="item"><span>Tall Clay Vase</span><b>$649</b></div>
-            <div class="item"><span>Copal &amp; Amber Candle</span><b>$289</b></div>
-            <div class="item"><span>Mercado Jute Bag</span><b>$349</b></div>
-            <div class="plus-total"><span>Cart total</span><b>$1,287</b></div><a class="order" href="/demos/tienda/">Buy online</a><div class="plus-toast">✓ Order sent to your WhatsApp</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/clinica-dental/" data-note="Sample dental clinic — open the full demo and book as a patient.">
-            <div class="bar">Clinic <span>Sonrisa Viva</span></div>
-            <div class="item"><span>Check-up + cleaning</span><b>$599</b></div>
-            <div class="item"><span>Teeth whitening</span><b>$2,499</b></div>
-            <div class="item"><span>Orthodontics (braces)</span><b>$599/month</b></div>
-            <div class="plus-total"><span>Your first visit</span><b>$599</b></div><a class="order" href="/demos/clinica-dental/">Book via WhatsApp</a><div class="plus-toast">✓ Appointment requested via WhatsApp</div>
-          </div>
-          <div class="niche-slide" data-demo="/demos/fotografo/" data-note="Sample photographer — open the full demo and reserve your date.">
-            <div class="bar">Valentina Ríos <span>Photography</span></div>
-            <div class="item"><span>Essential · portrait</span><b>$3,900</b></div>
-            <div class="item"><span>Signature · quinceañera</span><b>$8,900</b></div>
-            <div class="item"><span>Full wedding</span><b>$18,900</b></div>
-            <div class="plus-total"><span>Reserve with 30%</span><b>$1,170</b></div><a class="order" href="/demos/fotografo/">Reserve my date</a><div class="plus-toast">✓ Date reserved via WhatsApp</div>
-          </div>
-        </div></div>
-        <p class="demo-note" id="nicheNote">Sample shop for a taquería — open the full demo and try it as a customer.</p>
-        <script>
-        (function(){var phone=document.getElementById('nichePhone');if(!phone)return;
-        var slides=[].slice.call(phone.querySelectorAll('.niche-slide'));var note=document.getElementById('nicheNote');
-        var cta=document.querySelector('.hero-cta .btn-gold');var cur=0;
-        if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-        setInterval(function(){slides[cur].classList.remove('active');cur=(cur+1)%slides.length;
-        var sl=slides[cur];sl.classList.add('active');
-        if(note&&sl.getAttribute('data-note'))note.textContent=sl.getAttribute('data-note');
-        if(cta&&sl.getAttribute('data-demo'))cta.setAttribute('href',sl.getAttribute('data-demo'));},2000);})();
-        </script>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap"><div class="plus-facts">
-    <div><b>10</b><span>languages on the site, your customer reads in theirs</span></div>
-    <div><b>6</b><span>real demos to touch, not drawings</span></div>
-    <div><b>48 h</b><span>trial Reel delivered after payment</span></div>
-    <div><b>WhatsApp</b><span>direct reply, no endless forms</span></div>
-  </div></div>
-
-  <div class="wrap home-sec">
-    <p class="eyebrow">Proof, not promises</p>
-    <h2>Two of our businesses already sell online. <em>Yours can be the third.</em></h2>
-    <p class="lead">We do not show you drawings: open these real sites, with prices, payments and orders working today.</p>
+        <h2>Two of our projects already work online. <em>Yours can be the third.</em></h2>
+    <p class="lead">We do not show you drawings: open these real projects, working today.</p>
     <div class="proof-grid">
-      <a class="proof-card forja" href="https://forjabulat.com" target="_blank" rel="noopener"><span class="tag">Real project · protected purchase on Mercado Libre</span><h3>FORJA BULAT</h3><p><span class="num">110 products</span> metalwork products with photo and price. Our own workshop in Iztapalapa, protected purchase on Mercado Libre, shipping across Mexico.</p><span class="go">Open forjabulat.com →</span></a>
+      <a class="proof-card bridge" href="https://bridge-messenger.com" target="_blank" rel="noopener"><span class="tag">Real project · messenger and social network</span><h3>Bridge Messenger</h3><p>Messaging for family and business: chats, calls, channels and a shop coming soon, on phone and computer.</p><span class="go">Open bridge-messenger.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">Real project · online school</span><h3>Languages con Sofía</h3><p>A1 courses for children in <span class="num">6 languages</span>, with exams, certificates and online payments.</p><span class="go">Open idiomasconsofia.com →</span></a>
     </div>
   </div>
@@ -1028,10 +967,10 @@ header,.tabbar{background-color:#0b0b0d}
         <span class="demo-body"><h3>Taquería Los Primos</h3><p>Demo example for taquerias: menu with photos and prices, WhatsApp ordering and home delivery with DiDi or Uber.</p>
         <span class="demo-go">Open demo →</span></span>
       </a>
-      <a class="demo" href="https://forjabulat.com" target="_blank" rel="noopener">
-        <span class="demo-view d-forja"><small>Workshop · Real case</small><span class="t">FORJA BULAT, metalwork online</span><span class="pill">Catalog and orders</span></span>
-        <span class="demo-body"><h3>FORJA BULAT</h3><p>A real workshop selling online: catalog, cart, custom orders and contact via WhatsApp.</p>
-        <span class="demo-go">Open demo →</span></span>
+      <a class="demo" href="https://bridge-messenger.com" target="_blank" rel="noopener">
+        <span class="demo-view d-bridge"><small>Messaging · Real case</small><span class="t">Bridge Messenger, family and business</span><span class="pill">Chats and calls</span></span>
+        <span class="demo-body"><h3>Bridge Messenger</h3><p>Our own messenger working today: chats, calls, channels, feed and a shop coming soon.</p>
+        <span class="demo-go">Open Bridge →</span></span>
       </a>
       <a class="demo" href="https://idiomasconsofia.com" target="_blank" rel="noopener">
         <span class="demo-view d-idiomas"><small>Education · Live</small><span class="t">Languages con Sofía, online school</span><span class="pill">Real courses and payments</span></span>
@@ -1082,7 +1021,7 @@ header,.tabbar{background-color:#0b0b0d}
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-fotografo.mp4"></video><figcaption>№3 · Photographer<small>A portfolio that books</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-tienda.mp4"></video><figcaption>№4 · Online store<small>Open 24/7</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-viajes.mp4"></video><figcaption>№5 · Travel · Mystery<small>Places hardly anyone shows</small></figcaption></figure>
-      <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-forja.mp4"></video><figcaption>№6 · FORJA BULAT<small>Custom metalwork</small></figcaption></figure>
+      <figure class="vwork"><video controls preload="metadata" playsinline poster="/demos/demo-bridge.jpg" src="/demos/demo-bridge.mp4"></video><figcaption>№6 · Bridge Messenger<small>Messaging for family and business</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-belleza.mp4"></video><figcaption>№7 · Beauty salon<small>Online appointments</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-iren.mp4"></video><figcaption>№8 · Psychology and retreats<small>Dynamic, with humor</small></figcaption></figure>
       <figure class="vwork"><video controls preload="metadata" playsinline src="/demos/demo-idiomas.mp4"></video><figcaption>№9 · Language school<small>Shorts and Reels for your business</small></figcaption></figure>
@@ -1387,8 +1326,8 @@ header,.tabbar{background-color:#0b0b0d}
      text:"Menu with prices, home delivery orders and reservations straight to your kitchen, without paying app commissions.",
      demo:"/demos/comida/"},
     {title:"Workshops and furniture", business:"Workshop, furniture or metalwork",
-     text:"Catalog of your work, custom quotes with measurements and photos, and online orders across all of Mexico, like FORJA BULAT.",
-     demo:"https://forjabulat.com"}
+     text:"Catalog of your work, custom quotes with measurements and photos, and online orders across all of Mexico.",
+     demo:"/demos/plantillas/"}
   ];
   document.getElementById("nicheList").innerHTML = NICHES.map(function(n){
     return '<details class="niche"><summary>' + n.title + '</summary><div class="nbody"><p>' + n.text + "</p>" +
