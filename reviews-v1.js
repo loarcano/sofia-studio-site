@@ -19,7 +19,7 @@ function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"
 function stars(n){var o="";for(var i=1;i<=5;i++)o+='<span class="ssr-star'+(i<=n?"":" off")+'">★</span>';return o}
 root.innerHTML=
 '<style>'+
-'.ssr-head{display:flex;align-items:baseline;gap:10px}.ssr-avg{color:#e6c65c;font-weight:800}.ssr-count{margin-left:auto;color:#b8b0a0;font-size:.85rem;text-align:right}'+
+'.ssr-head{display:flex;align-items:center;gap:10px}.ssr-logo{width:34px;height:34px;border-radius:9px;object-fit:cover;border:1px solid #c6a15b;flex:none}.ssr-avg{color:#e6c65c;font-weight:800}.ssr-count{margin-left:auto;color:#b8b0a0;font-size:.85rem;text-align:right}'+
 '.ssr-wheel{overflow:hidden;margin-top:10px}.ssr-track{display:flex;transition:transform .35s}'+
 '.ssr-card{min-width:100%;box-sizing:border-box;background:rgba(201,162,39,.08);border:1px solid rgba(201,162,39,.35);border-radius:16px;padding:16px}'+
 '.ssr-stars{color:#e6c65c;font-size:1.25rem;letter-spacing:3px}.ssr-star.off{color:rgba(217,180,91,.28)}'+
@@ -34,7 +34,7 @@ root.innerHTML=
 '.ssr-picker button.on{color:#e6c65c;background:rgba(217,180,91,.12)}'+
 '.ssr-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}'+
 '</style>'+
-'<div class="ssr-head"><span class="ssr-avg" id="ssrAvg"></span><span class="ssr-count" id="ssrCount"></span></div>'+
+'<div class="ssr-head"><img class="ssr-logo" src="/sofia-studio-logo-v2-512.png?v=20261230-logo2" alt="" width="34" height="34"><span class="ssr-avg" id="ssrAvg"></span><span class="ssr-count" id="ssrCount"></span></div>'+
 '<div class="ssr-wheel" id="ssrWheel"><div class="ssr-track" id="ssrTrack"></div></div>'+
 '<div class="ssr-nav"><button class="ssr-arrow" id="ssrPrev" type="button" aria-label="'+esc(t.prev)+'">‹</button><span id="ssrDots"></span><button class="ssr-arrow" id="ssrNext" type="button" aria-label="'+esc(t.next)+'">›</button></div>'+
 '<p class="ss-muted">'+esc(t.note)+'</p>'+
