@@ -8,6 +8,7 @@ const DB_FILE = path.join(DATA_DIR, 'socios-db.json');
 const TELNYX_EVENTS_FILE = path.join(DATA_DIR, 'telnyx-whatsapp-events.jsonl');
 const USDT_PAYMENTS_FILE = path.join(DATA_DIR, 'usdt-payments.jsonl');
 const USDT_ORDERS_FILE = path.join(DATA_DIR, 'usdt-orders.json');
+const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
 // Receiving address comes ONLY from the server env, verified by Alex in his
 // BingX app before enabling. No address is hard-coded in the site.
 const USDT_TRC20_ADDRESS = /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(String(process.env.USDT_TRC20_ADDRESS||'').trim())
@@ -472,6 +473,61 @@ async function api(req,res,url){
   return json(res,404,{error:'No encontrado'});
 }
 
+
+// Reviews: real clients only, moderated. New = pending, never public until
+// admin approves in /socios/ session. Seed is Dmitrii's real review.
+function readReviews(){
+  try{ const d=JSON.parse(fs.readFileSync(REVIEWS_FILE,'utf8')); if(Array.isArray(d)) return d; }catch{}
+  const seed=[{id:'dmitrii-2026-12-29',name:'Dmitrii',country:'UAE',stars:5,text:'¡Excelente!',lang:'ru',status:'approved',createdAt:'2026-12-29T18:48:00.000Z',ipHash:null}];
+  saveReviews(seed); return seed;
+}
+function saveReviews(r){ const tmp=REVIEWS_FILE+'.tmp'; fs.writeFileSync(tmp,JSON.stringify(r,null,1)); fs.renameSync(tmp,REVIEWS_FILE); }
+const pubReview=r=>({id:r.id,name:r.name,country:r.country,stars:r.stars,text:r.text,lang:r.lang,createdAt:r.createdAt});
+async function reviewsApi(req,res,url){
+  const p=url.pathname;
+  if(p==='/api/reviews' && req.method==='GET'){
+    const approved=readReviews().filter(r=>r.status==='approved')
+      .sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(pubReview);
+    const avg=approved.length?Math.round(approved.reduce((s,r)=>s+r.stars,0)/approved.length*10)/10:null;
+    return json(res,200,{ok:true,reviews:approved,count:approved.length,average:avg});
+  }
+  if(p==='/api/reviews' && req.method==='POST'){
+    const b=await body(req);
+    if(b.website) return json(res,200,{ok:true,status:'pending'}); // honeypot: silent
+    const name=cleanText(b.name,40), country=cleanText(b.country,40), text=cleanText(b.text,500);
+    const stars=Number(b.stars), lang=cleanText(b.lang,5)||'es';
+    if(!name||!text||!(stars>=1&&stars<=5)) return json(res,400,{error:'invalid_review'});
+    if(Number(b.elapsedMs||0)<3000) return json(res,429,{error:'too_fast'});
+    const ip=String(req.headers['x-forwarded-for']||req.socket.remoteAddress||'').split(',')[0].trim();
+    const ipHash=crypto.createHash('sha256').update(SECRET+ip).digest('hex');
+    const all=readReviews(), now=Date.now();
+    const mine=all.filter(r=>r.ipHash===ipHash);
+    if(mine.some(r=>now-Date.parse(r.createdAt)<864e5)) return json(res,429,{error:'rate_limited'});
+    if(mine.filter(r=>r.status==='pending').length>=3) return json(res,429,{error:'too_many_pending'});
+    const norm=text.toLowerCase().replace(/\s+/g,' ');
+    if(all.some(r=>r.text.toLowerCase().replace(/\s+/g,' ')===norm)) return json(res,409,{error:'duplicate'});
+    const hasLink=/https?:\/\/|www\.|\.com\b|\.ru\b/i.test(text);
+    const review={id:crypto.randomUUID(),name,country,stars,text,lang,status:'pending',
+      hasLink,createdAt:new Date().toISOString(),ipHash};
+    all.push(review); saveReviews(all);
+    return json(res,201,{ok:true,status:'pending',id:review.id});
+  }
+  if(p==='/api/reviews/admin' && req.method==='GET'){
+    if(!requireAdmin(req,res)) return;
+    return json(res,200,{ok:true,reviews:readReviews().slice().reverse()});
+  }
+  const m=p.match(/^\/api\/reviews\/([A-Za-z0-9-]+)\/(approve|reject)$/);
+  if(m && req.method==='POST'){
+    if(!requireAdmin(req,res)) return;
+    const all=readReviews(), r=all.find(x=>x.id===m[1]);
+    if(!r) return json(res,404,{error:'not_found'});
+    r.status=m[2]==='approve'?'approved':'rejected'; r.moderatedAt=new Date().toISOString();
+    saveReviews(all);
+    return json(res,200,{ok:true,review:pubReview(r),status:r.status});
+  }
+  return json(res,404,{error:'No encontrado'});
+}
+
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.jpg':'image/jpeg',
  '.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.xml':'application/xml','.txt':'text/plain',
  '.json':'application/json','.svg':'image/svg+xml','.ico':'image/x-icon','.woff2':'font/woff2','.mp3':'audio/mpeg','.ogg':'audio/ogg','.m4a':'audio/mp4','.pdf':'application/pdf'};
@@ -500,6 +556,7 @@ const server=http.createServer(async (req,res)=>{
       return serveFile(req,res,fp);
     }
     if(url.pathname.startsWith('/api/usdt/')) return await usdtApi(req,res,url);
+    if(url.pathname.startsWith('/api/reviews')) return await reviewsApi(req,res,url);
     if(url.pathname.startsWith('/api/socios/')) return await api(req,res,url);
     let fp=path.normalize(path.join(ROOT,decodeURIComponent(url.pathname)));
     if(!fp.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
