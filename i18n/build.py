@@ -130,7 +130,7 @@ def build(code, label, locale, source, dictionary):
             )
     # Absolute asset paths so /en/ etc. resolve demos and hero image.
     html = html.replace('src="demos/', 'src="/demos/')
-    html = html.replace('src="sofia-hero-desk-v3.jpg"', 'src="/sofia-hero-desk-v3.jpg"')
+    html = html.replace('src="sofia-hero-desk-ring-v4.jpg"', 'src="/sofia-hero-desk-ring-v4.jpg"')
     # html lang / dir
     if code == "ar":
         html = html.replace('<html lang="es">', '<html lang="ar" dir="rtl">')
