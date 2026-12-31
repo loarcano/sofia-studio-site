@@ -556,7 +556,7 @@ header,.tabbar{background-color:#0b0b0d}
 .hero h2{font-size:clamp(2.55rem,6vw,4.3rem);margin:20px 0 24px;max-width:14ch;line-height:1.08;font-family:Georgia,'Times New Roman',serif;font-weight:400}
 .hero h2 em{font-style:italic;color:#c6a15b}
 @media(max-width:759px){.variant-a{min-height:calc(100svh - 130px)}.va-photo{height:68%;bottom:auto}.va-photo img{object-position:50% 12%}.va-shade{background:linear-gradient(180deg,rgba(11,11,13,.35),transparent 24%,rgba(11,11,13,.55) 52%,#0b0b0d 68%)}.va-inner{padding-bottom:22px}.variant-a h1{font-size:2.28rem;margin:8px 0 10px}.va-sub{font-size:.96rem;line-height:1.42;margin-bottom:14px}.va-prices{margin-bottom:11px}.va-prices div{padding:9px 8px}.va-main{padding:14px}.va-note{margin-top:9px}}
-@media(min-width:760px){.va-prices{grid-template-columns:repeat(5,1fr)}.va-prices div:nth-child(n+3){border-top:0}.va-prices div+div{border-left:1px solid #37321f}.va-actions{flex-direction:row;align-items:center}.va-main{padding-inline:30px}.va-wa{align-self:center}}
+@media(min-width:760px){.va-prices{grid-template-columns:repeat(4,1fr)}.va-prices div:nth-child(n+3){border-top:0}.va-prices div+div{border-left:1px solid #37321f}.va-actions{flex-direction:row;align-items:center}.va-main{padding-inline:30px}.va-wa{align-self:center}}
 /* ===== Antislop hybrid B+C+A (Alex, 20 Dec 2026) — restored 29 Dec 2026: this block lived inside Demos next to the reel wheel and was lost when the wheel moved to the Video screen ===== */
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center}
 .hero .facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:540px;margin-top:6px}
@@ -592,6 +592,20 @@ header,.tabbar{background-color:#0b0b0d}
 .sofia-line em{color:#e6c65c}
 @media(max-width:860px){.hero-grid,.proof-grid,.ladder{grid-template-columns:1fr}.hero .facts{max-width:none}}
 .home-sec,.hero,.screen-head{scroll-margin-top:86px}
+@media(min-width:861px){
+.wrap{width:min(1200px,100% - 64px)}
+.hero{padding:72px 0 76px}
+.hero-grid{grid-template-columns:1fr;gap:0}
+.hero h2{max-width:20ch}
+.proof-grid{gap:20px}
+.home-sec{padding:72px 0 8px}
+.ladder{grid-template-columns:repeat(4,1fr)}
+.ladder .price{padding:24px 20px}
+.ladder .amount{font-size:1.6rem}
+.sofia-hero figure{width:min(860px,100%)}
+.home-cta{padding:76px 0 36px}
+}
+
 </style>
 <style>
 .lang-switch{flex:none;background:#101013;color:#f4efe6;border:1px solid #3a362c;border-radius:0;
@@ -672,6 +686,8 @@ header,.tabbar{background-color:#0b0b0d}
     <div class="proof-grid">
       <a class="proof-card bridge" href="https://bridge-messenger.com" target="_blank" rel="noopener"><span class="tag">Real project · messenger and social network</span><h3>Bridge Messenger</h3><p>Messaging for family and business: chats, calls, channels and a shop coming soon, on phone and computer.</p><span class="go">Open bridge-messenger.com →</span></a>
       <a class="proof-card idiomas" href="https://idiomasconsofia.com" target="_blank" rel="noopener"><span class="tag">Real project · online school</span><h3>Languages con Sofía</h3><p>A1 courses for children in <span class="num">6 languages</span>, with exams, certificates and online payments.</p><span class="go">Open idiomasconsofia.com →</span></a>
+    </div>
+  </div>
     </div>
   </div>
 
