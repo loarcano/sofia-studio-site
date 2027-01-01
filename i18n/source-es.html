@@ -1391,6 +1391,17 @@ header,.tabbar{background-color:#0b0b0d}
   document.getElementById("qtyMinus").addEventListener("click", function(){ qty--; render(); });
   document.getElementById("qtyPlus").addEventListener("click", function(){ qty++; render(); });
 
+    /* Unified founders inbox (Alex 31 Dec 2026): every form also
+     lands in Bridge «Единый ящик основателей»; WhatsApp flow stays. */
+  function sendToBridgeInbox(kind, nombre, contacto, texto){
+    try{
+      fetch("https://bridge-messenger.com/inbox/site",{method:"POST",
+        headers:{"Content-Type":"application/json"},keepalive:true,
+        body:JSON.stringify({project:"studio",kind:kind,name:nombre,
+          contact:contacto,text:texto,page:location.href,
+          lang:document.documentElement.lang||""})}).catch(function(){});
+    }catch(e){}
+  }
   document.getElementById("quoteForm").addEventListener("submit", function(ev){
     ev.preventDefault();
     var nombre = document.getElementById("nombre").value.trim();
@@ -1414,6 +1425,8 @@ header,.tabbar{background-color:#0b0b0d}
     lines.push("Estimado de la página: " + (s.desde ? "desde " : "") + fmt(r.total) + " USD");
     var msg = document.getElementById("mensaje").value.trim();
     if (msg) lines.push("", "Mi proyecto: " + msg);
+    sendToBridgeInbox("order", nombre, telefono, lines.join("\n"));
+    sendToBridgeInbox("contact", nombre, negocio, lines.join("\n"));
     window.open(waLink(lines.join("\n")), "_blank");
   });
 
